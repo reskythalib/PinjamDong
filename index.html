@@ -338,7 +338,8 @@
     <!-- MODAL KAMERA LIVE DENGAN FRAME PANDUAN KTP & SELFIE (POIN 1, 2, 3 STAGE 5) -->
     <div id="modal-live-camera"
         class="fixed inset-0 bg-slate-950/90 z-[9990] flex items-center justify-center p-3 sm:p-4 hidden backdrop-blur-sm">
-        <div class="bg-slate-900 rounded-3xl w-full max-w-lg p-4 sm:p-5 shadow-2xl space-y-3 border border-slate-700 text-xs text-white">
+        <div
+            class="bg-slate-900 rounded-3xl w-full max-w-lg p-4 sm:p-5 shadow-2xl space-y-3 border border-slate-700 text-xs text-white">
             <!-- Tombol Kontrol Atas (Ambil / Reset / Putar / Kembali) -->
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 flex-wrap">
@@ -355,7 +356,8 @@
                         Reset
                     </button>
                     <button type="button" onclick="switchLiveCameraFacing()"
-                        class="px-3 py-2 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-xl transition" title="Ganti Kamera Depan / Belakang">
+                        class="px-3 py-2 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-xl transition"
+                        title="Ganti Kamera Depan / Belakang">
                         <i class="fa-solid fa-camera-rotate"></i>
                     </button>
                 </div>
@@ -367,39 +369,53 @@
 
             <div class="flex items-center justify-between text-[11px] text-slate-300 px-1">
                 <strong id="cam-mode-title" class="text-emerald-300">Kamera Panduan KTP</strong>
-                <span id="cam-mode-hint" class="text-[10px] text-slate-400">Posisikan objek tepat di dalam garis putus-putus</span>
+                <span id="cam-mode-hint" class="text-[10px] text-slate-400">Posisikan objek tepat di dalam garis
+                    putus-putus</span>
             </div>
 
             <!-- Viewport Kamera + Overlay Panduan -->
-            <div class="relative w-full aspect-[4/3] sm:aspect-[4/3] bg-black rounded-2xl overflow-hidden border border-slate-700 flex items-center justify-center">
+            <div
+                class="relative w-full aspect-[4/3] sm:aspect-[4/3] bg-black rounded-2xl overflow-hidden border border-slate-700 flex items-center justify-center">
                 <video id="cam-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
                 <img id="cam-snapshot-preview" src="" class="hidden w-full h-full object-contain bg-black">
                 <canvas id="cam-canvas" class="hidden"></canvas>
 
                 <!-- OVERLAY PANDUAN KTP (LANSKAP: KOTAK NIK + KOTAK FOTO) -->
-                <div id="cam-guide-ktp" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center p-4">
-                    <div class="relative w-full max-w-[92%] aspect-[1.58/1] border-2 border-emerald-400 rounded-2xl shadow-[0_0_0_9999px_rgba(0,0,0,0.48)]">
+                <div id="cam-guide-ktp"
+                    class="hidden pointer-events-none absolute inset-0 flex items-center justify-center p-4">
+                    <div
+                        class="relative w-full max-w-[92%] aspect-[1.58/1] border-2 border-emerald-400 rounded-2xl shadow-[0_0_0_9999px_rgba(0,0,0,0.48)]">
                         <!-- Garis Panduan Kolom NIK -->
-                        <div class="absolute top-[19%] left-[5%] w-[61%] h-[13%] border-2 border-white/95 rounded-md bg-white/5 flex items-center pl-2">
-                            <span class="text-[9px] font-black text-white/90 tracking-widest drop-shadow">AREA NIK (16 DIGIT)</span>
+                        <div
+                            class="absolute top-[19%] left-[5%] w-[61%] h-[13%] border-2 border-white/95 rounded-md bg-white/5 flex items-center pl-2">
+                            <span class="text-[9px] font-black text-white/90 tracking-widest drop-shadow">AREA NIK (16
+                                DIGIT)</span>
                         </div>
                         <!-- Garis Panduan Kotak Foto KTP -->
-                        <div class="absolute top-[20%] right-[5%] w-[24%] h-[46%] border-2 border-white/95 rounded-md bg-white/5 flex items-end justify-center pb-1">
+                        <div
+                            class="absolute top-[20%] right-[5%] w-[24%] h-[46%] border-2 border-white/95 rounded-md bg-white/5 flex items-end justify-center pb-1">
                             <span class="text-[8px] font-bold text-white/90 drop-shadow">FOTO</span>
                         </div>
                         <div class="absolute bottom-2 inset-x-0 text-center">
-                            <span class="px-2.5 py-0.5 bg-slate-900/80 text-emerald-300 text-[10px] font-bold rounded-full border border-emerald-400/50">Posisikan KTP Lurus Lanskap &amp; Tidak Terbalik</span>
+                            <span
+                                class="px-2.5 py-0.5 bg-slate-900/80 text-emerald-300 text-[10px] font-bold rounded-full border border-emerald-400/50">Posisikan
+                                KTP Lurus Lanskap &amp; Tidak Terbalik</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- OVERLAY PANDUAN SELFIE PEGANG KTP (OVAL WAJAH + KOTAK KTP BAWAH) -->
-                <div id="cam-guide-selfie" class="hidden pointer-events-none absolute inset-0 flex flex-col items-center justify-between py-4 px-6 bg-black/15">
-                    <div class="w-36 h-44 sm:w-44 sm:h-52 rounded-full border-2 border-dashed border-white shadow-[0_0_0_9999px_rgba(0,0,0,0.28)] flex items-end justify-center pb-2">
-                        <span class="px-2 py-0.5 bg-black/60 text-white text-[9px] font-bold rounded-full">Posisi Wajah Jelas</span>
+                <div id="cam-guide-selfie"
+                    class="hidden pointer-events-none absolute inset-0 flex flex-col items-center justify-between py-4 px-6 bg-black/15">
+                    <div
+                        class="w-36 h-44 sm:w-44 sm:h-52 rounded-full border-2 border-dashed border-white shadow-[0_0_0_9999px_rgba(0,0,0,0.28)] flex items-end justify-center pb-2">
+                        <span class="px-2 py-0.5 bg-black/60 text-white text-[9px] font-bold rounded-full">Posisi Wajah
+                            Jelas</span>
                     </div>
-                    <div class="w-52 h-28 sm:w-60 sm:h-32 border-2 border-dashed border-white rounded-xl flex items-end justify-center pb-1.5 relative z-10">
-                        <span class="px-2 py-0.5 bg-black/60 text-emerald-300 text-[9px] font-bold rounded-full">Pegang KTP Lurus di Sini</span>
+                    <div
+                        class="w-52 h-28 sm:w-60 sm:h-32 border-2 border-dashed border-white rounded-xl flex items-end justify-center pb-1.5 relative z-10">
+                        <span class="px-2 py-0.5 bg-black/60 text-emerald-300 text-[9px] font-bold rounded-full">Pegang
+                            KTP Lurus di Sini</span>
                     </div>
                 </div>
             </div>
@@ -422,26 +438,34 @@
                 </button>
             </div>
             <div class="space-y-3">
-                <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between gap-3">
+                <div
+                    class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between gap-3">
                     <div>
                         <strong class="text-navy-dark block" data-i18n="pref_sound">Suara Notifikasi Masuk</strong>
-                        <span class="text-[10px] text-slate-500" data-i18n="pref_sound_desc">Bunyi bel halus saat ada notifikasi baru</span>
+                        <span class="text-[10px] text-slate-500" data-i18n="pref_sound_desc">Bunyi bel halus saat ada
+                            notifikasi baru</span>
                     </div>
                     <button type="button" id="pref-btn-sound" onclick="togglePrefSound()"
-                        class="px-3.5 py-1.5 rounded-xl font-extrabold text-[11px] bg-emerald-600 text-white transition">Aktif (On)</button>
+                        class="px-3.5 py-1.5 rounded-xl font-extrabold text-[11px] bg-emerald-600 text-white transition">Aktif
+                        (On)</button>
                 </div>
-                <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between gap-3">
+                <div
+                    class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between gap-3">
                     <div>
                         <strong class="text-navy-dark block" data-i18n="pref_theme">Mode Tampilan (Tema)</strong>
-                        <span class="text-[10px] text-slate-500" data-i18n="pref_theme_desc">Pilih mode Terang atau Gelap</span>
+                        <span class="text-[10px] text-slate-500" data-i18n="pref_theme_desc">Pilih mode Terang atau
+                            Gelap</span>
                     </div>
                     <button type="button" id="pref-btn-theme" onclick="togglePrefTheme()"
-                        class="px-3.5 py-1.5 rounded-xl font-extrabold text-[11px] bg-slate-200 text-navy-dark transition">☀️ Light</button>
+                        class="px-3.5 py-1.5 rounded-xl font-extrabold text-[11px] bg-slate-200 text-navy-dark transition">☀️
+                        Light</button>
                 </div>
-                <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between gap-3">
+                <div
+                    class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between gap-3">
                     <div>
                         <strong class="text-navy-dark block" data-i18n="pref_lang">Bahasa Antarmuka</strong>
-                        <span class="text-[10px] text-slate-500" data-i18n="pref_lang_desc">Indonesia atau English</span>
+                        <span class="text-[10px] text-slate-500" data-i18n="pref_lang_desc">Indonesia atau
+                            English</span>
                     </div>
                     <div class="flex bg-white p-0.5 rounded-xl border border-slate-200">
                         <button type="button" id="pref-lang-id" onclick="setPrefLanguage('id')"
@@ -450,9 +474,24 @@
                             class="px-2.5 py-1 rounded-lg text-slate-600 font-bold text-[10px]">EN</button>
                     </div>
                 </div>
+                <!-- KHUSUS HOSTING EKSTERNAL (NETLIFY/VERCEL/GITHUB PAGES): INPUT URL /exec GAS -->
+                <div id="pref-api-box" class="hidden p-3.5 bg-amber-50 rounded-2xl border border-amber-200 space-y-2">
+                    <div>
+                        <strong class="text-amber-950 block">Koneksi API Backend GAS (Eksternal Hosting)</strong>
+                        <span class="text-[10px] text-amber-800">Tempel URL Web App Google Apps Script (<code
+                                class="font-mono">/exec</code>) agar Login &amp; Database terhubung:</span>
+                    </div>
+                    <input type="url" id="pref-api-url" placeholder="https://script.google.com/macros/s/.../exec"
+                        class="w-full bg-white p-2 rounded-xl border border-amber-300 font-mono text-[11px] outline-none">
+                    <button type="button" onclick="saveExternalGasApiUrl()"
+                        class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-[11px] shadow-xs">
+                        Simpan &amp; Hubungkan Backend
+                    </button>
+                </div>
             </div>
             <button type="button" onclick="toggleUserPrefsModal(false)"
-                class="w-full py-2.5 bg-navy-card hover:bg-navy-dark text-white font-extrabold rounded-xl shadow transition" data-i18n="close_btn">Selesai</button>
+                class="w-full py-2.5 bg-navy-card hover:bg-navy-dark text-white font-extrabold rounded-xl shadow transition"
+                data-i18n="close_btn">Selesai</button>
         </div>
     </div>
 
@@ -474,7 +513,8 @@
         <div
             class="bg-white rounded-3xl w-full max-w-md shadow-2xl relative border border-slate-200/80 max-h-[92vh] overflow-y-auto overflow-x-hidden">
             <div class="bg-gradient-to-br from-navy-dark via-navy-card to-emerald-900 text-white px-6 py-5 relative">
-                <button onclick="toggleAuthModal(false)" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+                <button onclick="toggleAuthModal(false)"
+                    class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark text-base"></i>
                 </button>
                 <div class="flex items-center gap-3">
@@ -485,180 +525,188 @@
                     </div>
                     <div>
                         <h3 class="font-black text-base tracking-tight text-white">Pinjam Dong</h3>
-                        <p class="text-[11px] text-emerald-200 font-semibold">Portal Digital Peminjam, Agen &amp; Manajemen</p>
+                        <p class="text-[11px] text-emerald-200 font-semibold">Portal Digital Peminjam, Agen &amp;
+                            Manajemen</p>
                     </div>
                 </div>
             </div>
             <div class="p-6 space-y-4">
 
-            <!-- FORM LOGIN -->
-            <form id="form-login" onsubmit="handleUserLogin(event)" class="space-y-4 text-xs">
-                <div class="text-center pb-2 border-b border-slate-100">
-                    <h4 class="font-black text-navy-dark text-base tracking-tight" data-i18n="login_title">Masuk ke Akun Anda</h4>
-                    <p class="text-[11px] text-slate-500 mt-0.5" data-i18n="login_sub">Akses aman dengan verifikasi terenkripsi.</p>
-                </div>
-                <div>
-                    <label class="block font-semibold text-slate-600 mb-1">Email / Nomor WhatsApp Terdaftar *</label>
-                    <input type="text" id="login-identifier" required placeholder="nama@email.com atau 0812xxxxxxxx"
-                        class="w-full bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-mustard outline-none text-slate-800 font-medium">
-                </div>
-                <div>
-                    <label class="block font-semibold text-slate-600 mb-1">Kata Sandi *</label>
-                    <div class="relative">
-                        <input type="password" id="login-password" required placeholder="Masukkan kata sandi"
-                            class="w-full bg-slate-50 px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 focus:border-mustard outline-none text-slate-800">
-                        <button type="button" onclick="togglePasswordVisibility('login-password', 'eye-icon-login')"
-                            class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700">
-                            <i id="eye-icon-login" class="fa-solid fa-eye text-sm"></i>
+                <!-- FORM LOGIN -->
+                <form id="form-login" onsubmit="handleUserLogin(event)" class="space-y-4 text-xs">
+                    <div class="text-center pb-2 border-b border-slate-100">
+                        <h4 class="font-black text-navy-dark text-base tracking-tight" data-i18n="login_title">Masuk ke
+                            Akun Anda</h4>
+                        <p class="text-[11px] text-slate-500 mt-0.5" data-i18n="login_sub">Akses aman dengan verifikasi
+                            terenkripsi.</p>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-600 mb-1">Email / Nomor WhatsApp Terdaftar
+                            *</label>
+                        <input type="text" id="login-identifier" required placeholder="nama@email.com atau 0812xxxxxxxx"
+                            class="w-full bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-mustard outline-none text-slate-800 font-medium">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-600 mb-1">Kata Sandi *</label>
+                        <div class="relative">
+                            <input type="password" id="login-password" required placeholder="Masukkan kata sandi"
+                                class="w-full bg-slate-50 px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 focus:border-mustard outline-none text-slate-800">
+                            <button type="button" onclick="togglePasswordVisibility('login-password', 'eye-icon-login')"
+                                class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700">
+                                <i id="eye-icon-login" class="fa-solid fa-eye text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-slate-500 pt-0.5">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" id="login-remember"
+                                class="rounded accent-mustard w-4 h-4 cursor-pointer" checked>
+                            <span class="text-[11px] font-medium">Ingatkan Saya</span>
+                        </label>
+                        <button type="button" onclick="switchAuthTab('forgot')"
+                            class="text-mustard-dark font-bold text-[11px] hover:underline">
+                            Lupa Password?
                         </button>
                     </div>
-                </div>
-                <div class="flex items-center justify-between text-slate-500 pt-0.5">
-                    <label class="flex items-center gap-2 cursor-pointer select-none">
-                        <input type="checkbox" id="login-remember" class="rounded accent-mustard w-4 h-4 cursor-pointer"
-                            checked>
-                        <span class="text-[11px] font-medium">Ingatkan Saya</span>
-                    </label>
-                    <button type="button" onclick="switchAuthTab('forgot')"
-                        class="text-mustard-dark font-bold text-[11px] hover:underline">
-                        Lupa Password?
+                    <button type="submit" id="btn-login-submit"
+                        class="w-full py-3 bg-navy-card hover:bg-navy-dark text-white font-extrabold rounded-full transition shadow-md tracking-wider flex items-center justify-center gap-2">
+                        <span>MASUK SEKARANG</span>
                     </button>
-                </div>
-                <button type="submit" id="btn-login-submit"
-                    class="w-full py-3 bg-navy-card hover:bg-navy-dark text-white font-extrabold rounded-full transition shadow-md tracking-wider flex items-center justify-center gap-2">
-                    <span>MASUK SEKARANG</span>
-                </button>
-                <div class="text-center pt-3 border-t border-slate-100">
-                    <p class="text-[11px] text-slate-500">Belum punya akun? <button type="button"
-                            onclick="switchAuthTab('signup')"
-                            class="text-mustard-dark font-black hover:underline">Daftar sekarang</button></p>
-                </div>
-            </form>
+                    <div class="text-center pt-3 border-t border-slate-100">
+                        <p class="text-[11px] text-slate-500">Belum punya akun? <button type="button"
+                                onclick="switchAuthTab('signup')"
+                                class="text-mustard-dark font-black hover:underline">Daftar sekarang</button></p>
+                    </div>
+                </form>
 
-            <!-- FORM SIGN UP -->
-            <form id="form-signup" onsubmit="handleRegisterSubmit(event)" class="space-y-3.5 text-xs hidden">
-                <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-                    <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
-                        <div class="flex items-center gap-2">
-                            <i class="fa-solid fa-user-plus text-mustard text-sm"></i>
-                            <h4 class="font-bold text-navy-dark text-xs">Pendaftaran Akun Baru</h4>
+                <!-- FORM SIGN UP -->
+                <form id="form-signup" onsubmit="handleRegisterSubmit(event)" class="space-y-3.5 text-xs hidden">
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-user-plus text-mustard text-sm"></i>
+                                <h4 class="font-bold text-navy-dark text-xs">Pendaftaran Akun Baru</h4>
+                            </div>
+                            <button type="button" onclick="switchAuthTab('login')"
+                                class="text-[10px] font-bold text-slate-400 hover:text-navy-dark"><i
+                                    class="fa-solid fa-arrow-left"></i> Batal</button>
                         </div>
-                        <button type="button" onclick="switchAuthTab('login')"
-                            class="text-[10px] font-bold text-slate-400 hover:text-navy-dark"><i
-                                class="fa-solid fa-arrow-left"></i> Batal</button>
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Email Aktif *</label>
-                        <input type="email" id="reg-email" required placeholder="nama@email.com"
-                            class="w-full bg-white px-3.5 py-2.5 rounded-xl border border-slate-300 outline-none text-slate-800 focus:border-mustard">
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Nomor Telepon / WhatsApp *</label>
-                        <input type="tel" id="reg-phone" required placeholder="0812xxxxxxxx"
-                            class="w-full bg-white px-3.5 py-2.5 rounded-xl border border-slate-300 outline-none text-slate-800 font-mono focus:border-mustard">
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Kata Sandi (Password) *</label>
-                        <div class="relative">
-                            <input type="password" id="reg-pass" required placeholder="Buat kata sandi akun"
-                                class="w-full bg-white px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 outline-none text-slate-800 focus:border-mustard">
-                            <button type="button" onclick="togglePasswordVisibility('reg-pass', 'eye-icon-reg')"
-                                class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700">
-                                <i id="eye-icon-reg" class="fa-solid fa-eye text-sm"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <button type="submit" id="btn-signup-submit"
-                    class="w-full py-3 bg-mustard hover:bg-mustard-hover text-white font-extrabold rounded-full transition shadow tracking-wider flex items-center justify-center gap-2">
-                    <span>DAFTAR SEKARANG</span>
-                </button>
-
-                <!-- POIN 14: VERIFIKASI SINKRONISASI EMAIL BERBEDA KE AKUN LAMA -->
-                <div id="signup-sync-box" class="hidden p-4 bg-amber-50 rounded-2xl border border-amber-300 space-y-3">
-                    <div class="flex items-start gap-2">
-                        <i class="fa-solid fa-link text-amber-600 text-base mt-0.5"></i>
                         <div>
-                            <h5 class="font-extrabold text-amber-950 text-xs">Akun Lama Terdeteksi!</h5>
-                            <p class="text-[11px] text-amber-800 mt-0.5" id="signup-sync-desc">
-                                Nomor HP ini sudah terdaftar pada akun lain. Verifikasi kepemilikan untuk menyinkronkan
-                                email baru ke akun lama (tanpa membuat akun ganda).
-                            </p>
+                            <label class="block font-semibold text-slate-700 mb-1">Email Aktif *</label>
+                            <input type="email" id="reg-email" required placeholder="nama@email.com"
+                                class="w-full bg-white px-3.5 py-2.5 rounded-xl border border-slate-300 outline-none text-slate-800 focus:border-mustard">
                         </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Nomor Telepon / WhatsApp *</label>
+                            <input type="tel" id="reg-phone" required placeholder="0812xxxxxxxx"
+                                class="w-full bg-white px-3.5 py-2.5 rounded-xl border border-slate-300 outline-none text-slate-800 font-mono focus:border-mustard">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Kata Sandi (Password) *</label>
+                            <div class="relative">
+                                <input type="password" id="reg-pass" required placeholder="Buat kata sandi akun"
+                                    class="w-full bg-white px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 outline-none text-slate-800 focus:border-mustard">
+                                <button type="button" onclick="togglePasswordVisibility('reg-pass', 'eye-icon-reg')"
+                                    class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700">
+                                    <i id="eye-icon-reg" class="fa-solid fa-eye text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" id="btn-signup-submit"
+                        class="w-full py-3 bg-mustard hover:bg-mustard-hover text-white font-extrabold rounded-full transition shadow tracking-wider flex items-center justify-center gap-2">
+                        <span>DAFTAR SEKARANG</span>
+                    </button>
+
+                    <!-- POIN 14: VERIFIKASI SINKRONISASI EMAIL BERBEDA KE AKUN LAMA -->
+                    <div id="signup-sync-box"
+                        class="hidden p-4 bg-amber-50 rounded-2xl border border-amber-300 space-y-3">
+                        <div class="flex items-start gap-2">
+                            <i class="fa-solid fa-link text-amber-600 text-base mt-0.5"></i>
+                            <div>
+                                <h5 class="font-extrabold text-amber-950 text-xs">Akun Lama Terdeteksi!</h5>
+                                <p class="text-[11px] text-amber-800 mt-0.5" id="signup-sync-desc">
+                                    Nomor HP ini sudah terdaftar pada akun lain. Verifikasi kepemilikan untuk
+                                    menyinkronkan
+                                    email baru ke akun lama (tanpa membuat akun ganda).
+                                </p>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Verifikasi Pakai Kata Sandi Akun
+                                Lama:</label>
+                            <div class="flex gap-1.5">
+                                <input type="password" id="sync-old-password" placeholder="Kata sandi akun lama"
+                                    class="flex-1 bg-white px-3 py-2 rounded-xl border border-amber-300 outline-none text-xs">
+                                <button type="button" onclick="submitEmailSyncByPassword()" id="btn-sync-pass"
+                                    class="px-3 py-2 bg-navy-card hover:bg-navy-dark text-white font-bold rounded-xl text-[11px] transition">
+                                    Sinkronkan
+                                </button>
+                            </div>
+                        </div>
+                        <div class="border-t border-amber-200 pt-2 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-semibold text-amber-900">Atau kirim OTP ke email
+                                    lama:</span>
+                                <button type="button" onclick="requestEmailSyncOTP()" id="btn-sync-req-otp"
+                                    class="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg text-[10px]">
+                                    Kirim OTP Email Lama
+                                </button>
+                            </div>
+                            <div id="sync-otp-verify-row" class="hidden flex gap-1.5">
+                                <input type="text" id="sync-otp-code" maxlength="6" placeholder="Kode OTP 6 Digit"
+                                    class="flex-1 bg-white px-3 py-2 rounded-xl border border-amber-300 outline-none font-mono font-bold text-center">
+                                <button type="button" onclick="submitEmailSyncByOTP()" id="btn-sync-otp"
+                                    class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-[11px]">
+                                    Verifikasi OTP
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- FORM LUPA PASSWORD -->
+                <form id="form-forgot" onsubmit="handleForgotOTPRequest(event)" class="space-y-4 text-xs hidden">
+                    <div class="text-center mb-2">
+                        <i class="fa-solid fa-unlock-keyhole text-2xl text-mustard mb-2"></i>
+                        <h4 class="font-bold text-navy-dark text-sm">Lupa Password</h4>
+                        <p class="text-[11px] text-slate-500 mt-1">Kami akan mengirimkan 6 digit OTP ke email Anda
+                            (berlaku untuk Akun Peminjam &amp; Mitra Agen).</p>
                     </div>
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Verifikasi Pakai Kata Sandi Akun
-                            Lama:</label>
-                        <div class="flex gap-1.5">
-                            <input type="password" id="sync-old-password" placeholder="Kata sandi akun lama"
-                                class="flex-1 bg-white px-3 py-2 rounded-xl border border-amber-300 outline-none text-xs">
-                            <button type="button" onclick="submitEmailSyncByPassword()" id="btn-sync-pass"
-                                class="px-3 py-2 bg-navy-card hover:bg-navy-dark text-white font-bold rounded-xl text-[11px] transition">
-                                Sinkronkan
-                            </button>
-                        </div>
+                        <label class="block font-semibold text-slate-600 mb-1">Email Terdaftar *</label>
+                        <input type="email" id="forgot-email" required placeholder="nama@email.com"
+                            class="w-full bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none">
                     </div>
-                    <div class="border-t border-amber-200 pt-2 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-semibold text-amber-900">Atau kirim OTP ke email lama:</span>
-                            <button type="button" onclick="requestEmailSyncOTP()" id="btn-sync-req-otp"
-                                class="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg text-[10px]">
-                                Kirim OTP Email Lama
-                            </button>
-                        </div>
-                        <div id="sync-otp-verify-row" class="hidden flex gap-1.5">
-                            <input type="text" id="sync-otp-code" maxlength="6" placeholder="Kode OTP 6 Digit"
-                                class="flex-1 bg-white px-3 py-2 rounded-xl border border-amber-300 outline-none font-mono font-bold text-center">
-                            <button type="button" onclick="submitEmailSyncByOTP()" id="btn-sync-otp"
-                                class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-[11px]">
-                                Verifikasi OTP
-                            </button>
-                        </div>
+                    <button type="submit" id="btn-forgot-submit"
+                        class="w-full py-3 bg-navy-card hover:bg-navy-dark text-white font-extrabold rounded-full transition shadow-md">
+                        Kirim Kode OTP
+                    </button>
+                    <div class="text-center"><button type="button" onclick="switchAuthTab('login')"
+                            class="text-slate-400 font-bold">Kembali ke Login</button></div>
+                </form>
+
+                <!-- FORM VERIFIKASI OTP -->
+                <form id="form-otp" onsubmit="handleOTPVerify(event)" class="space-y-4 text-xs hidden">
+                    <div class="text-center mb-2">
+                        <h4 class="font-bold text-emerald-700 text-sm">Verifikasi OTP</h4>
+                        <p class="text-[11px] text-slate-500 mt-1">Cek email Anda untuk kode 6 digit.</p>
                     </div>
-                </div>
-            </form>
-
-            <!-- FORM LUPA PASSWORD -->
-            <form id="form-forgot" onsubmit="handleForgotOTPRequest(event)" class="space-y-4 text-xs hidden">
-                <div class="text-center mb-2">
-                    <i class="fa-solid fa-unlock-keyhole text-2xl text-mustard mb-2"></i>
-                    <h4 class="font-bold text-navy-dark text-sm">Lupa Password</h4>
-                    <p class="text-[11px] text-slate-500 mt-1">Kami akan mengirimkan 6 digit OTP ke email Anda (berlaku untuk Akun Peminjam &amp; Mitra Agen).</p>
-                </div>
-                <div>
-                    <label class="block font-semibold text-slate-600 mb-1">Email Terdaftar *</label>
-                    <input type="email" id="forgot-email" required placeholder="nama@email.com"
-                        class="w-full bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none">
-                </div>
-                <button type="submit" id="btn-forgot-submit"
-                    class="w-full py-3 bg-navy-card hover:bg-navy-dark text-white font-extrabold rounded-full transition shadow-md">
-                    Kirim Kode OTP
-                </button>
-                <div class="text-center"><button type="button" onclick="switchAuthTab('login')"
-                        class="text-slate-400 font-bold">Kembali ke Login</button></div>
-            </form>
-
-            <!-- FORM VERIFIKASI OTP -->
-            <form id="form-otp" onsubmit="handleOTPVerify(event)" class="space-y-4 text-xs hidden">
-                <div class="text-center mb-2">
-                    <h4 class="font-bold text-emerald-700 text-sm">Verifikasi OTP</h4>
-                    <p class="text-[11px] text-slate-500 mt-1">Cek email Anda untuk kode 6 digit.</p>
-                </div>
-                <div>
-                    <label class="block font-semibold text-slate-600 mb-1 text-center">Masukkan OTP</label>
-                    <input type="text" id="otp-code" required maxlength="6"
-                        class="w-full bg-slate-50 px-3.5 py-3 rounded-xl border border-mustard outline-none text-center text-lg font-mono font-black tracking-[0.5em]">
-                </div>
-                <div>
-                    <label class="block font-semibold text-slate-600 mb-1">Kata Sandi Baru</label>
-                    <input type="password" id="otp-new-pass" required placeholder="Buat sandi baru"
-                        class="w-full bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none">
-                </div>
-                <button type="submit" id="btn-otp-submit"
-                    class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-full transition shadow-md">
-                    Reset Password
-                </button>
-            </form>
+                    <div>
+                        <label class="block font-semibold text-slate-600 mb-1 text-center">Masukkan OTP</label>
+                        <input type="text" id="otp-code" required maxlength="6"
+                            class="w-full bg-slate-50 px-3.5 py-3 rounded-xl border border-mustard outline-none text-center text-lg font-mono font-black tracking-[0.5em]">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-600 mb-1">Kata Sandi Baru</label>
+                        <input type="password" id="otp-new-pass" required placeholder="Buat sandi baru"
+                            class="w-full bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none">
+                    </div>
+                    <button type="submit" id="btn-otp-submit"
+                        class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-full transition shadow-md">
+                        Reset Password
+                    </button>
+                </form>
             </div>
         </div>
     </div>
@@ -738,12 +786,16 @@
                     </h5>
                     <div id="vf-payment-history-body" class="space-y-1 text-slate-600"></div>
                 </div>
-                <div id="vf-akad-token-row" class="hidden p-2.5 bg-sky-50 border border-sky-200 rounded-xl flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <div id="vf-akad-token-row"
+                    class="hidden p-2.5 bg-sky-50 border border-sky-200 rounded-xl flex flex-wrap items-center justify-between gap-2 text-[11px]">
                     <div class="min-w-0 flex-1">
-                        <span class="font-bold text-sky-900 block"><i class="fa-solid fa-link mr-1"></i>Link Dokumen Akad Resmi (Token Keamanan):</span>
-                        <a id="vf-akad-token-link" href="#" target="_blank" class="font-mono text-[10px] text-sky-700 underline break-all">-</a>
+                        <span class="font-bold text-sky-900 block"><i class="fa-solid fa-link mr-1"></i>Link Dokumen
+                            Akad Resmi (Token Keamanan):</span>
+                        <a id="vf-akad-token-link" href="#" target="_blank"
+                            class="font-mono text-[10px] text-sky-700 underline break-all">-</a>
                     </div>
-                    <button type="button" onclick="copyVfAkadLink()" class="px-2.5 py-1 bg-sky-700 text-white rounded-lg text-[10px] font-bold shrink-0">
+                    <button type="button" onclick="copyVfAkadLink()"
+                        class="px-2.5 py-1 bg-sky-700 text-white rounded-lg text-[10px] font-bold shrink-0">
                         <i class="fa-regular fa-copy mr-1"></i>Salin Link
                     </button>
                 </div>
@@ -774,15 +826,21 @@
             <div class="flex items-center justify-center gap-3 mb-3 border-b-2 border-slate-900 pb-2.5">
                 <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 40 40" class="shrink-0">
                     <rect x="0" y="0" width="40" height="40" rx="11" fill="#2d7d59" />
-                    <circle cx="20" cy="20" r="15" fill="none" stroke="#86c8a1" stroke-width="1.5" stroke-dasharray="3,2.5" />
-                    <text x="17" y="27" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="22">P</text>
+                    <circle cx="20" cy="20" r="15" fill="none" stroke="#86c8a1" stroke-width="1.5"
+                        stroke-dasharray="3,2.5" />
+                    <text x="17" y="27" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif"
+                        font-weight="900" font-size="22">P</text>
                     <circle cx="27.5" cy="27.5" r="7" fill="#86c8a1" />
-                    <text x="27.5" y="31" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="11">+</text>
+                    <text x="27.5" y="31" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif"
+                        font-weight="900" font-size="11">+</text>
                 </svg>
                 <div class="text-left">
-                    <div id="ctr-kop-company" class="text-[11px] font-black text-slate-900 uppercase tracking-wide">PT PINJAM DONG SOLUSI TEKNOLOGI</div>
-                    <div id="ctr-kop-address" class="text-[9px] text-slate-500">Jl. Data Tomelo, Desa Bunggalo, Kec. Talaga Jaya Kab. Gorontalo</div>
-                    <h3 class="font-black text-[13px] underline mt-0.5 tracking-wide text-black">SURAT PERJANJIAN PINJAMAN UANG</h3>
+                    <div id="ctr-kop-company" class="text-[11px] font-black text-slate-900 uppercase tracking-wide">PT
+                        PINJAM DONG SOLUSI TEKNOLOGI</div>
+                    <div id="ctr-kop-address" class="text-[9px] text-slate-500">Jl. Data Tomelo, Desa Bunggalo, Kec.
+                        Talaga Jaya Kab. Gorontalo</div>
+                    <h3 class="font-black text-[13px] underline mt-0.5 tracking-wide text-black">SURAT PERJANJIAN
+                        PINJAMAN UANG</h3>
                     <p class="text-[9px] text-slate-500">Perjanjian Utang Piutang Mengikat Secara Hukum</p>
                 </div>
             </div>
@@ -870,17 +928,21 @@
                     <p class="mb-2">Pihak Pertama,</p>
                     <div
                         class="inline-flex items-center gap-1.5 px-2 py-1.5 border-[1.5px] border-violet-800 rounded bg-gradient-to-br from-violet-50 via-indigo-50 to-fuchsia-50 mb-2 text-left shadow-inner">
-                        <div class="w-11 h-11 border border-violet-700 bg-white p-[2px] shrink-0 rounded flex items-center justify-center">
+                        <div
+                            class="w-11 h-11 border border-violet-700 bg-white p-[2px] shrink-0 rounded flex items-center justify-center">
                             <img id="ctr-ematerai-qr"
                                 src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&margin=1&ecc=M&data=PINJAMDONG-EMATERAI-PREVIEW"
                                 alt="QR e-Materai" class="pd-qr-img w-10 h-10 object-contain block">
                         </div>
                         <div class="leading-tight">
-                            <div class="text-[6.5px] font-extrabold tracking-wider text-violet-700">METERAI ELEKTRONIK</div>
+                            <div class="text-[6.5px] font-extrabold tracking-wider text-violet-700">METERAI ELEKTRONIK
+                            </div>
                             <div class="text-[10px] font-black text-indigo-950">Rp10.000</div>
                             <div class="text-[5.5px] font-bold text-violet-900">SEPULUH RIBU RUPIAH</div>
                             <div id="ctr-ematerai-sn" class="text-[5px] font-mono text-slate-600">SN:DRAFT-PREVIEW</div>
-                            <span class="inline-block mt-0.5 px-1 py-[1px] bg-amber-600 text-white font-black text-[4.8px] rounded">DRAFT PRA-APPROVAL</span>
+                            <span
+                                class="inline-block mt-0.5 px-1 py-[1px] bg-amber-600 text-white font-black text-[4.8px] rounded">DRAFT
+                                PRA-APPROVAL</span>
                         </div>
                     </div>
                     <div class="h-10 flex items-center justify-center mb-1"><img id="ctr-borrower-sig-preview" src=""
@@ -900,9 +962,11 @@
                 </div>
             </div>
 
-            <div id="ctr-owner-verify-note" class="mt-4 p-2.5 rounded-lg border border-dashed border-amber-400 border-l-4 border-l-amber-600 bg-amber-50 text-amber-900 text-[9.5px] leading-relaxed text-left">
+            <div id="ctr-owner-verify-note"
+                class="mt-4 p-2.5 rounded-lg border border-dashed border-amber-400 border-l-4 border-l-amber-600 bg-amber-50 text-amber-900 text-[9.5px] leading-relaxed text-left">
                 <strong class="block text-[10px] text-amber-800">STATUS VERIFIKASI OWNER: MENUNGGU PENGESAHAN</strong>
-                <span>QR Barcode e-Materai &amp; pernyataan SAH RESMI diverifikasi langsung oleh Owner aktif otomatis setelah pengajuan disetujui oleh Owner.</span>
+                <span>QR Barcode e-Materai &amp; pernyataan SAH RESMI diverifikasi langsung oleh Owner aktif otomatis
+                    setelah pengajuan disetujui oleh Owner.</span>
             </div>
 
             <div class="pt-5 border-t mt-5">
@@ -1181,51 +1245,63 @@
     <!-- MODAL POIN 8 & STAGE 4: EDIT DATA AGEN OLEH ADMIN/OWNER (NIK & PASSWORD TERKUNCI) -->
     <div id="modal-edit-agent"
         class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
-        <div class="bg-white rounded-3xl w-full max-w-lg p-6 shadow-2xl space-y-4 relative border border-slate-100 text-xs max-h-[92vh] overflow-y-auto">
+        <div
+            class="bg-white rounded-3xl w-full max-w-lg p-6 shadow-2xl space-y-4 relative border border-slate-100 text-xs max-h-[92vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b pb-2.5">
                 <h3 class="font-bold text-navy-dark text-sm flex items-center gap-1.5">
                     <i class="fa-solid fa-user-pen text-amber-600"></i> Edit Data Mitra Agen
                 </h3>
-                <button onclick="toggleEditAgentModal(false)" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <button onclick="toggleEditAgentModal(false)" class="text-slate-400 hover:text-slate-700"><i
+                        class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <input type="hidden" id="edit-ag-id">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
                     <label class="block font-semibold text-slate-600 mb-1">Nama Lengkap *</label>
-                    <input type="text" id="edit-ag-name" class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none">
+                    <input type="text" id="edit-ag-name"
+                        class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none">
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-600 mb-1">Email Login *</label>
-                    <input type="email" id="edit-ag-email" class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 outline-none">
+                    <input type="email" id="edit-ag-email"
+                        class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 outline-none">
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-600 mb-1">No. WhatsApp</label>
-                    <input type="tel" id="edit-ag-phone" class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-mono outline-none">
+                    <input type="tel" id="edit-ag-phone"
+                        class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-mono outline-none">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-600 mb-1">NIK KTP Agen <span class="text-[10px] text-amber-700">(Verifikasi Agen)</span></label>
-                    <input type="text" id="edit-ag-nik" maxlength="16" readonly placeholder="Belum diverifikasi oleh Agen"
+                    <label class="block font-semibold text-slate-600 mb-1">NIK KTP Agen <span
+                            class="text-[10px] text-amber-700">(Verifikasi Agen)</span></label>
+                    <input type="text" id="edit-ag-nik" maxlength="16" readonly
+                        placeholder="Belum diverifikasi oleh Agen"
                         class="w-full bg-slate-100 text-slate-500 p-2.5 rounded-xl border border-slate-200 font-mono outline-none cursor-not-allowed">
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-600 mb-1">Total Alokasi Modal (Rp)</label>
-                    <input type="text" id="edit-ag-capital" oninput="formatRupiahInput(this)" class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none">
+                    <input type="text" id="edit-ag-capital" oninput="formatRupiahInput(this)"
+                        class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none">
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-600 mb-1">Ketentuan Bunga Owner (%)</label>
-                    <input type="number" id="edit-ag-rate" step="0.5" class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none">
+                    <input type="number" id="edit-ag-rate" step="0.5"
+                        class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none">
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-600 mb-1">Tenor Default (Hari)</label>
-                    <input type="number" id="edit-ag-tenor" min="1" class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none">
+                    <input type="number" id="edit-ag-tenor" min="1"
+                        class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none">
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-600 mb-1">JTP Default</label>
-                    <input type="date" id="edit-ag-due" class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 font-semibold outline-none">
+                    <input type="date" id="edit-ag-due"
+                        class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 font-semibold outline-none">
                 </div>
                 <div class="md:col-span-2">
                     <label class="block font-semibold text-slate-600 mb-1">Status Agen</label>
-                    <select id="edit-ag-status" class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none">
+                    <select id="edit-ag-status"
+                        class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none">
                         <option value="Aktif">Aktif</option>
                         <option value="Nonaktif">Nonaktif</option>
                         <option value="Blacklist">Blacklist</option>
@@ -1234,9 +1310,11 @@
             </div>
             <div>
                 <label class="block font-semibold text-slate-600 mb-1">Catatan</label>
-                <input type="text" id="edit-ag-notes" class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 outline-none">
+                <input type="text" id="edit-ag-notes"
+                    class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 outline-none">
             </div>
-            <p class="text-[10px] text-slate-400 italic">NIK KTP hanya dapat diisi/dikunci oleh Agen sendiri. Password hanya diubah oleh Agen melalui Profil atau Lupa Password (OTP).</p>
+            <p class="text-[10px] text-slate-400 italic">NIK KTP hanya dapat diisi/dikunci oleh Agen sendiri. Password
+                hanya diubah oleh Agen melalui Profil atau Lupa Password (OTP).</p>
             <button type="button" id="btn-save-edit-agent" onclick="submitEditAgentModal()"
                 class="w-full py-2.5 bg-navy-card hover:bg-navy-dark text-white font-extrabold rounded-xl shadow transition">
                 Simpan Perubahan Data Agen
@@ -1247,12 +1325,14 @@
     <!-- MODAL TOP-UP DANA AGEN TERPISAH (POIN 2 STAGE 4) -->
     <div id="modal-topup-agent"
         class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
-        <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl space-y-4 relative border border-slate-100 text-xs">
+        <div
+            class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl space-y-4 relative border border-slate-100 text-xs">
             <div class="flex justify-between items-center border-b pb-2.5">
                 <h3 class="font-bold text-emerald-800 text-sm flex items-center gap-1.5">
                     <i class="fa-solid fa-circle-plus text-emerald-600"></i> Top-Up Modal Baru ke Agen
                 </h3>
-                <button type="button" onclick="toggleTopupAgentModal(false)" class="text-slate-400 hover:text-slate-700">
+                <button type="button" onclick="toggleTopupAgentModal(false)"
+                    class="text-slate-400 hover:text-slate-700">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
@@ -1260,11 +1340,13 @@
                 <input type="hidden" id="topup-ag-id">
                 <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl">
                     <strong id="topup-ag-name" class="text-navy-dark block text-sm">-</strong>
-                    <span id="topup-ag-current-cap" class="text-[11px] text-emerald-800 font-semibold block mt-0.5">Modal saat ini: Rp 0</span>
+                    <span id="topup-ag-current-cap"
+                        class="text-[11px] text-emerald-800 font-semibold block mt-0.5">Modal saat ini: Rp 0</span>
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-600 mb-1">Nominal Tambahan Dana Baru (Rp) *</label>
-                    <input type="text" id="topup-ag-capital" required placeholder="2.000.000" oninput="formatRupiahInput(this)"
+                    <input type="text" id="topup-ag-capital" required placeholder="2.000.000"
+                        oninput="formatRupiahInput(this)"
                         class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold text-sm outline-none">
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
@@ -1299,17 +1381,20 @@
     <!-- MODAL BAYAR SETORAN AGEN KE OWNER PER-BATCH (POIN 6 STAGE 4) -->
     <div id="modal-agent-pay-owner"
         class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
-        <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl space-y-4 relative border border-slate-100 text-xs max-h-[92vh] overflow-y-auto">
+        <div
+            class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl space-y-4 relative border border-slate-100 text-xs max-h-[92vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b pb-2.5">
                 <h3 class="font-bold text-purple-900 text-sm flex items-center gap-1.5">
                     <i class="fa-solid fa-paper-plane text-purple-600"></i> Bayar Setoran ke Owner
                 </h3>
-                <button type="button" onclick="toggleAgentPayOwnerModal(false)" class="text-slate-400 hover:text-slate-700">
+                <button type="button" onclick="toggleAgentPayOwnerModal(false)"
+                    class="text-slate-400 hover:text-slate-700">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
             <input type="hidden" id="apay-batch-id">
-            <div id="apay-batch-info" class="p-3 bg-purple-50 border border-purple-200 rounded-2xl text-[11px] text-purple-950 font-semibold">
+            <div id="apay-batch-info"
+                class="p-3 bg-purple-50 border border-purple-200 rounded-2xl text-[11px] text-purple-950 font-semibold">
                 Memuat info batch modal...
             </div>
             <div class="flex bg-slate-100 p-1 rounded-2xl gap-1">
@@ -1324,38 +1409,46 @@
             </div>
             <div id="apay-box-bank" class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
                 <div>
-                    <label class="block text-[10px] font-bold text-slate-600 mb-1">Pilih Rekening Penerima Owner:</label>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">Pilih Rekening Penerima
+                        Owner:</label>
                     <select id="apay-bank-select" onchange="onAgentPayBankChoiceChange()"
                         class="w-full bg-white p-2 rounded-xl border border-slate-300 font-bold text-navy-dark outline-none"></select>
                 </div>
-                <div class="flex justify-between"><span class="text-slate-500">Bank:</span><strong id="apay-bank-name" class="text-navy-dark">-</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Bank:</span><strong id="apay-bank-name"
+                        class="text-navy-dark">-</strong></div>
                 <div class="flex justify-between items-center">
                     <span class="text-slate-500">No. Rekening:</span>
                     <div class="flex items-center gap-1.5 font-mono font-bold text-navy-dark">
                         <span id="apay-bank-acc">-</span>
-                        <button type="button" onclick="copyToClipboard(document.getElementById('apay-bank-acc').innerText)"
+                        <button type="button"
+                            onclick="copyToClipboard(document.getElementById('apay-bank-acc').innerText)"
                             class="px-2 py-0.5 bg-slate-200 hover:bg-slate-300 rounded text-[10px]">Salin</button>
                     </div>
                 </div>
-                <div class="flex justify-between"><span class="text-slate-500">Atas Nama:</span><strong id="apay-bank-holder" class="text-slate-700">-</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Atas Nama:</span><strong
+                        id="apay-bank-holder" class="text-slate-700">-</strong></div>
             </div>
-            <div id="apay-box-qris" class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 text-center hidden">
+            <div id="apay-box-qris"
+                class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 text-center hidden">
                 <p class="text-slate-600 font-bold">Scan QRIS Resmi Owner:</p>
                 <div class="inline-block p-2.5 bg-white rounded-2xl border border-slate-200 shadow-sm">
-                    <img id="apay-qris-img" src="" alt="QRIS Owner" class="w-40 h-40 mx-auto object-contain cursor-pointer" onclick="previewImageModal(this.src)">
+                    <img id="apay-qris-img" src="" alt="QRIS Owner"
+                        class="w-40 h-40 mx-auto object-contain cursor-pointer" onclick="previewImageModal(this.src)">
                 </div>
             </div>
             <form onsubmit="submitAgentPayOwnerModal(event)" class="space-y-3">
                 <div>
                     <label class="block font-semibold text-slate-600 mb-1">Nominal Setoran (Rp) *</label>
-                    <input type="text" id="apay-amount" required oninput="formatRupiahInput(this)" placeholder="1.300.000"
+                    <input type="text" id="apay-amount" required oninput="formatRupiahInput(this)"
+                        placeholder="1.300.000"
                         class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none">
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-600 mb-1">Upload Bukti Transfer / QRIS *</label>
                     <input type="file" id="apay-proof" accept="image/*" onchange="handleAgentPayProofChange(this)"
                         class="w-full text-[11px] bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <img id="apay-proof-preview" src="" class="mt-2 h-24 rounded-xl border border-slate-200 hidden object-cover">
+                    <img id="apay-proof-preview" src=""
+                        class="mt-2 h-24 rounded-xl border border-slate-200 hidden object-cover">
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-600 mb-1">Catatan (Opsional)</label>
@@ -1375,7 +1468,8 @@
         class="fixed inset-0 bg-slate-900/65 z-[9998] flex items-center justify-center p-4 hidden backdrop-blur-sm">
         <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl space-y-4 border border-slate-100 text-xs">
             <div class="flex items-start gap-3">
-                <div id="cdlg-icon-box" class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 text-base">
+                <div id="cdlg-icon-box"
+                    class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 text-base">
                     <i id="cdlg-icon" class="fa-solid fa-circle-question"></i>
                 </div>
                 <div class="min-w-0 flex-1">
@@ -1391,7 +1485,8 @@
                 <button type="button" id="cdlg-btn-cancel"
                     class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition">Batal</button>
                 <button type="button" id="cdlg-btn-ok"
-                    class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow transition">Ya, Lanjutkan</button>
+                    class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow transition">Ya,
+                    Lanjutkan</button>
             </div>
         </div>
     </div>
@@ -1399,57 +1494,69 @@
     <!-- MODAL POIN 3: EDIT DATA DEBITUR AGEN (ADMIN & AGEN) -->
     <div id="modal-edit-agent-tx"
         class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
-        <div class="bg-white rounded-3xl w-full max-w-lg p-6 shadow-2xl space-y-3.5 relative border border-slate-100 text-xs max-h-[92vh] overflow-y-auto">
+        <div
+            class="bg-white rounded-3xl w-full max-w-lg p-6 shadow-2xl space-y-3.5 relative border border-slate-100 text-xs max-h-[92vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b pb-2">
                 <h3 class="font-bold text-navy-dark text-sm flex items-center gap-1.5">
                     <i class="fa-solid fa-pen-to-square text-emerald-600"></i> Edit Data Debitur Agen
                 </h3>
-                <button onclick="toggleEditAgentTxModal(false)" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <button onclick="toggleEditAgentTxModal(false)" class="text-slate-400 hover:text-slate-700"><i
+                        class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <input type="hidden" id="edit-agtx-id">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                 <div>
                     <label class="block font-semibold text-slate-600 mb-0.5">Nama Debitur *</label>
-                    <input type="text" id="edit-agtx-name" class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none">
+                    <input type="text" id="edit-agtx-name"
+                        class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none">
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-600 mb-0.5">NIK KTP (16 digit)</label>
-                    <input type="text" id="edit-agtx-nik" maxlength="16" class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-mono outline-none">
+                    <input type="text" id="edit-agtx-nik" maxlength="16"
+                        class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-mono outline-none">
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-600 mb-0.5">No. WhatsApp Debitur</label>
-                    <input type="tel" id="edit-agtx-phone" class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-mono outline-none">
+                    <input type="tel" id="edit-agtx-phone"
+                        class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-mono outline-none">
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-600 mb-0.5">Pekerjaan</label>
-                    <input type="text" id="edit-agtx-job" class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 outline-none">
+                    <input type="text" id="edit-agtx-job"
+                        class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 outline-none">
                 </div>
             </div>
             <div>
                 <label class="block font-semibold text-slate-600 mb-0.5">Alamat KTP Lengkap</label>
-                <textarea id="edit-agtx-address" rows="2" class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 outline-none"></textarea>
+                <textarea id="edit-agtx-address" rows="2"
+                    class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 outline-none"></textarea>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
                 <div>
                     <label class="block font-semibold text-slate-600 mb-0.5">Pokok (Rp) *</label>
-                    <input type="text" id="edit-agtx-amount" oninput="formatRupiahInput(this)" class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 font-bold outline-none">
+                    <input type="text" id="edit-agtx-amount" oninput="formatRupiahInput(this)"
+                        class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 font-bold outline-none">
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-600 mb-0.5">Bunga Agen (%)</label>
-                    <input type="number" id="edit-agtx-rate" step="0.5" class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 font-bold outline-none">
+                    <input type="number" id="edit-agtx-rate" step="0.5"
+                        class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 font-bold outline-none">
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-600 mb-0.5">Tenor (Hari)</label>
-                    <input type="number" id="edit-agtx-tenor" min="1" class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 font-bold outline-none">
+                    <input type="number" id="edit-agtx-tenor" min="1"
+                        class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 font-bold outline-none">
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-600 mb-0.5">JTP (Opsional)</label>
-                    <input type="date" id="edit-agtx-due" class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 outline-none">
+                    <input type="date" id="edit-agtx-due"
+                        class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 outline-none">
                 </div>
             </div>
             <div>
                 <label class="block font-semibold text-slate-600 mb-0.5">Catatan</label>
-                <input type="text" id="edit-agtx-notes" class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 outline-none">
+                <input type="text" id="edit-agtx-notes"
+                    class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 outline-none">
             </div>
             <button type="button" id="btn-save-edit-agtx" onclick="submitEditAgentTxModal()"
                 class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow transition">
@@ -1461,22 +1568,26 @@
     <!-- MODAL POIN 3: BERKAS KTP & SELFIE DEBITUR AGEN (ADMIN & AGEN) -->
     <div id="modal-agent-borrower-files"
         class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
-        <div class="bg-white rounded-3xl w-full max-w-xl p-6 shadow-2xl space-y-4 relative border border-slate-100 text-xs max-h-[92vh] overflow-y-auto">
+        <div
+            class="bg-white rounded-3xl w-full max-w-xl p-6 shadow-2xl space-y-4 relative border border-slate-100 text-xs max-h-[92vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b pb-2.5">
                 <h3 class="font-bold text-navy-dark text-sm flex items-center gap-1.5">
                     <i class="fa-solid fa-id-card text-emerald-600"></i> Berkas &amp; Profil Debitur Agen
                 </h3>
-                <button onclick="toggleAgentBorrowerFilesModal(false)" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <button onclick="toggleAgentBorrowerFilesModal(false)" class="text-slate-400 hover:text-slate-700"><i
+                        class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <div id="agbf-info" class="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-1"></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div class="space-y-1">
                     <span class="font-bold text-slate-700 block">Foto KTP Debitur</span>
-                    <div id="agbf-ktp-box" class="bg-slate-900 rounded-2xl overflow-hidden h-48 flex items-center justify-center"></div>
+                    <div id="agbf-ktp-box"
+                        class="bg-slate-900 rounded-2xl overflow-hidden h-48 flex items-center justify-center"></div>
                 </div>
                 <div class="space-y-1">
                     <span class="font-bold text-slate-700 block">Selfie Pegang KTP (Profil)</span>
-                    <div id="agbf-selfie-box" class="bg-slate-900 rounded-2xl overflow-hidden h-48 flex items-center justify-center"></div>
+                    <div id="agbf-selfie-box"
+                        class="bg-slate-900 rounded-2xl overflow-hidden h-48 flex items-center justify-center"></div>
                 </div>
             </div>
         </div>
@@ -1606,7 +1717,8 @@
                     <div class="plus-badge"><span>+</span></div>
                 </div>
                 <div>
-                    <h1 class="font-black text-sm sm:text-base tracking-tight text-navy-dark leading-none">Pinjam Dong</h1>
+                    <h1 class="font-black text-sm sm:text-base tracking-tight text-navy-dark leading-none">Pinjam Dong
+                    </h1>
                     <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider mt-0.5">By Fanesa Basir</p>
                 </div>
             </div>
@@ -1614,7 +1726,8 @@
             <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0 justify-end">
                 <button type="button" onclick="contactOwnerWhatsApp()"
                     class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-200 transition shrink-0">
-                    <i class="fa-brands fa-whatsapp text-sm"></i> <span class="hidden sm:inline" data-i18n="ask_owner">Tanya Owner</span>
+                    <i class="fa-brands fa-whatsapp text-sm"></i> <span class="hidden sm:inline"
+                        data-i18n="ask_owner">Tanya Owner</span>
                 </button>
 
                 <!-- LONCENG NOTIFIKASI REAL-TIME + BUBBLE UNREAD (POIN 11 STAGE 5) -->
@@ -1633,7 +1746,8 @@
                                 <i class="fa-solid fa-bell text-emerald-600"></i> Notifikasi
                             </strong>
                             <button type="button" onclick="markAllNotifsRead()"
-                                class="text-[10px] font-bold text-emerald-700 hover:underline">Tandai Dibaca Semua</button>
+                                class="text-[10px] font-bold text-emerald-700 hover:underline">Tandai Dibaca
+                                Semua</button>
                         </div>
                         <div id="nav-notif-list" class="max-h-80 overflow-y-auto divide-y divide-slate-100">
                             <p class="p-4 text-center text-slate-400 italic">Belum ada notifikasi.</p>
@@ -1752,7 +1866,8 @@
 
     <!-- VIEW 2: DASHBOARD PEMINJAM -->
     <main id="view-borrower" class="flex-1 max-w-4xl mx-auto w-full p-4 md:p-6 space-y-6 hidden">
-        <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/80 shadow-sm flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+        <div
+            class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/80 shadow-sm flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0 flex-1">
                 <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-100 text-amber-900 font-black text-base flex items-center justify-center border border-amber-200 overflow-hidden shrink-0"
                     id="b-avatar-container">
@@ -1760,8 +1875,10 @@
                     <img id="b-avatar-img" src="" class="w-full h-full object-cover hidden">
                 </div>
                 <div class="min-w-0 flex-1">
-                    <h2 class="font-black text-sm sm:text-base text-navy-dark truncate" id="b-welcome-name">Hello, Resky Thalib</h2>
-                    <p class="text-[11px] sm:text-xs text-slate-400 font-mono truncate max-w-full" id="b-user-email">reskythalib08@gmail.com</p>
+                    <h2 class="font-black text-sm sm:text-base text-navy-dark truncate" id="b-welcome-name">Hello, Resky
+                        Thalib</h2>
+                    <p class="text-[11px] sm:text-xs text-slate-400 font-mono truncate max-w-full" id="b-user-email">
+                        reskythalib08@gmail.com</p>
                 </div>
             </div>
             <button onclick="contactOwnerWhatsApp()"
@@ -2018,14 +2135,18 @@
                             <div id="ktp-scanner-laser" class="hidden scanner-active-laser"></div>
                             <div
                                 class="pointer-events-none absolute inset-2.5 border-2 border-dashed border-emerald-400/70 rounded-xl">
-                                <div class="absolute top-[18%] left-[5%] w-[58%] h-[16%] border border-white/70 rounded bg-white/5 flex items-center pl-1.5">
+                                <div
+                                    class="absolute top-[18%] left-[5%] w-[58%] h-[16%] border border-white/70 rounded bg-white/5 flex items-center pl-1.5">
                                     <span class="text-[8px] font-bold text-emerald-200">KOTAK NIK</span>
                                 </div>
-                                <div class="absolute top-[18%] right-[5%] w-[24%] h-[48%] border border-white/70 rounded bg-white/5 flex items-end justify-center pb-0.5">
+                                <div
+                                    class="absolute top-[18%] right-[5%] w-[24%] h-[48%] border border-white/70 rounded bg-white/5 flex items-end justify-center pb-0.5">
                                     <span class="text-[7px] font-bold text-emerald-200">FOTO</span>
                                 </div>
                                 <div class="absolute bottom-1 inset-x-0 text-center">
-                                    <span class="text-[9px] font-bold text-emerald-200 bg-slate-900/70 px-2 py-0.5 rounded">Lurus Lanskap • Teks Jelas • Tidak Terbalik</span>
+                                    <span
+                                        class="text-[9px] font-bold text-emerald-200 bg-slate-900/70 px-2 py-0.5 rounded">Lurus
+                                        Lanskap • Teks Jelas • Tidak Terbalik</span>
                                 </div>
                             </div>
                             <span id="ktp-empty-text" class="text-slate-400 text-center px-4">
@@ -2043,7 +2164,8 @@
                             <label
                                 class="flex-1 py-2.5 bg-navy-card hover:bg-navy-dark text-white font-bold rounded-xl text-center cursor-pointer transition min-w-[130px]">
                                 <i class="fa-solid fa-folder-open mr-1"></i> Upload / File HP
-                                <input type="file" id="input-file-ktp" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="hidden"
+                                <input type="file" id="input-file-ktp"
+                                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="hidden"
                                     onclick="this.removeAttribute('capture'); this.value='';"
                                     onchange="handleKtpFileChosen(event)">
                             </label>
@@ -2117,7 +2239,8 @@
                     <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
                         <label class="block font-bold text-navy-dark">2. Foto Selfie Peminjam Memegang KTP *</label>
                         <div class="img-preview-box relative">
-                            <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-between py-2">
+                            <div
+                                class="pointer-events-none absolute inset-0 flex flex-col items-center justify-between py-2">
                                 <div class="w-16 h-20 rounded-full border border-dashed border-sky-400/80"></div>
                                 <div class="w-28 h-12 rounded-lg border border-dashed border-emerald-400/80"></div>
                             </div>
@@ -2135,7 +2258,8 @@
                             <label
                                 class="flex-1 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl text-center cursor-pointer transition min-w-[130px]">
                                 <i class="fa-solid fa-folder-open mr-1"></i> Upload dari File
-                                <input type="file" id="input-file-selfie" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="hidden"
+                                <input type="file" id="input-file-selfie"
+                                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="hidden"
                                     onclick="this.removeAttribute('capture'); this.value='';"
                                     onchange="handleSelfieFileChosen(event)">
                             </label>
@@ -2250,11 +2374,15 @@
             <!-- PROTEKSI TAB TAGIHAN JIKA BELUM ADA PINJAMAN AKTIF (POIN 5 STAGE 5) -->
             <div id="bill-no-loan-empty"
                 class="hidden p-8 bg-slate-50 border border-dashed border-slate-300 rounded-2xl text-center space-y-3">
-                <div class="w-14 h-14 mx-auto rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-2xl">
+                <div
+                    class="w-14 h-14 mx-auto rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-2xl">
                     <i class="fa-solid fa-file-invoice-dollar"></i>
                 </div>
-                <h4 class="font-extrabold text-navy-dark text-sm" data-i18n="bill_empty_title">Anda Belum Memiliki Pengajuan / Pinjaman Aktif</h4>
-                <p class="text-[11px] text-slate-500 max-w-md mx-auto" data-i18n="bill_empty_desc">Rekening tujuan pembayaran dan QRIS perusahaan hanya akan tampil apabila Anda sudah memiliki tagihan pinjaman yang sedang berjalan.</p>
+                <h4 class="font-extrabold text-navy-dark text-sm" data-i18n="bill_empty_title">Anda Belum Memiliki
+                    Pengajuan / Pinjaman Aktif</h4>
+                <p class="text-[11px] text-slate-500 max-w-md mx-auto" data-i18n="bill_empty_desc">Rekening tujuan
+                    pembayaran dan QRIS perusahaan hanya akan tampil apabila Anda sudah memiliki tagihan pinjaman yang
+                    sedang berjalan.</p>
                 <button type="button" onclick="switchBorrowerTab('apply')"
                     class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow transition">
                     Ajukan Pinjaman Sekarang
@@ -2310,7 +2438,8 @@
 
                 <div id="pay-box-bank" class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
                     <div id="pay-bank-select-wrap" class="pb-2 border-b border-slate-200">
-                        <label class="block text-[10px] font-bold text-slate-600 mb-1">Pilih Rekening Penerima Owner:</label>
+                        <label class="block text-[10px] font-bold text-slate-600 mb-1">Pilih Rekening Penerima
+                            Owner:</label>
                         <select id="pay-bank-select" onchange="onBorrowerBankChoiceChange()"
                             class="w-full bg-white p-2 rounded-xl border border-slate-300 font-bold text-navy-dark text-xs outline-none"></select>
                     </div>
@@ -2633,17 +2762,24 @@
                         <div id="st-wow-highlight-card"
                             class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-3">
                             <div>
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Analisis Pendapatan Mingguan (Week vs Week)</span>
-                                <h4 id="st-wow-headline" class="font-extrabold text-sm sm:text-base text-navy-dark mt-0.5">Menghitung perbandingan minggu ini vs minggu lalu...</h4>
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Analisis
+                                    Pendapatan Mingguan (Week vs Week)</span>
+                                <h4 id="st-wow-headline"
+                                    class="font-extrabold text-sm sm:text-base text-navy-dark mt-0.5">Menghitung
+                                    perbandingan minggu ini vs minggu lalu...</h4>
                                 <p id="st-wow-subtext" class="text-[11px] text-slate-500 mt-0.5">-</p>
                             </div>
-                            <span id="st-wow-badge" class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 font-black text-xs">0%</span>
+                            <span id="st-wow-badge"
+                                class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 font-black text-xs">0%</span>
                         </div>
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                            <div class="lg:col-span-2 bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
+                            <div
+                                class="lg:col-span-2 bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
                                 <div class="flex justify-between items-center">
                                     <h4 class="font-bold text-navy-dark text-sm flex items-center gap-1.5">
-                                        <i class="fa-solid fa-chart-line text-emerald-600"></i> Tren Pemasukan 7 Hari (Minggu Ini vs Minggu Lalu)
+                                        <i class="fa-solid fa-chart-line text-emerald-600"></i> Tren Pemasukan 7 Hari
+                                        (Minggu Ini vs Minggu Lalu)
                                     </h4>
                                 </div>
                                 <div class="h-56 relative"><canvas id="owner-line-chart"></canvas></div>
@@ -2904,7 +3040,8 @@
                             <h4 class="font-bold text-emerald-900 text-sm flex items-center gap-1.5">
                                 <i class="fa-solid fa-user-plus text-emerald-600"></i> Tambah Mitra Agen Baru
                             </h4>
-                            <p class="text-[11px] text-slate-500">Daftarkan Mitra Agen baru beserta modal awalnya. Untuk menambah dana ke Agen yang sudah ada, klik tombol <b>+ Top-Up</b> pada daftar mitra.</p>
+                            <p class="text-[11px] text-slate-500">Daftarkan Mitra Agen baru beserta modal awalnya. Untuk
+                                menambah dana ke Agen yang sudah ada, klik tombol <b>+ Top-Up</b> pada daftar mitra.</p>
                             <form onsubmit="handleSaveAgentSubmit(event)" class="space-y-2.5">
                                 <input type="text" id="ag-form-name" required placeholder="Nama Lengkap Agen *"
                                     class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 outline-none font-bold">
@@ -2951,7 +3088,8 @@
                                         class="rounded accent-emerald-600">
                                     <span>Potong dari Plafond Likuiditas Utama Owner</span>
                                 </label>
-                                <p class="text-[10px] text-slate-400 italic">Agen akan memverifikasi NIK KTP-nya sendiri setelah login sebelum dapat menyalurkan dana.</p>
+                                <p class="text-[10px] text-slate-400 italic">Agen akan memverifikasi NIK KTP-nya sendiri
+                                    setelah login sebelum dapat menyalurkan dana.</p>
                                 <button type="submit" id="btn-save-agent"
                                     class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow transition">
                                     Daftarkan Agen Baru &amp; Alokasikan Modal
@@ -2964,11 +3102,16 @@
                             <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
                                 <div class="flex flex-wrap bg-slate-100 p-1 rounded-2xl gap-1">
                                     <button type="button" id="st-agbtn-mitra" onclick="switchOwnerAgentSubTab('mitra')"
-                                        class="px-3 py-1.5 rounded-xl bg-navy-card text-white font-bold text-[11px] transition">Daftar Agen</button>
-                                    <button type="button" id="st-agbtn-debitur" onclick="switchOwnerAgentSubTab('debitur')"
-                                        class="px-3 py-1.5 rounded-xl text-slate-600 hover:bg-white font-bold text-[11px] transition">Debitur Agen</button>
-                                    <button type="button" id="st-agbtn-mutasi" onclick="switchOwnerAgentSubTab('mutasi')"
-                                        class="px-3 py-1.5 rounded-xl text-slate-600 hover:bg-white font-bold text-[11px] transition">Mutasi Modal &amp; Setoran</button>
+                                        class="px-3 py-1.5 rounded-xl bg-navy-card text-white font-bold text-[11px] transition">Daftar
+                                        Agen</button>
+                                    <button type="button" id="st-agbtn-debitur"
+                                        onclick="switchOwnerAgentSubTab('debitur')"
+                                        class="px-3 py-1.5 rounded-xl text-slate-600 hover:bg-white font-bold text-[11px] transition">Debitur
+                                        Agen</button>
+                                    <button type="button" id="st-agbtn-mutasi"
+                                        onclick="switchOwnerAgentSubTab('mutasi')"
+                                        class="px-3 py-1.5 rounded-xl text-slate-600 hover:bg-white font-bold text-[11px] transition">Mutasi
+                                        Modal &amp; Setoran</button>
                                 </div>
                                 <button type="button" onclick="loadAgentsOverviewData(true)"
                                     class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-xl text-[10px] font-bold">
@@ -2980,7 +3123,8 @@
                             <div id="st-agtab-mitra" class="space-y-3">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <div class="relative flex-1 min-w-[180px] max-w-xs">
-                                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
+                                        <i
+                                            class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
                                         <input type="text" id="agm-search" oninput="renderOwnerAgentMitraTable(true)"
                                             placeholder="Cari nama, email, NIK, atau ID Agen..."
                                             class="w-full pl-7 pr-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] outline-none">
@@ -3004,7 +3148,9 @@
                                         <tbody id="ag-list-tbody" class="divide-y divide-slate-100"></tbody>
                                     </table>
                                 </div>
-                                <div id="agm-pagination-bar" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]"></div>
+                                <div id="agm-pagination-bar"
+                                    class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                                </div>
                             </div>
 
                             <!-- SUB-TAB 2: DATA DEBITUR KELOLAAN AGEN -->
@@ -3018,8 +3164,10 @@
                                             <option value="Lunas">Sudah Lunas</option>
                                         </select>
                                         <div class="relative flex-1 min-w-[170px] max-w-xs">
-                                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
-                                            <input type="text" id="agdeb-search" oninput="renderOwnerAgentDebiturTable(true)"
+                                            <i
+                                                class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
+                                            <input type="text" id="agdeb-search"
+                                                oninput="renderOwnerAgentDebiturTable(true)"
                                                 placeholder="Cari debitur, NIK, WA, atau Agen..."
                                                 class="w-full pl-7 pr-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] outline-none">
                                         </div>
@@ -3043,14 +3191,17 @@
                                         <tbody id="ag-borrowers-admin-tbody" class="divide-y divide-slate-100"></tbody>
                                     </table>
                                 </div>
-                                <div id="agdeb-pagination-bar" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]"></div>
+                                <div id="agdeb-pagination-bar"
+                                    class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                                </div>
                             </div>
 
                             <!-- SUB-TAB 3: MUTASI MODAL OWNER & VERIFIKASI SETORAN -->
                             <div id="st-agtab-mutasi" class="space-y-3 hidden">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <div class="relative flex-1 min-w-[180px] max-w-xs">
-                                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
+                                        <i
+                                            class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
                                         <input type="text" id="agmut-search" oninput="renderOwnerAgentMutasiTable(true)"
                                             placeholder="Cari ID mutasi, batch, atau nama Agen..."
                                             class="w-full pl-7 pr-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] outline-none">
@@ -3074,7 +3225,9 @@
                                         <tbody id="ag-tx-tbody" class="divide-y divide-slate-100"></tbody>
                                     </table>
                                 </div>
-                                <div id="agmut-pagination-bar" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]"></div>
+                                <div id="agmut-pagination-bar"
+                                    class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -3140,13 +3293,15 @@
                                 <!-- KONTAK SUPPORT IT FOOTER (POIN 8 STAGE 5) -->
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1 border-t border-slate-100">
                                     <div>
-                                        <label class="block font-semibold text-sky-800 mb-1">Email Support Aplikasi (Footer)</label>
+                                        <label class="block font-semibold text-sky-800 mb-1">Email Support Aplikasi
+                                            (Footer)</label>
                                         <input type="email" id="sett-support-email" value="support@pinjamdong.id"
                                             placeholder="support@pinjamdong.id"
                                             class="w-full bg-sky-50/50 p-2.5 rounded-xl border border-sky-200 outline-none">
                                     </div>
                                     <div>
-                                        <label class="block font-semibold text-emerald-800 mb-1">No. WA Support IT (Footer)</label>
+                                        <label class="block font-semibold text-emerald-800 mb-1">No. WA Support IT
+                                            (Footer)</label>
                                         <input type="tel" id="sett-support-phone" value="085135534450"
                                             placeholder="0851xxxxxxxx"
                                             class="w-full bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-200 font-mono outline-none">
@@ -3198,12 +3353,15 @@
                                     </div>
                                     <!-- MULTI REKENING OWNER (SYNC KE AGEN & USER — POIN 5 STAGE 4) -->
                                     <div class="pt-3 mt-2 border-t border-dashed border-slate-200 space-y-2">
-                                        <label class="block font-bold text-slate-700 text-[11px]">Rekening Penerima Tambahan (Sync ke Agen &amp; Debitur):</label>
+                                        <label class="block font-bold text-slate-700 text-[11px]">Rekening Penerima
+                                            Tambahan (Sync ke Agen &amp; Debitur):</label>
                                         <div id="sett-extra-banks-list" class="space-y-1.5">
-                                            <p class="text-[10px] text-slate-400 italic">Belum ada rekening tambahan.</p>
+                                            <p class="text-[10px] text-slate-400 italic">Belum ada rekening tambahan.
+                                            </p>
                                         </div>
                                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 pt-1">
-                                            <input type="text" id="sett-extra-bank-name" placeholder="Nama Bank (BCA/BRI)"
+                                            <input type="text" id="sett-extra-bank-name"
+                                                placeholder="Nama Bank (BCA/BRI)"
                                                 class="bg-slate-50 p-2 rounded-xl border border-slate-200 font-bold outline-none">
                                             <input type="text" id="sett-extra-bank-no" placeholder="Nomor Rekening"
                                                 class="bg-slate-50 p-2 rounded-xl border border-slate-200 font-mono outline-none">
@@ -3211,7 +3369,8 @@
                                                 <input type="text" id="sett-extra-bank-holder" placeholder="Atas Nama"
                                                     class="flex-1 min-w-0 bg-slate-50 p-2 rounded-xl border border-slate-200 outline-none">
                                                 <button type="button" onclick="addExtraOwnerBank()"
-                                                    class="px-2.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shrink-0">+ Tambah</button>
+                                                    class="px-2.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shrink-0">+
+                                                    Tambah</button>
                                             </div>
                                         </div>
                                     </div>
@@ -3380,7 +3539,8 @@
                 </div>
                 <div class="min-w-0">
                     <h4 class="font-extrabold text-amber-950 text-xs sm:text-sm">Verifikasi NIK KTP Agen Diperlukan</h4>
-                    <p class="text-[11px] text-amber-900 mt-0.5">Anda belum memverifikasi NIK KTP (16 digit). Penyaluran dana ke Debitur masih dikunci sampai Anda memverifikasi NIK Anda sendiri.</p>
+                    <p class="text-[11px] text-amber-900 mt-0.5">Anda belum memverifikasi NIK KTP (16 digit). Penyaluran
+                        dana ke Debitur masih dikunci sampai Anda memverifikasi NIK Anda sendiri.</p>
                 </div>
             </div>
             <button type="button" onclick="switchAgentTab('report')"
@@ -3444,7 +3604,8 @@
                     <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-2.5">
                         <div>
                             <h4 class="font-bold text-navy-dark text-sm">Ringkasan Kinerja &amp; Keuntungan Agen</h4>
-                            <p class="text-[11px] text-slate-500">Pantau serapan dana, tagihan debitur, keuntungan bersih &amp; progres pelunasan Owner.</p>
+                            <p class="text-[11px] text-slate-500">Pantau serapan dana, tagihan debitur, keuntungan
+                                bersih &amp; progres pelunasan Owner.</p>
                         </div>
                         <button type="button" onclick="switchAgentTab('disburse')"
                             class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-[11px]">
@@ -3461,7 +3622,8 @@
                                 <span id="agp-bar-disb-label">0%</span>
                             </div>
                             <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                                <div id="agp-bar-disb" class="h-full bg-emerald-500 rounded-full transition-all" style="width:0%"></div>
+                                <div id="agp-bar-disb" class="h-full bg-emerald-500 rounded-full transition-all"
+                                    style="width:0%"></div>
                             </div>
                         </div>
                         <div>
@@ -3470,7 +3632,8 @@
                                 <span id="agp-bar-repay-label">0%</span>
                             </div>
                             <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                                <div id="agp-bar-repay" class="h-full bg-purple-600 rounded-full transition-all" style="width:0%"></div>
+                                <div id="agp-bar-repay" class="h-full bg-purple-600 rounded-full transition-all"
+                                    style="width:0%"></div>
                             </div>
                         </div>
                     </div>
@@ -3481,7 +3644,9 @@
                         <h4 class="font-bold text-navy-dark text-sm flex items-center gap-1.5">
                             <i class="fa-solid fa-bell text-amber-500"></i> Reminder Debitur Agen
                         </h4>
-                        <span id="agp-active-deb-badge" class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full text-[10px] font-bold">0 Aktif</span>
+                        <span id="agp-active-deb-badge"
+                            class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full text-[10px] font-bold">0
+                            Aktif</span>
                     </div>
                     <div id="agp-reminder-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
                         <p class="text-slate-400 italic text-center py-4">Belum ada debitur aktif.</p>
@@ -3504,16 +3669,20 @@
                 <div id="agp-wow-highlight-card"
                     class="bg-white p-4 rounded-3xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Analisis Penyaluran &amp; Laba Mingguan (Week vs Week)</span>
-                        <h4 id="agp-wow-headline" class="font-extrabold text-sm text-navy-dark mt-0.5">Menghitung perbandingan minggu ini vs minggu lalu...</h4>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Analisis
+                            Penyaluran &amp; Laba Mingguan (Week vs Week)</span>
+                        <h4 id="agp-wow-headline" class="font-extrabold text-sm text-navy-dark mt-0.5">Menghitung
+                            perbandingan minggu ini vs minggu lalu...</h4>
                         <p id="agp-wow-subtext" class="text-[11px] text-slate-500 mt-0.5">-</p>
                     </div>
-                    <span id="agp-wow-badge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-black text-xs">0%</span>
+                    <span id="agp-wow-badge"
+                        class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-black text-xs">0%</span>
                 </div>
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                     <div class="lg:col-span-2 bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-2.5">
                         <h4 class="font-bold text-navy-dark text-sm flex items-center gap-1.5">
-                            <i class="fa-solid fa-chart-line text-emerald-600"></i> Tren Mingguan (Minggu Ini vs Minggu Lalu)
+                            <i class="fa-solid fa-chart-line text-emerald-600"></i> Tren Mingguan (Minggu Ini vs Minggu
+                            Lalu)
                         </h4>
                         <div class="h-48 relative"><canvas id="agent-line-chart"></canvas></div>
                     </div>
@@ -3531,9 +3700,11 @@
                 <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-2.5">
                     <div>
                         <h4 class="font-bold text-navy-dark text-sm flex items-center gap-1.5">
-                            <i class="fa-solid fa-layer-group text-emerald-600"></i> Rincian Dana &amp; Keuntungan Per-Batch dari Owner
+                            <i class="fa-solid fa-layer-group text-emerald-600"></i> Rincian Dana &amp; Keuntungan
+                            Per-Batch dari Owner
                         </h4>
-                        <p class="text-[11px] text-slate-500">Setiap pencairan dana dari Owner dipisahkan per batch agar JTP, jumlah transaksi tersalur, &amp; margin laba tiap batch tetap akurat.</p>
+                        <p class="text-[11px] text-slate-500">Setiap pencairan dana dari Owner dipisahkan per batch agar
+                            JTP, jumlah transaksi tersalur, &amp; margin laba tiap batch tetap akurat.</p>
                     </div>
                     <button type="button" onclick="switchAgentTab('setor')"
                         class="px-3 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 font-bold rounded-xl text-[11px]">
@@ -3541,7 +3712,8 @@
                     </button>
                 </div>
                 <div id="agp-batches-summary-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <p class="text-slate-400 italic py-4 col-span-full text-center">Memuat rincian batch dana Owner...</p>
+                    <p class="text-slate-400 italic py-4 col-span-full text-center">Memuat rincian batch dana Owner...
+                    </p>
                 </div>
             </div>
         </div>
@@ -3553,18 +3725,27 @@
                     <h4 class="font-bold text-navy-dark text-sm flex items-center gap-1.5">
                         <i class="fa-solid fa-plus-circle text-emerald-600"></i> Catat Penyaluran Debitur
                     </h4>
-                    <span id="agp-ocr-badge" class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[10px] font-bold rounded">OCR Siap</span>
+                    <span id="agp-ocr-badge"
+                        class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[10px] font-bold rounded">OCR Siap</span>
                 </div>
                 <form onsubmit="handleAgentTxSubmit(event)" class="space-y-2.5">
                     <!-- 1. UPLOAD KTP + OCR DIPERKETAT -->
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-700 mb-1">1. Foto KTP Debitur (OCR Otomatis) *</label>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">1. Foto KTP Debitur (OCR
+                            Otomatis) *</label>
                         <div class="img-preview-box !h-32 bg-slate-900 relative">
-                            <div class="pointer-events-none absolute inset-2 border border-dashed border-emerald-400/70 rounded-xl">
-                                <div class="absolute top-[18%] left-[5%] w-[58%] h-[18%] border border-white/60 rounded bg-white/5 flex items-center pl-1"><span class="text-[7px] font-bold text-emerald-200">KOTAK NIK</span></div>
-                                <div class="absolute top-[18%] right-[5%] w-[24%] h-[48%] border border-white/60 rounded bg-white/5 flex items-end justify-center pb-0.5"><span class="text-[7px] font-bold text-emerald-200">FOTO</span></div>
+                            <div
+                                class="pointer-events-none absolute inset-2 border border-dashed border-emerald-400/70 rounded-xl">
+                                <div
+                                    class="absolute top-[18%] left-[5%] w-[58%] h-[18%] border border-white/60 rounded bg-white/5 flex items-center pl-1">
+                                    <span class="text-[7px] font-bold text-emerald-200">KOTAK NIK</span></div>
+                                <div
+                                    class="absolute top-[18%] right-[5%] w-[24%] h-[48%] border border-white/60 rounded bg-white/5 flex items-end justify-center pb-0.5">
+                                    <span class="text-[7px] font-bold text-emerald-200">FOTO</span></div>
                             </div>
-                            <span id="agp-ktp-empty" class="text-[11px] text-slate-300 text-center px-3 relative z-10">Gunakan Kamera KTP atau Upload dari Device</span>
+                            <span id="agp-ktp-empty"
+                                class="text-[11px] text-slate-300 text-center px-3 relative z-10">Gunakan Kamera KTP
+                                atau Upload dari Device</span>
                             <img id="agp-ktp-preview" src="" class="hidden relative z-10">
                             <div id="agp-ocr-laser" class="scan-laser hidden"></div>
                         </div>
@@ -3573,33 +3754,43 @@
                                 class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-center text-[11px] shadow-xs">
                                 <i class="fa-solid fa-video mr-1"></i> Kamera KTP
                             </button>
-                            <label class="flex-1 py-2 bg-navy-card hover:bg-navy-dark text-white font-bold rounded-xl text-center cursor-pointer text-[11px]">
+                            <label
+                                class="flex-1 py-2 bg-navy-card hover:bg-navy-dark text-white font-bold rounded-xl text-center cursor-pointer text-[11px]">
                                 <i class="fa-solid fa-folder-open mr-1"></i> Upload File
-                                <input type="file" id="agp-file-ktp" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                                <input type="file" id="agp-file-ktp"
+                                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
                                     onclick="this.removeAttribute('capture'); this.value='';"
                                     onchange="handleAgentKtpChosen(event)" class="hidden">
                             </label>
-                            <button type="button" id="agp-btn-rotate-ktp" onclick="rotateAgentKtpAndRescan()" class="hidden px-3 py-2 bg-amber-100 text-amber-800 font-bold rounded-xl text-[11px]">
+                            <button type="button" id="agp-btn-rotate-ktp" onclick="rotateAgentKtpAndRescan()"
+                                class="hidden px-3 py-2 bg-amber-100 text-amber-800 font-bold rounded-xl text-[11px]">
                                 <i class="fa-solid fa-rotate-right"></i> Putar 90°
                             </button>
                         </div>
                     </div>
 
                     <!-- PERINGATAN OCR & ANOMALI -->
-                    <div id="agp-ocr-warning-box" class="hidden rounded-xl border border-amber-400 bg-amber-50 p-2.5 space-y-1">
-                        <p class="text-[10px] font-black text-amber-900">Harap Periksa Kembali Inputan Jika Sesuai, karena jika tidak sesuai maka akan di Tolak</p>
-                        <ul id="agp-anomaly-list" class="text-[10px] font-semibold text-rose-700 list-disc pl-4 hidden"></ul>
+                    <div id="agp-ocr-warning-box"
+                        class="hidden rounded-xl border border-amber-400 bg-amber-50 p-2.5 space-y-1">
+                        <p class="text-[10px] font-black text-amber-900">Harap Periksa Kembali Inputan Jika Sesuai,
+                            karena jika tidak sesuai maka akan di Tolak</p>
+                        <ul id="agp-anomaly-list" class="text-[10px] font-semibold text-rose-700 list-disc pl-4 hidden">
+                        </ul>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div>
-                            <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">NIK KTP (16 Digit) *</label>
-                            <input type="text" id="agp-borrower-nik" maxlength="16" required oninput="runAgentKtpAnomalyChecks()" placeholder="3171xxxxxxxxxxxx"
+                            <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">NIK KTP (16 Digit)
+                                *</label>
+                            <input type="text" id="agp-borrower-nik" maxlength="16" required
+                                oninput="runAgentKtpAnomalyChecks()" placeholder="3171xxxxxxxxxxxx"
                                 class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 font-mono outline-none">
                         </div>
                         <div>
-                            <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Nama Sesuai KTP *</label>
-                            <input type="text" id="agp-borrower-name" required oninput="runAgentKtpAnomalyChecks()" placeholder="Nama Lengkap Debitur"
+                            <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Nama Sesuai KTP
+                                *</label>
+                            <input type="text" id="agp-borrower-name" required oninput="runAgentKtpAnomalyChecks()"
+                                placeholder="Nama Lengkap Debitur"
                                 class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 font-bold outline-none">
                         </div>
                     </div>
@@ -3607,27 +3798,33 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Pekerjaan *</label>
-                            <input type="text" id="agp-borrower-job" required oninput="runAgentKtpAnomalyChecks()" placeholder="Pekerjaan Debitur"
+                            <input type="text" id="agp-borrower-job" required oninput="runAgentKtpAnomalyChecks()"
+                                placeholder="Pekerjaan Debitur"
                                 class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 outline-none">
                         </div>
                         <div>
-                            <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">No. Telepon / WA *</label>
+                            <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">No. Telepon / WA
+                                *</label>
                             <input type="tel" id="agp-borrower-phone" required placeholder="08xxxxxxxxxx"
                                 class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 font-mono outline-none">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Alamat KTP Lengkap *</label>
-                        <textarea id="agp-borrower-address" rows="2" required oninput="runAgentKtpAnomalyChecks()" placeholder="Jalan, RT/RW, Desa/Kelurahan, Kecamatan"
+                        <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Alamat KTP Lengkap
+                            *</label>
+                        <textarea id="agp-borrower-address" rows="2" required oninput="runAgentKtpAnomalyChecks()"
+                            placeholder="Jalan, RT/RW, Desa/Kelurahan, Kecamatan"
                             class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 outline-none"></textarea>
                     </div>
 
                     <!-- 2. SELFIE PEGANG KTP (PROFIL DEBITUR) -->
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-700 mb-1">2. Selfie Pegang KTP (Jadi Profil Debitur) *</label>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">2. Selfie Pegang KTP (Jadi Profil
+                            Debitur) *</label>
                         <div class="flex items-center gap-2.5 p-2.5 bg-slate-50 rounded-xl border border-slate-200">
-                            <div class="w-14 h-14 rounded-xl bg-slate-200 overflow-hidden flex items-center justify-center shrink-0">
+                            <div
+                                class="w-14 h-14 rounded-xl bg-slate-200 overflow-hidden flex items-center justify-center shrink-0">
                                 <img id="agp-selfie-preview" src="" class="w-full h-full object-cover hidden">
                                 <i id="agp-selfie-empty" class="fa-solid fa-user text-slate-400 text-lg"></i>
                             </div>
@@ -3636,9 +3833,11 @@
                                     class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-center text-[11px]">
                                     <i class="fa-solid fa-camera-retro mr-1"></i> Kamera Selfie
                                 </button>
-                                <label class="flex-1 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold rounded-xl text-center cursor-pointer text-[11px]">
+                                <label
+                                    class="flex-1 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold rounded-xl text-center cursor-pointer text-[11px]">
                                     <i class="fa-solid fa-folder-open mr-1"></i> Upload File
-                                    <input type="file" id="agp-file-selfie" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                                    <input type="file" id="agp-file-selfie"
+                                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
                                         onclick="this.removeAttribute('capture'); this.value='';"
                                         onchange="handleAgentSelfieChosen(event)" class="hidden">
                                 </label>
@@ -3648,14 +3847,17 @@
 
                     <!-- 3. SUMBER BATCH DANA & PENGATURAN PINJAMAN AGEN -->
                     <div id="agp-fund-select-wrap">
-                        <label class="block text-[10px] text-slate-600 font-bold mb-0.5">Sumber Batch Dana Owner *</label>
+                        <label class="block text-[10px] text-slate-600 font-bold mb-0.5">Sumber Batch Dana Owner
+                            *</label>
                         <select id="agp-fund-select" onchange="updateAgentCalcPreview()"
                             class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 font-bold text-navy-dark outline-none"></select>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label class="block text-[10px] text-slate-500 font-semibold mb-0.5">Bunga Agen (%) *</label>
-                            <input type="number" id="agp-agent-rate" required value="35" step="0.5" oninput="updateAgentCalcPreview()"
+                            <label class="block text-[10px] text-slate-500 font-semibold mb-0.5">Bunga Agen (%)
+                                *</label>
+                            <input type="number" id="agp-agent-rate" required value="35" step="0.5"
+                                oninput="updateAgentCalcPreview()"
                                 class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 font-bold outline-none">
                         </div>
                         <div>
@@ -3665,12 +3867,14 @@
                         </div>
                     </div>
                     <div>
-                        <label class="block text-[10px] text-slate-500 font-semibold mb-0.5">Nominal Pokok Disalurkan (Rp) *</label>
+                        <label class="block text-[10px] text-slate-500 font-semibold mb-0.5">Nominal Pokok Disalurkan
+                            (Rp) *</label>
                         <input type="text" id="agp-amount" required placeholder="1.000.000"
                             oninput="formatRupiahInput(this); updateAgentCalcPreview();"
                             class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 font-bold outline-none">
                     </div>
-                    <div class="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl flex justify-between text-[11px]">
+                    <div
+                        class="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl flex justify-between text-[11px]">
                         <span>Tagihan Debitur: <strong id="agp-calc-tagihan" class="text-navy-dark">Rp 0</strong></span>
                         <span>Margin Anda: <strong id="agp-calc-laba" class="text-emerald-700">Rp 0</strong></span>
                     </div>
@@ -3687,7 +3891,8 @@
                 <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-2.5">
                     <div>
                         <h4 class="font-bold text-navy-dark text-sm">Daftar Debitur Kelolaan Agen</h4>
-                        <p class="text-[10px] text-slate-400">Filter berdasarkan status, cari nama/NIK, atau unduh laporan CSV.</p>
+                        <p class="text-[10px] text-slate-400">Filter berdasarkan status, cari nama/NIK, atau unduh
+                            laporan CSV.</p>
                     </div>
                     <div class="flex items-center gap-1.5 flex-wrap">
                         <button type="button" onclick="exportAgentTransactionsCsv()"
@@ -3710,7 +3915,8 @@
                             class="px-3 py-1 rounded-lg text-slate-600 hover:bg-white font-bold text-[10px] transition">Lunas</button>
                     </div>
                     <div class="relative flex-1 min-w-[180px] max-w-xs">
-                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
+                        <i
+                            class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
                         <input type="text" id="agp-tx-search" oninput="renderFilteredAgentTxTable(true)"
                             placeholder="Cari nama, NIK, atau ID..."
                             class="w-full pl-7 pr-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] outline-none focus:border-navy-card">
@@ -3731,7 +3937,8 @@
                     </table>
                 </div>
                 <div id="agp-tx-pagination-bar"
-                    class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]"></div>
+                    class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                </div>
             </div>
         </div>
 
@@ -3739,18 +3946,23 @@
         <div id="agp-tab-setor" class="space-y-5 hidden">
             <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-5">
                 <!-- HEADER & QUICK INFO REKENING OWNER -->
-                <div class="bg-purple-50/70 border border-purple-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div
+                    class="bg-purple-50/70 border border-purple-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0 flex-1">
-                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center shrink-0">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center shrink-0">
                             <i class="fa-solid fa-building-columns"></i>
                         </div>
                         <div class="min-w-0">
                             <p class="font-bold text-purple-950 text-xs">Rekening &amp; QRIS Penerima Owner:</p>
-                            <p id="agp-owner-bank-info" class="font-mono font-bold text-slate-700 text-[11px] truncate">-</p>
+                            <p id="agp-owner-bank-info" class="font-mono font-bold text-slate-700 text-[11px] truncate">
+                                -</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
-                        <img id="agp-owner-qris-img" src="" class="w-10 h-10 rounded-lg border border-purple-200 hidden cursor-pointer object-cover" onclick="previewImageModal(this.src)" title="Klik untuk perbesar QRIS">
+                        <img id="agp-owner-qris-img" src=""
+                            class="w-10 h-10 rounded-lg border border-purple-200 hidden cursor-pointer object-cover"
+                            onclick="previewImageModal(this.src)" title="Klik untuk perbesar QRIS">
                         <button type="button" onclick="openAgentPayOwnerModal('')"
                             class="px-3.5 py-2 bg-purple-700 hover:bg-purple-800 text-white font-extrabold rounded-xl text-[11px] shadow-xs transition">
                             <i class="fa-solid fa-paper-plane mr-1"></i> Setor Umum / Lainnya
@@ -3762,8 +3974,10 @@
                 <div class="space-y-2">
                     <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-2">
                         <div>
-                            <h4 class="font-bold text-navy-dark text-sm">Daftar Dana Masuk dari Owner &amp; Setoran Per-Batch</h4>
-                            <p class="text-[10px] text-slate-400">Klik tombol <b>Bayar</b> pada masing-masing batch modal untuk memilih metode Transfer Rekening Owner atau QRIS.</p>
+                            <h4 class="font-bold text-navy-dark text-sm">Daftar Dana Masuk dari Owner &amp; Setoran
+                                Per-Batch</h4>
+                            <p class="text-[10px] text-slate-400">Klik tombol <b>Bayar</b> pada masing-masing batch
+                                modal untuk memilih metode Transfer Rekening Owner atau QRIS.</p>
                         </div>
                         <button type="button" onclick="loadAgentPortal()"
                             class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-[10px] font-bold">
@@ -3839,7 +4053,9 @@
                 <div id="agp-prof-nik-box" class="p-3 rounded-2xl border border-amber-300 bg-amber-50/70 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <label class="text-[11px] font-bold text-amber-950">NIK KTP Agen (16 Digit)</label>
-                        <span id="agp-prof-nik-status" class="px-2 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-bold">Belum Verifikasi</span>
+                        <span id="agp-prof-nik-status"
+                            class="px-2 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-bold">Belum
+                            Verifikasi</span>
                     </div>
                     <div class="flex gap-2">
                         <input type="text" id="agp-prof-nik" maxlength="16" placeholder="Masukkan 16 digit NIK KTP Anda"
@@ -3849,7 +4065,8 @@
                             Verifikasi &amp; Kunci
                         </button>
                     </div>
-                    <p id="agp-prof-nik-hint" class="text-[10px] text-amber-900">Setelah diverifikasi, NIK akan terkunci permanen &amp; tidak dapat diubah lagi.</p>
+                    <p id="agp-prof-nik-hint" class="text-[10px] text-amber-900">Setelah diverifikasi, NIK akan terkunci
+                        permanen &amp; tidak dapat diubah lagi.</p>
                 </div>
                 <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-2xl border border-slate-200">
                     <div
@@ -3885,7 +4102,8 @@
                             class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 outline-none">
                     </div>
                     <div>
-                        <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Konfirmasi Password Baru</label>
+                        <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Konfirmasi Password
+                            Baru</label>
                         <input type="password" id="agp-prof-password-confirm" placeholder="Ulangi password baru"
                             class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 outline-none">
                     </div>
@@ -3893,7 +4111,8 @@
                         class="w-full py-2.5 bg-navy-card hover:bg-navy-dark text-white font-extrabold rounded-xl shadow transition">
                         Simpan Profil, Foto &amp; Password
                     </button>
-                    <p class="text-[10px] text-slate-400 text-center">Lupa password saat login? Gunakan tombol <b>Lupa Password (OTP)</b> ke email Agen Anda.</p>
+                    <p class="text-[10px] text-slate-400 text-center">Lupa password saat login? Gunakan tombol <b>Lupa
+                            Password (OTP)</b> ke email Agen Anda.</p>
                 </form>
             </div>
         </div>
@@ -3903,10 +4122,13 @@
     <footer id="app-support-footer" class="mt-auto bg-white/95 border-t border-slate-200/80 py-5 px-4 text-xs">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 text-center sm:text-left">
-                <div class="w-8 h-8 rounded-xl bg-navy-card text-white font-black flex items-center justify-center text-xs shrink-0">P+</div>
+                <div
+                    class="w-8 h-8 rounded-xl bg-navy-card text-white font-black flex items-center justify-center text-xs shrink-0">
+                    P+</div>
                 <div>
                     <strong class="text-navy-dark block" id="footer-company-title">Pinjam Dong Solusi Teknologi</strong>
-                    <span class="text-[10px] text-slate-500" data-i18n="footer_help">Mengalami kendala aplikasi atau butuh bantuan IT? Hubungi tim support resmi kami:</span>
+                    <span class="text-[10px] text-slate-500" data-i18n="footer_help">Mengalami kendala aplikasi atau
+                        butuh bantuan IT? Hubungi tim support resmi kami:</span>
                 </div>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-2">
@@ -3927,20 +4149,25 @@
     <script>
         // OPTIONAL EXTERNAL HOSTING BRIDGE (VERCEL / NETLIFY / GITHUB PAGES -> GAS BACKEND API)
         // Isi URL /exec Web App Google Apps Script Anda di sini jika meng-host index.html di luar Google Apps Script.
-        window.PINJAM_DONG_API_URL = '';
+        window.PINJAM_DONG_API_URL = 'https://script.google.com/macros/s/AKfycbwZlW1OQPchbOueqTHx0M-Rm0G8ETTCf7FLLlcLaFMWGdrtTxqPo5Q5jmO3WWp6bWSjBQ/exec';
+        window.IS_EXTERNAL_HOST_MODE = false;
         (function initExternalGasBridge() {
+            var host = (window.location && window.location.hostname) ? window.location.hostname : '';
+            var onGoogleHost = (host.indexOf('script.google') > -1 || host.indexOf('googleusercontent.com') > -1);
             if (typeof google !== 'undefined' && google.script && google.script.run) return;
+            if (onGoogleHost) return;
+            window.IS_EXTERNAL_HOST_MODE = true;
             try {
                 var uParams = new URLSearchParams(window.location.search || '');
                 var qApi = uParams.get('api');
                 if (qApi) {
-                    window.PINJAM_DONG_API_URL = qApi;
-                    localStorage.setItem('pinjamdong_api_url', qApi);
+                    window.PINJAM_DONG_API_URL = qApi.trim();
+                    localStorage.setItem('pinjamdong_api_url', window.PINJAM_DONG_API_URL);
                 } else if (!window.PINJAM_DONG_API_URL) {
                     var storedApi = localStorage.getItem('pinjamdong_api_url');
-                    if (storedApi) window.PINJAM_DONG_API_URL = storedApi;
+                    if (storedApi) window.PINJAM_DONG_API_URL = storedApi.trim();
                 }
-            } catch (e) {}
+            } catch (e) { }
 
             var rpcNames = [
                 'getPublicLandingData', 'loginUser', 'registerBorrower', 'requestPasswordResetOTP',
@@ -3969,19 +4196,35 @@
                 rpcNames.forEach(function (name) {
                     runner[name] = function () {
                         var args = Array.prototype.slice.call(arguments);
-                        var apiUrl = window.PINJAM_DONG_API_URL;
-                        if (!apiUrl) return;
+                        var apiUrl = (window.PINJAM_DONG_API_URL || '').trim();
+                        if (!apiUrl) {
+                            var msgNoUrl = 'URL API Backend GAS (/exec) belum diisi! Buka ikon Pengaturan (Gerigi) lalu tempel URL Web App GAS Anda.';
+                            setTimeout(function () {
+                                if (typeof errCb === 'function') {
+                                    errCb(msgNoUrl);
+                                } else if (typeof showToast === 'function' && name !== 'getUserNotifications') {
+                                    showToast(msgNoUrl, 'warning');
+                                }
+                            }, 50);
+                            return;
+                        }
                         fetch(apiUrl, {
                             method: 'POST',
+                            redirect: 'follow',
                             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                             body: JSON.stringify({ fn: name, args: args })
-                        }).then(function (r) { return r.json(); })
-                          .then(function (d) {
-                              var val = (d && d.ok !== undefined && d.result !== undefined) ? d.result : d;
-                              if (okCb) okCb(val);
-                          }).catch(function (err) {
-                              if (errCb) errCb(err);
-                          });
+                        }).then(function (r) { return r.text(); })
+                            .then(function (txt) {
+                                var d = null;
+                                try { d = JSON.parse(txt); } catch (je) {
+                                    throw new Error('Respons server bukan JSON (pastikan Deploy GAS memakai URL /exec dan akses: Anyone / Siapa saja).');
+                                }
+                                var val = (d && d.ok !== undefined && d.result !== undefined) ? d.result : d;
+                                if (typeof okCb === 'function') okCb(val);
+                            }).catch(function (err) {
+                                if (typeof errCb === 'function') errCb(err && err.message ? err.message : String(err));
+                                else if (typeof showToast === 'function') showToast('Koneksi GAS gagal: ' + (err && err.message ? err.message : err), 'error');
+                            });
                     };
                 });
                 return runner;
@@ -4687,7 +4930,7 @@
             if (liveCamStream) {
                 try {
                     liveCamStream.getTracks().forEach(function (tr) { tr.stop(); });
-                } catch (e) {}
+                } catch (e) { }
                 liveCamStream = null;
             }
         }
@@ -4709,7 +4952,7 @@
                 liveCamStream = stream;
                 if (vid) {
                     vid.srcObject = stream;
-                    vid.play().catch(function () {});
+                    vid.play().catch(function () { });
                 }
             }).catch(function () {
                 closeLiveCamera();
@@ -5147,7 +5390,7 @@
                     qr.addData(payload);
                     qr.make();
                     img.src = qr.createDataURL(4, 1);
-                } catch (err) {}
+                } catch (err) { }
             }
         }
 
@@ -5165,7 +5408,7 @@
             function triggerPrintOnce() {
                 if (printed) return;
                 printed = true;
-                try { win.focus(); win.print(); } catch (e) {}
+                try { win.focus(); win.print(); } catch (e) { }
             }
             var imgs = win.document.images;
             if (!imgs || imgs.length === 0) {
@@ -7817,13 +8060,13 @@
                     '<td class="p-2.5" data-label="Bunga Owner"><strong class="text-purple-700">' + a.ownerRatePct + '%</strong><span class="block text-[10px] text-slate-400">JTP di Mutasi</span></td>' +
                     '<td class="p-2.5 font-bold text-emerald-700" data-label="Setor Kembali">Rp ' + (a.totalRepaidToOwner || 0).toLocaleString('id-ID') + '</td>' +
                     '<td class="p-2.5 text-right" data-label="Aksi">' +
-                        '<div class="flex flex-wrap justify-end gap-1">' +
-                            '<button type="button" onclick="openTopupAgentModal(\'' + a.agentId + '\')" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded text-[10px]" title="Top-Up Dana Baru">+ Top-Up</button>' +
-                            '<button type="button" onclick="openOwnerAgentReportModal(\'' + a.agentId + '\')" class="px-2 py-1 bg-navy-card hover:bg-navy-dark text-white font-bold rounded text-[10px]"><i class="fa-solid fa-file-contract"></i> Laporan</button>' +
-                            '<button type="button" onclick="openEditAgentModal(\'' + a.agentId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold rounded text-[10px]">Edit</button>' +
-                            blBtn +
-                            '<button type="button" onclick="deleteAgentAdmin(\'' + a.agentId + '\', \'' + (a.fullName || '').replace(/'/g, '') + '\')" class="px-2 py-1 bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 font-bold rounded text-[10px]" title="Hapus Agen"><i class="fa-solid fa-trash"></i></button>' +
-                        '</div>' +
+                    '<div class="flex flex-wrap justify-end gap-1">' +
+                    '<button type="button" onclick="openTopupAgentModal(\'' + a.agentId + '\')" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded text-[10px]" title="Top-Up Dana Baru">+ Top-Up</button>' +
+                    '<button type="button" onclick="openOwnerAgentReportModal(\'' + a.agentId + '\')" class="px-2 py-1 bg-navy-card hover:bg-navy-dark text-white font-bold rounded text-[10px]"><i class="fa-solid fa-file-contract"></i> Laporan</button>' +
+                    '<button type="button" onclick="openEditAgentModal(\'' + a.agentId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold rounded text-[10px]">Edit</button>' +
+                    blBtn +
+                    '<button type="button" onclick="deleteAgentAdmin(\'' + a.agentId + '\', \'' + (a.fullName || '').replace(/'/g, '') + '\')" class="px-2 py-1 bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 font-bold rounded text-[10px]" title="Hapus Agen"><i class="fa-solid fa-trash"></i></button>' +
+                    '</div>' +
                     '</td></tr>';
             });
             document.getElementById('ag-list-tbody').innerHTML = agHtml || '<tr><td colspan="5" class="p-4 text-center text-slate-400 italic">Tidak ada data mitra agen.</td></tr>';
@@ -7867,10 +8110,10 @@
                     '<td class="p-2" data-label="Nominal"><strong>Pokok: Rp ' + (t.principalAmount || 0).toLocaleString('id-ID') + '</strong><span class="block text-[10px] text-emerald-700 font-bold">Tagihan (' + t.agentRatePct + '%): Rp ' + bDue.toLocaleString('id-ID') + '</span></td>' +
                     '<td class="p-2" data-label="Status"><span class="px-2 py-0.5 rounded font-bold text-[10px] ' + stBadge + '">' + t.status + '</span></td>' +
                     '<td class="p-2 text-right" data-label="Aksi"><div class="flex flex-wrap justify-end gap-1">' +
-                        '<button type="button" onclick="openAgentBorrowerFilesModal(\'' + t.txId + '\')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-navy-dark font-bold rounded text-[10px]">Berkas</button>' +
-                        '<button type="button" onclick="openEditAgentTxModal(\'' + t.txId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold rounded text-[10px]">Edit</button>' +
-                        '<button type="button" onclick="deleteAgentTxConfirm(\'' + t.txId + '\', true)" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded text-[10px]">Hapus</button>' +
-                        lunasBtn + waBtn +
+                    '<button type="button" onclick="openAgentBorrowerFilesModal(\'' + t.txId + '\')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-navy-dark font-bold rounded text-[10px]">Berkas</button>' +
+                    '<button type="button" onclick="openEditAgentTxModal(\'' + t.txId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold rounded text-[10px]">Edit</button>' +
+                    '<button type="button" onclick="deleteAgentTxConfirm(\'' + t.txId + '\', true)" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded text-[10px]">Hapus</button>' +
+                    lunasBtn + waBtn +
                     '</div></td></tr>';
             });
             var debBodyEl = document.getElementById('ag-borrowers-admin-tbody');
@@ -8476,10 +8719,10 @@
                     '<td class="p-2" data-label="Tagihan Debitur"><strong>Pokok: Rp ' + (t.principalAmount || 0).toLocaleString('id-ID') + '</strong><span class="block text-[10px] text-emerald-700 font-bold">Tagihan (' + t.agentRatePct + '%): Rp ' + bDue.toLocaleString('id-ID') + '</span></td>' +
                     '<td class="p-2 font-bold text-purple-700" data-label="Hak Owner">Rp ' + (t.ownerDueTotal || 0).toLocaleString('id-ID') + '</td>' +
                     '<td class="p-2 text-right" data-label="Aksi"><div class="flex flex-wrap gap-1 items-center justify-end"><span class="px-2 py-0.5 rounded font-bold text-[10px] ' + stCls + '">' + t.status + '</span>' +
-                        '<button type="button" onclick="openAgentBorrowerFilesModal(\'' + t.txId + '\')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-navy-dark rounded text-[10px] font-bold">Berkas</button>' +
-                        '<button type="button" onclick="openEditAgentTxModal(\'' + t.txId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded text-[10px] font-bold">Edit</button>' +
-                        '<button type="button" onclick="deleteAgentTxConfirm(\'' + t.txId + '\', false)" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded text-[10px] font-bold">Hapus</button>' +
-                        lunasBtn + waBtn + '</div></td></tr>';
+                    '<button type="button" onclick="openAgentBorrowerFilesModal(\'' + t.txId + '\')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-navy-dark rounded text-[10px] font-bold">Berkas</button>' +
+                    '<button type="button" onclick="openEditAgentTxModal(\'' + t.txId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded text-[10px] font-bold">Edit</button>' +
+                    '<button type="button" onclick="deleteAgentTxConfirm(\'' + t.txId + '\', false)" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded text-[10px] font-bold">Hapus</button>' +
+                    lunasBtn + waBtn + '</div></td></tr>';
             });
             document.getElementById('agp-tx-tbody').innerHTML = disbHtml || '<tr><td colspan="5" class="p-4 text-center text-slate-400 italic">Tidak ada data debitur sesuai filter/pencarian.</td></tr>';
             renderPaginationBar('agp-tx-pagination-bar', agtxPageState, 'agtx');
@@ -8647,20 +8890,20 @@
                     var marginCls = (b.batchMarginProfit || 0) >= 0 ? 'text-emerald-700' : 'text-rose-700';
                     batchCardsHtml += '<div class="p-4 rounded-2xl border ' + (isSettledOwner ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200 bg-slate-50/70') + ' space-y-2.5">' +
                         '<div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200/80 pb-2">' +
-                            '<div><strong class="font-mono text-navy-dark">' + b.batchId + '</strong><span class="block text-[10px] text-slate-400">Masuk: ' + (b.createdAt || '-') + '</span></div>' +
-                            '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ' + (isSettledOwner ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900') + '">JTP: ' + (b.dueDate || '-') + ' (' + (b.tenorDays || 14) + ' Hr)</span>' +
+                        '<div><strong class="font-mono text-navy-dark">' + b.batchId + '</strong><span class="block text-[10px] text-slate-400">Masuk: ' + (b.createdAt || '-') + '</span></div>' +
+                        '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ' + (isSettledOwner ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900') + '">JTP: ' + (b.dueDate || '-') + ' (' + (b.tenorDays || 14) + ' Hr)</span>' +
                         '</div>' +
                         '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">' +
-                            '<div><span class="text-[9px] text-slate-500 block">Modal Batch</span><strong class="text-navy-dark">Rp ' + (b.principalAllocated || 0).toLocaleString('id-ID') + '</strong></div>' +
-                            '<div><span class="text-[9px] text-slate-500 block">Disalurkan (' + (b.txCount || 0) + 'x)</span><strong class="text-amber-700">Rp ' + (b.totalDisbursed || 0).toLocaleString('id-ID') + '</strong></div>' +
-                            '<div><span class="text-[9px] text-slate-500 block">Sisa Siap Salur</span><strong class="text-emerald-700">Rp ' + (b.availableInBatch || 0).toLocaleString('id-ID') + '</strong></div>' +
-                            '<div><span class="text-[9px] text-slate-500 block">Laba Batch Ini</span><strong class="' + marginCls + '">Rp ' + (b.batchMarginProfit || 0).toLocaleString('id-ID') + '</strong></div>' +
+                        '<div><span class="text-[9px] text-slate-500 block">Modal Batch</span><strong class="text-navy-dark">Rp ' + (b.principalAllocated || 0).toLocaleString('id-ID') + '</strong></div>' +
+                        '<div><span class="text-[9px] text-slate-500 block">Disalurkan (' + (b.txCount || 0) + 'x)</span><strong class="text-amber-700">Rp ' + (b.totalDisbursed || 0).toLocaleString('id-ID') + '</strong></div>' +
+                        '<div><span class="text-[9px] text-slate-500 block">Sisa Siap Salur</span><strong class="text-emerald-700">Rp ' + (b.availableInBatch || 0).toLocaleString('id-ID') + '</strong></div>' +
+                        '<div><span class="text-[9px] text-slate-500 block">Laba Batch Ini</span><strong class="' + marginCls + '">Rp ' + (b.batchMarginProfit || 0).toLocaleString('id-ID') + '</strong></div>' +
                         '</div>' +
                         '<div class="flex flex-wrap justify-between items-center gap-2 pt-1.5 border-t border-slate-200/70 text-[10px]">' +
-                            '<span>Hak Owner (' + (b.ownerRatePct || 30) + '%): <b class="text-purple-800">Rp ' + (b.ownerDueTotal || 0).toLocaleString('id-ID') + '</b> • Sisa Setor: <b class="text-rose-700">Rp ' + remDue.toLocaleString('id-ID') + '</b></span>' +
-                            (!isSettledOwner
-                                ? '<button type="button" onclick="openAgentPayOwnerModal(\'' + b.batchId + '\')" class="px-2.5 py-1 bg-purple-700 hover:bg-purple-800 text-white font-bold rounded-lg">Bayar Batch</button>'
-                                : '<span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">Setoran Lunas ✓</span>') +
+                        '<span>Hak Owner (' + (b.ownerRatePct || 30) + '%): <b class="text-purple-800">Rp ' + (b.ownerDueTotal || 0).toLocaleString('id-ID') + '</b> • Sisa Setor: <b class="text-rose-700">Rp ' + remDue.toLocaleString('id-ID') + '</b></span>' +
+                        (!isSettledOwner
+                            ? '<button type="button" onclick="openAgentPayOwnerModal(\'' + b.batchId + '\')" class="px-2.5 py-1 bg-purple-700 hover:bg-purple-800 text-white font-bold rounded-lg">Bayar Batch</button>'
+                            : '<span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">Setoran Lunas ✓</span>') +
                         '</div></div>';
 
                     if (fundSel) {
@@ -8698,8 +8941,8 @@
                         remHtml += '<div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between gap-2">' +
                             '<div class="min-w-0"><strong class="block truncate text-navy-dark">' + d.borrowerName + '</strong><span class="text-[10px] text-amber-700 font-bold block">JTP: ' + (d.dueDate || '-') + ' • Rp ' + bDue.toLocaleString('id-ID') + '</span></div>' +
                             '<div class="flex gap-1 shrink-0">' +
-                                (wUrl ? '<a href="' + wUrl + '" target="_blank" class="px-2 py-1 bg-emerald-600 text-white rounded-lg text-[10px] font-bold">WA</a>' : '') +
-                                '<button type="button" onclick="markAgentBorrowerPaid(\'' + d.txId + '\')" class="px-2 py-1 bg-navy-card text-white rounded-lg text-[10px] font-bold">Lunas</button>' +
+                            (wUrl ? '<a href="' + wUrl + '" target="_blank" class="px-2 py-1 bg-emerald-600 text-white rounded-lg text-[10px] font-bold">WA</a>' : '') +
+                            '<button type="button" onclick="markAgentBorrowerPaid(\'' + d.txId + '\')" class="px-2 py-1 bg-navy-card text-white rounded-lg text-[10px] font-bold">Lunas</button>' +
                             '</div></div>';
                     });
                     remList.innerHTML = remHtml;
@@ -9478,11 +9721,11 @@
                     if (parsed.theme === 'dark' || parsed.theme === 'light') userPrefs.theme = parsed.theme;
                     if (parsed.lang === 'en' || parsed.lang === 'id') userPrefs.lang = parsed.lang;
                 }
-            } catch (e) {}
+            } catch (e) { }
             applyUserPreferences();
         }
         function saveUserPreferences() {
-            try { localStorage.setItem(USER_PREFS_KEY, JSON.stringify(userPrefs)); } catch (e) {}
+            try { localStorage.setItem(USER_PREFS_KEY, JSON.stringify(userPrefs)); } catch (e) { }
         }
         function applyUserPreferences() {
             document.body.classList.toggle('dark-mode', userPrefs.theme === 'dark');
@@ -9550,7 +9793,7 @@
                 gain.connect(ctx.destination);
                 osc.start();
                 osc.stop(ctx.currentTime + 0.3);
-            } catch (e) {}
+            } catch (e) { }
         }
 
         var notifPollTimer = null;
@@ -9581,9 +9824,9 @@
                 if (latestUnread) {
                     var seenKey = 'pinjamdong_last_notif_' + (currentUser.email || '').toLowerCase();
                     var lastSeenId = '';
-                    try { lastSeenId = localStorage.getItem(seenKey) || ''; } catch (e) {}
+                    try { lastSeenId = localStorage.getItem(seenKey) || ''; } catch (e) { }
                     if (latestUnread.notifId !== lastSeenId) {
-                        try { localStorage.setItem(seenKey, latestUnread.notifId); } catch (e) {}
+                        try { localStorage.setItem(seenKey, latestUnread.notifId); } catch (e) { }
                         if (!isInitial) playNotificationSound();
                         else if (userPrefs.sound) playNotificationSound();
                         showToast(latestUnread.title + ' — ' + latestUnread.message, latestUnread.category === 'DITOLAK' || latestUnread.category === 'JATUH_TEMPO' ? 'warning' : 'info');
@@ -9614,8 +9857,8 @@
                 html += '<div onclick="markSingleNotifRead(\'' + n.notifId + '\')" class="p-3 ' + bgCls + ' hover:bg-slate-50 cursor-pointer flex items-start gap-2 transition">' +
                     dot +
                     '<div class="min-w-0 flex-1">' +
-                        '<div class="flex items-center justify-between gap-2"><strong class="text-navy-dark text-[11px]">' + n.title + '</strong><span class="text-[9px] text-slate-400 shrink-0">' + n.createdAt + '</span></div>' +
-                        '<p class="text-[11px] text-slate-600 mt-0.5 leading-snug">' + n.message + '</p>' +
+                    '<div class="flex items-center justify-between gap-2"><strong class="text-navy-dark text-[11px]">' + n.title + '</strong><span class="text-[9px] text-slate-400 shrink-0">' + n.createdAt + '</span></div>' +
+                    '<p class="text-[11px] text-slate-600 mt-0.5 leading-snug">' + n.message + '</p>' +
                     '</div></div>';
             });
             listEl.innerHTML = html;
@@ -9646,9 +9889,40 @@
             showToast('Semua notifikasi ditandai sudah dibaca.', 'success');
         }
 
+        function saveExternalGasApiUrl() {
+            var inp = document.getElementById('pref-api-url');
+            var url = inp ? inp.value.trim() : '';
+            if (!url || url.indexOf('https://script.google.com/') !== 0) {
+                showToast('Masukkan URL /exec Google Apps Script yang valid (https://script.google.com/macros/s/.../exec).', 'warning');
+                return;
+            }
+            window.PINJAM_DONG_API_URL = url;
+            try { localStorage.setItem('pinjamdong_api_url', url); } catch (e) { }
+            toggleUserPrefsModal(false);
+            showToast('URL Backend GAS tersimpan! Mengambil data aplikasi...', 'success');
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run.withSuccessHandler(function (data) {
+                    applyPublicConfigToUI(data);
+                    showToast('Koneksi Backend GAS berhasil!', 'success');
+                }).withFailureHandler(function (err) {
+                    showToast('Koneksi gagal: ' + err, 'error');
+                }).getPublicLandingData();
+            }
+        }
+
         window.addEventListener('DOMContentLoaded', function () {
             loadUserPreferences();
             updateSupportFooterLinks();
+            if (window.IS_EXTERNAL_HOST_MODE) {
+                var apiBox = document.getElementById('pref-api-box');
+                var apiInp = document.getElementById('pref-api-url');
+                if (apiBox) apiBox.classList.remove('hidden');
+                if (apiInp && window.PINJAM_DONG_API_URL) apiInp.value = window.PINJAM_DONG_API_URL;
+                if (!window.PINJAM_DONG_API_URL) {
+                    toggleUserPrefsModal(true);
+                    showToast('Hosting Eksternal terdeteksi: Tempel URL /exec GAS Anda terlebih dahulu.', 'warning');
+                }
+            }
             var vp = document.getElementById('vf-viewport');
             if (vp) {
                 vp.onmousedown = function (e) {
@@ -9676,6 +9950,7 @@
                     .getPublicLandingData();
             }
         });
+
     </script>
 </body>
 
