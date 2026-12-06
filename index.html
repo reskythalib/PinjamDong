@@ -178,14 +178,21 @@
 
             .responsive-table tbody td {
                 display: flex;
+                flex-wrap: wrap;
                 justify-content: space-between;
                 align-items: flex-start;
-                gap: 0.5rem;
-                padding: 0.35rem 0 !important;
+                gap: 0.4rem 0.6rem;
+                padding: 0.45rem 0 !important;
                 border-bottom: 1px dashed #f1f5f9;
                 text-align: right !important;
                 font-size: 11px;
                 word-break: break-word;
+            }
+
+            .responsive-table tbody td > div {
+                text-align: left;
+                max-width: 100%;
+                min-width: 0;
             }
 
             .responsive-table tbody td:last-child {
@@ -202,6 +209,7 @@
                 text-transform: uppercase;
                 text-align: left;
                 flex-shrink: 0;
+                padding-top: 2px;
             }
         }
 
@@ -1661,6 +1669,73 @@
         </div>
     </div>
 
+    <!-- MODAL DETAIL HITUNG MUNDUR JATUH TEMPO (JTP) RESPONSIVE -->
+    <div id="modal-jtp-countdown"
+        class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-[135] hidden flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-navy-card px-5 py-4 flex items-center justify-between text-white">
+                <div class="min-w-0">
+                    <h4 class="font-extrabold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-hourglass-half text-amber-300"></i>
+                        <span>Detail Hitung Mundur JTP</span>
+                    </h4>
+                    <p id="jtp-modal-ref" class="text-[11px] font-mono text-slate-300 mt-0.5">-</p>
+                </div>
+                <button type="button" onclick="closeJtpCountdownModal()"
+                    class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 sm:p-5 space-y-3.5 text-xs">
+                <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-1.5">
+                    <div class="flex justify-between gap-2">
+                        <span class="text-slate-500">Nama Debitur:</span>
+                        <strong id="jtp-modal-name" class="text-navy-dark text-right">-</strong>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                        <span class="text-slate-500">No. Telepon / WA:</span>
+                        <a id="jtp-modal-phone-link" href="#" target="_blank"
+                            class="font-mono font-bold text-emerald-700 hover:underline inline-flex items-center gap-1">
+                            <i class="fa-solid fa-phone text-[10px]"></i>
+                            <span id="jtp-modal-phone">-</span>
+                        </a>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                        <span class="text-slate-500">Tgl Cair / Transaksi:</span>
+                        <strong id="jtp-modal-disbursed" class="text-slate-700 font-mono">-</strong>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                        <span class="text-slate-500">Tanggal Jatuh Tempo:</span>
+                        <strong id="jtp-modal-duedate" class="text-amber-700 font-mono">-</strong>
+                    </div>
+                    <div class="flex justify-between gap-2 border-t border-slate-200 pt-1.5">
+                        <span class="text-slate-500">Nominal Tagihan:</span>
+                        <strong id="jtp-modal-amount" class="text-navy-dark font-extrabold">Rp 0</strong>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-navy-card text-center text-white space-y-1.5 shadow-inner">
+                    <span class="text-[10px] uppercase tracking-wider font-bold text-slate-300 block">Status &amp; Hitung Mundur Waktu JTP</span>
+                    <div id="jtp-modal-timer" class="font-mono font-black text-base sm:text-lg text-amber-300 tracking-wide">
+                        -- Hari : -- Jam : -- Menit : -- Detik
+                    </div>
+                    <p id="jtp-modal-note" class="text-[11px] text-slate-300">-</p>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-1">
+                    <a id="jtp-modal-wa-btn" href="#" target="_blank"
+                        class="hidden px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl items-center gap-1.5 shadow-xs">
+                        <i class="fa-brands fa-whatsapp"></i> Hubungi WA
+                    </a>
+                    <button type="button" onclick="closeJtpCountdownModal()"
+                        class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL POIN 3: RINCIAN RIWAYAT PELUNASAN & PEMBAYARAN -->
     <div id="modal-loan-history-detail"
         class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
@@ -1740,7 +1815,7 @@
                             class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-black flex items-center justify-center shadow">0</span>
                     </button>
                     <div id="nav-notif-panel"
-                        class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 z-[9995] overflow-hidden text-xs">
+                        class="hidden absolute -right-12 sm:right-0 mt-2 w-80 max-w-[92vw] sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 z-[9995] overflow-hidden text-xs">
                         <div class="p-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
                             <strong class="text-navy-dark font-extrabold flex items-center gap-1.5">
                                 <i class="fa-solid fa-bell text-emerald-600"></i> Notifikasi
@@ -1874,11 +1949,17 @@
                     <span id="b-avatar">R</span>
                     <img id="b-avatar-img" src="" class="w-full h-full object-cover hidden">
                 </div>
-                <div class="min-w-0 flex-1">
-                    <h2 class="font-black text-sm sm:text-base text-navy-dark truncate" id="b-welcome-name">Hello, Resky
+                <div class="min-w-0 flex-1 space-y-0.5">
+                    <h2 class="font-black text-sm sm:text-base text-navy-dark break-words" id="b-welcome-name">Hello, Resky
                         Thalib</h2>
-                    <p class="text-[11px] sm:text-xs text-slate-400 font-mono truncate max-w-full" id="b-user-email">
-                        reskythalib08@gmail.com</p>
+                    <div class="flex items-start gap-1.5 text-[11px] sm:text-xs text-slate-600">
+                        <i class="fa-solid fa-envelope text-sky-600 mt-0.5 shrink-0"></i>
+                        <span class="font-mono font-semibold break-all leading-snug" id="b-user-email">reskythalib08@gmail.com</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-[11px] sm:text-xs text-slate-600">
+                        <i class="fa-solid fa-phone text-emerald-600 shrink-0"></i>
+                        <span class="font-mono font-bold text-slate-700" id="b-user-phone">-</span>
+                    </div>
                 </div>
             </div>
             <button onclick="contactOwnerWhatsApp()"
@@ -2636,7 +2717,14 @@
                     </div>
                     <h4 id="st-name" class="font-bold text-slate-900 text-xs">Fanesa Basir</h4>
                     <p id="st-role" class="text-[10px] text-purple-700 font-bold uppercase">OWNER - DIREKTUR</p>
-                    <p id="st-email" class="text-[10px] text-slate-400 truncate w-full mt-0.5">basirfanesa@gmail.com</p>
+                    <p class="text-[10px] text-slate-600 w-full mt-1 flex items-start justify-center gap-1 break-all">
+                        <i class="fa-solid fa-envelope text-sky-600 mt-0.5 shrink-0"></i>
+                        <span id="st-email">basirfanesa@gmail.com</span>
+                    </p>
+                    <p class="text-[10px] text-slate-600 w-full mt-0.5 flex items-center justify-center gap-1 font-mono font-semibold">
+                        <i class="fa-solid fa-phone text-emerald-600 shrink-0"></i>
+                        <span id="st-phone">085135534450</span>
+                    </p>
                     <button type="button" onclick="openStaffProfileModal()"
                         class="mt-2 px-3 py-1 bg-white hover:bg-purple-50 text-purple-800 border border-purple-200 rounded-lg text-[10px] font-bold transition shadow-xs">
                         <i class="fa-solid fa-camera mr-1"></i>Edit Profil &amp; Foto
@@ -3510,8 +3598,17 @@
                             class="px-2.5 py-0.5 bg-amber-400/20 border border-amber-300/40 text-amber-200 font-bold text-[10px] rounded-full">JTP:
                             -</span>
                     </div>
-                    <h2 id="ag-portal-name" class="text-lg font-black mt-1 truncate">Portal Agen</h2>
-                    <p id="ag-portal-email" class="text-xs text-slate-200 font-mono truncate">-</p>
+                    <h2 id="ag-portal-name" class="text-lg font-black mt-1 break-words">Portal Agen</h2>
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs text-slate-100">
+                        <span class="inline-flex items-center gap-1.5 font-mono break-all">
+                            <i class="fa-solid fa-envelope text-sky-300 shrink-0"></i>
+                            <span id="ag-portal-email">-</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 font-mono font-bold">
+                            <i class="fa-solid fa-phone text-emerald-300 shrink-0"></i>
+                            <span id="ag-portal-phone">-</span>
+                        </span>
+                    </div>
                 </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -4134,12 +4231,15 @@
             <div class="flex flex-wrap items-center justify-center gap-2">
                 <a id="footer-support-wa" href="#" target="_blank"
                     class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl font-bold transition">
+                    <i class="fa-solid fa-headset text-sm text-emerald-700" title="Customer Service"></i>
                     <i class="fa-brands fa-whatsapp text-sm text-emerald-600"></i>
+                    <span class="text-[10px] uppercase tracking-wide text-emerald-700">CS:</span>
                     <span id="footer-support-phone-txt">085135534450</span>
                 </a>
                 <a id="footer-support-email" href="#" target="_blank"
                     class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-xl font-bold transition">
-                    <i class="fa-solid fa-envelope text-sm text-sky-600"></i>
+                    <i class="fa-solid fa-envelope text-sm text-sky-600" title="Email Support"></i>
+                    <span class="text-[10px] uppercase tracking-wide text-sky-700">Email:</span>
                     <span id="footer-support-email-txt">support@pinjamdong.id</span>
                 </a>
             </div>
@@ -4208,36 +4308,70 @@
                             }, 50);
                             return;
                         }
-                        fetch(apiUrl, {
-                            method: 'POST',
-                            redirect: 'follow',
-                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                            body: JSON.stringify({ fn: name, args: args })
-                        }).then(function (r) { return r.text(); })
-                            .then(function (txt) {
-                                var d = null;
-                                try { d = JSON.parse(txt); } catch (je) {
-                                    throw new Error('Respons server bukan JSON (pastikan Deploy GAS memakai URL /exec dan akses: Anyone / Siapa saja).');
-                                }
-                                var val = (d && d.ok !== undefined && d.result !== undefined) ? d.result : d;
-                                if (typeof okCb === 'function') {
-                                    try {
-                                        okCb(val);
-                                    } catch (uiErr) {
-                                        if (typeof console !== 'undefined' && console.error) console.error('UI callback error (' + name + '):', uiErr);
-                                        if (typeof showToast === 'function') showToast('Kendala tampilan (' + name + '): ' + (uiErr && uiErr.message ? uiErr.message : uiErr), 'error');
+                        function execFetch(attempt) {
+                            fetch(apiUrl, {
+                                method: 'POST',
+                                redirect: 'follow',
+                                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                body: JSON.stringify({ fn: name, args: args })
+                            }).then(function (r) { return r.text(); })
+                                .then(function (txt) {
+                                    var d = null;
+                                    try { d = JSON.parse(txt); } catch (je) {
+                                        throw new Error('Respons server bukan JSON (pastikan Deploy GAS memakai URL /exec terbaru dan akses: Anyone / Siapa saja).');
                                     }
-                                }
-                            }).catch(function (err) {
-                                if (typeof errCb === 'function') errCb(err && err.message ? err.message : String(err));
-                                else if (typeof showToast === 'function') showToast('Koneksi GAS gagal: ' + (err && err.message ? err.message : err), 'error');
-                            });
+                                    if (d && d.ok === false) {
+                                        throw new Error(d.message || 'Permintaan ditolak oleh server GAS.');
+                                    }
+                                    var val = (d && d.ok !== undefined && d.result !== undefined) ? d.result : d;
+                                    if (typeof okCb === 'function') {
+                                        try {
+                                            okCb(val);
+                                        } catch (uiErr) {
+                                            if (typeof console !== 'undefined' && console.error) console.error('UI callback error (' + name + '):', uiErr);
+                                            if (typeof showToast === 'function') showToast('Kendala tampilan (' + name + '): ' + (uiErr && uiErr.message ? uiErr.message : uiErr), 'error');
+                                        }
+                                    }
+                                }).catch(function (err) {
+                                    var msg = (err && err.message) ? err.message : String(err);
+                                    var isNetErr = (msg.indexOf('Failed to fetch') > -1 || msg.indexOf('NetworkError') > -1 || msg.indexOf('Load failed') > -1);
+                                    if (attempt < 1 && isNetErr) {
+                                        setTimeout(function () { execFetch(attempt + 1); }, 900);
+                                        return;
+                                    }
+                                    if (typeof errCb === 'function') {
+                                        errCb(msg);
+                                    } else if (name === 'getUserNotifications') {
+                                        if (typeof console !== 'undefined' && console.warn) console.warn('Notif silent skip:', msg);
+                                    } else if (typeof showToast === 'function') {
+                                        showToast('Koneksi GAS gagal: ' + msg, 'error');
+                                    }
+                                });
+                        }
+                        execFetch(0);
                     };
                 });
                 return runner;
             }
             window.google = { script: { run: makeRunner(null, null) } };
         })();
+
+        function normalizeIndoPhoneDisplay(phone) {
+            var d = String(phone || '').replace(/[^0-9]/g, '');
+            if (!d) return '';
+            if (d.indexOf('0062') === 0) d = '0' + d.substring(4);
+            else if (d.indexOf('62') === 0) d = '0' + d.substring(2);
+            else if (d.charAt(0) !== '0') d = '0' + d;
+            return d;
+        }
+        function formatWaNumberIntl(phone) {
+            var d = String(phone || '').replace(/[^0-9]/g, '');
+            if (!d) return '';
+            if (d.indexOf('0062') === 0) return d.substring(2);
+            if (d.indexOf('0') === 0) return '62' + d.substring(1);
+            if (d.indexOf('8') === 0) return '62' + d;
+            return d;
+        }
 
         var SESSION_KEY = 'pinjamdong_persistent_session_v3';
         var SESSION_MAX_AGE_MS = 24 * 60 * 60 * 1000;
@@ -4354,6 +4488,14 @@
         var currentBorrowerPayMethod = 'bank';
         var currentBorrowerBankList = [];
         var extraOwnerBanks = [];
+        var liveAgentsCacheList = [];
+        var liveAgentTxsCacheList = [];
+        var currentAgentPortalBundle = null;
+        var agentKtpRawImgObj = null;
+        var agentKtpRotation = 0;
+        var agentBorrowerKtpBase64 = '';
+        var agentBorrowerSelfieBase64 = '';
+        var agentProfilePhotoBase64 = '';
 
         function openCustomDialog(opts) {
             var modal = document.getElementById('modal-custom-dialog');
@@ -6359,7 +6501,9 @@
                 document.getElementById('view-staff').classList.add('hidden');
                 if (agView) agView.classList.add('hidden');
                 document.getElementById('b-welcome-name').innerText = 'Hello, ' + (user.fullName || 'Nasabah');
-                document.getElementById('b-user-email').innerText = user.email;
+                document.getElementById('b-user-email').innerText = user.email || '-';
+                var bPhoneEl = document.getElementById('b-user-phone');
+                if (bPhoneEl) bPhoneEl.innerText = normalizeIndoPhoneDisplay(user.phone || '') || '-';
                 document.getElementById('b-avatar').innerText = (user.fullName || 'R').charAt(0).toUpperCase();
                 loadBorrowerDashboardData();
             } else if (user.role === 'Agen') {
@@ -6375,7 +6519,9 @@
                 document.getElementById('staff-greeting-text').innerText = 'Hello, ' + (user.fullName ? user.fullName.split(' ')[0] : 'Fanesa');
                 document.getElementById('st-role').innerText = user.role.toUpperCase();
                 var stEmailEl = document.getElementById('st-email');
-                if (stEmailEl) stEmailEl.innerText = user.email || '';
+                if (stEmailEl) stEmailEl.innerText = user.email || '-';
+                var stPhoneEl = document.getElementById('st-phone');
+                if (stPhoneEl) stPhoneEl.innerText = normalizeIndoPhoneDisplay(user.phone || '') || normalizeIndoPhoneDisplay(publicConfig.ownerPhone || '') || '-';
                 var stInitEl = document.getElementById('st-avatar-init');
                 var stImgEl = document.getElementById('st-avatar-img');
                 if (stInitEl) stInitEl.innerText = (user.fullName || 'FA').substring(0, 2).toUpperCase();
@@ -6907,6 +7053,88 @@
             homeCountdownInterval = setInterval(tick, 1000);
         }
 
+        var jtpDetailModalInterval = null;
+        window._jtpModalCache = {};
+        function closeJtpCountdownModal() {
+            if (jtpDetailModalInterval) { clearInterval(jtpDetailModalInterval); jtpDetailModalInterval = null; }
+            var el = document.getElementById('modal-jtp-countdown');
+            if (el) el.classList.add('hidden');
+        }
+        function openJtpCountdownByKey(cacheKey) {
+            var info = window._jtpModalCache[cacheKey];
+            if (!info) return;
+            if (jtpDetailModalInterval) { clearInterval(jtpDetailModalInterval); jtpDetailModalInterval = null; }
+
+            var dueStr = String(info.dueDate || '').trim();
+            var targetDate = null;
+            if (info.dueTimestampIso && info.dueTimestampIso.indexOf('T') > -1) {
+                targetDate = new Date(info.dueTimestampIso);
+            } else if (dueStr.indexOf('/') > -1) {
+                var p = dueStr.split('/');
+                if (p.length === 3) {
+                    targetDate = new Date(parseInt(p[2], 10), parseInt(p[1], 10) - 1, parseInt(p[0], 10), 23, 59, 59);
+                }
+            }
+
+            var dispPhone = normalizeIndoPhoneDisplay(info.phone || '') || '-';
+            var waDigits = formatWaNumberIntl(info.phone || '');
+            var amtVal = Number(info.amount || 0);
+
+            document.getElementById('jtp-modal-ref').innerText = info.refId || '-';
+            document.getElementById('jtp-modal-name').innerText = info.name || '-';
+            document.getElementById('jtp-modal-phone').innerText = dispPhone;
+            var phoneLink = document.getElementById('jtp-modal-phone-link');
+            var waBtn = document.getElementById('jtp-modal-wa-btn');
+            if (waDigits) {
+                var waText = 'Halo ' + (info.name || '') + ', ini pengingat tagihan ' + (info.refId || '') + ' (JTP: ' + (dueStr || '-') + ') sebesar Rp ' + amtVal.toLocaleString('id-ID') + '.';
+                var waHref = 'https://api.whatsapp.com/send?phone=' + waDigits + '&text=' + encodeURIComponent(waText);
+                if (phoneLink) { phoneLink.href = waHref; phoneLink.classList.remove('pointer-events-none', 'text-slate-400'); }
+                if (waBtn) { waBtn.href = waHref; waBtn.classList.remove('hidden'); waBtn.classList.add('inline-flex'); }
+            } else {
+                if (phoneLink) { phoneLink.href = '#'; phoneLink.classList.add('pointer-events-none', 'text-slate-400'); }
+                if (waBtn) { waBtn.classList.add('hidden'); waBtn.classList.remove('inline-flex'); }
+            }
+
+            document.getElementById('jtp-modal-disbursed').innerText = info.disbursedDate || '-';
+            document.getElementById('jtp-modal-duedate').innerText = dueStr || '-';
+            document.getElementById('jtp-modal-amount').innerText = 'Rp ' + amtVal.toLocaleString('id-ID');
+
+            function renderTick() {
+                var timerEl = document.getElementById('jtp-modal-timer');
+                var noteEl = document.getElementById('jtp-modal-note');
+                if (!timerEl) return;
+                if (!targetDate || isNaN(targetDate.getTime())) {
+                    timerEl.innerText = 'TANGGAL JTP BELUM TERSEDIA';
+                    timerEl.className = 'font-mono font-bold text-sm text-slate-300';
+                    if (noteEl) noteEl.innerText = 'Format tanggal jatuh tempo belum valid.';
+                    return;
+                }
+                var now = new Date().getTime();
+                var diff = targetDate.getTime() - now;
+                if (diff <= 0) {
+                    var lateDays = Math.max(1, Math.ceil(Math.abs(diff) / (1000 * 60 * 60 * 24)));
+                    timerEl.innerText = 'LEWAT JATUH TEMPO (' + lateDays + ' HARI)';
+                    timerEl.className = 'font-mono font-black text-base sm:text-lg text-rose-400 tracking-wide';
+                    if (noteEl) noteEl.innerText = 'Tagihan sudah melewati tanggal jatuh tempo (' + dueStr + '). Segera lakukan penagihan / konfirmasi.';
+                    return;
+                }
+                var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                var seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+                timerEl.innerText = pad(days) + ' Hari : ' + pad(hours) + ' Jam : ' + pad(minutes) + ' Menit : ' + pad(seconds) + ' Detik';
+                timerEl.className = days <= 2
+                    ? 'font-mono font-black text-base sm:text-lg text-amber-300 tracking-wide'
+                    : 'font-mono font-black text-base sm:text-lg text-emerald-300 tracking-wide';
+                if (noteEl) noteEl.innerText = 'Sisa waktu berjalan menuju jatuh tempo pada ' + dueStr + '.';
+            }
+
+            renderTick();
+            jtpDetailModalInterval = setInterval(renderTick, 1000);
+            document.getElementById('modal-jtp-countdown').classList.remove('hidden');
+        }
+
         function getCombinedOwnerBanks(infoObj) {
             var info = infoObj || publicConfig || {};
             var list = [];
@@ -7079,11 +7307,11 @@
             var sLate = document.getElementById('sett-late-fee');
             if (sLate && data.lateFeePerDay !== undefined) sLate.value = data.lateFeePerDay.toLocaleString('id-ID');
             var sPhone = document.getElementById('sett-owner-phone');
-            if (sPhone && data.ownerPhone) sPhone.value = data.ownerPhone;
+            if (sPhone && data.ownerPhone) sPhone.value = normalizeIndoPhoneDisplay(data.ownerPhone);
             var sSupEmail = document.getElementById('sett-support-email');
             if (sSupEmail && data.supportEmail) sSupEmail.value = data.supportEmail;
             var sSupPhone = document.getElementById('sett-support-phone');
-            if (sSupPhone && data.supportPhone) sSupPhone.value = data.supportPhone;
+            if (sSupPhone && data.supportPhone) sSupPhone.value = normalizeIndoPhoneDisplay(data.supportPhone);
             updateSupportFooterLinks();
 
             var sBName = document.getElementById('sett-bank-name');
@@ -7412,9 +7640,15 @@
                 actions += '<button type="button" onclick="processAppDecision(\'' + item.appId + '\', \'Delete\')" class="p-1 text-slate-400 hover:text-rose-600 rounded text-[11px]"><i class="fa-solid fa-trash"></i></button>';
                 actions += '</div>';
 
+                var appPhoneDisp = normalizeIndoPhoneDisplay(item.phone || '') || '-';
+                var appWaDigits = formatWaNumberIntl(item.phone || '');
+                var appPhoneHtml = appWaDigits
+                    ? '<a href="https://api.whatsapp.com/send?phone=' + appWaDigits + '" target="_blank" class="inline-flex items-center gap-1 text-[10px] text-emerald-700 font-bold hover:underline mt-0.5"><i class="fa-solid fa-phone text-[9px]"></i> ' + appPhoneDisp + '</a>'
+                    : '<span class="text-[10px] text-slate-400 block"><i class="fa-solid fa-phone text-[9px] mr-0.5"></i> ' + appPhoneDisp + '</span>';
+
                 html += '<tr class="hover:bg-slate-50 transition">' +
                     '<td class="p-3 font-mono font-bold text-navy-dark" data-label="ID & Waktu">' + item.appId + '<span class="text-[10px] text-slate-400 block font-normal">' + (item.createdAt || '-') + '</span></td>' +
-                    '<td class="p-3" data-label="Peminjam"><div class="flex items-center gap-2.5">' + renderAvatarThumb(item.photoUrl, item.fullName) + '<div><strong>' + item.fullName + '</strong>' + riskBadge + '<span class="text-[10px] text-slate-400 block font-mono">NIK: ' + item.nik + '</span></div></div></td>' +
+                    '<td class="p-3" data-label="Peminjam"><div class="flex items-center gap-2.5">' + renderAvatarThumb(item.photoUrl, item.fullName) + '<div class="min-w-0"><strong class="break-words">' + item.fullName + '</strong>' + riskBadge + '<span class="text-[10px] text-slate-400 block font-mono">NIK: ' + item.nik + '</span>' + appPhoneHtml + '</div></div></td>' +
                     '<td class="p-3" data-label="Rekening">' + item.bankName + '<span class="text-[10px] text-slate-400 block font-mono">' + item.bankAccountNumber + '</span></td>' +
                     '<td class="p-3" data-label="Total Pinjaman"><strong class="text-mustard-dark">Rp ' + (item.totalLoan || 0).toLocaleString('id-ID') + '</strong><span class="text-[10px] text-slate-400 block">Pokok Rp ' + (item.amount || 0).toLocaleString('id-ID') + ' (' + (item.tenorDays || 14) + 'h)</span>' + promoBadge + '</td>' +
                     '<td class="p-3" data-label="Status"><span class="px-2 py-0.5 rounded text-[10px] font-bold ' + statusBadge + '">' + item.status + '</span></td>' +
@@ -7494,13 +7728,36 @@
                 var safeNik = (item.nik || '').replace(/'/g, '');
                 var safeEmail = (item.userEmail || '').replace(/'/g, '');
                 var safeLoanId = (item.loanId || '').replace(/'/g, '');
+                var loanPhoneDisp = normalizeIndoPhoneDisplay(item.phone || '') || '-';
+                var loanWaDigits = formatWaNumberIntl(item.phone || '');
+                var loanPhoneHtml = loanWaDigits
+                    ? '<a href="https://api.whatsapp.com/send?phone=' + loanWaDigits + '" target="_blank" class="inline-flex items-center gap-1 text-[10px] text-emerald-700 font-bold hover:underline mt-0.5"><i class="fa-solid fa-phone text-[9px]"></i> ' + loanPhoneDisp + '</a>'
+                    : '<span class="text-[10px] text-slate-400 block"><i class="fa-solid fa-phone text-[9px] mr-0.5"></i> ' + loanPhoneDisp + '</span>';
+
+                var jtpHtml = '';
+                if (item.status === 'Lunas') {
+                    jtpHtml = '<span class="text-[10px] text-slate-400 block font-mono">JTP: ' + (item.dueDate || '-') + '</span>';
+                } else {
+                    var jtpKey = 'LOAN_' + (item.loanId || Math.random());
+                    window._jtpModalCache[jtpKey] = {
+                        refId: item.loanId || '-',
+                        name: item.fullName || '-',
+                        phone: loanPhoneDisp,
+                        disbursedDate: item.disbursedDate || '-',
+                        dueDate: item.dueDate || '-',
+                        dueTimestampIso: item.dueTimestampIso || '',
+                        amount: item.remainingBalance || item.totalLoan || 0
+                    };
+                    jtpHtml = '<button type="button" onclick="openJtpCountdownByKey(\'' + jtpKey.replace(/'/g, '') + '\')" class="mt-0.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-mono text-[10px] font-bold transition cursor-pointer" title="Klik untuk detail hitung mundur JTP">' +
+                        '<i class="fa-solid fa-hourglass-half text-[9px]"></i> JTP: ' + (item.dueDate || '-') + '</button>';
+                }
 
                 html += '<tr class="hover:bg-slate-50 transition">' +
                     '<td class="p-3 font-mono font-bold text-navy-dark" data-label="ID Kontrak">' + item.loanId + '</td>' +
-                    '<td class="p-3" data-label="Nasabah"><div class="flex items-center gap-2.5">' + renderAvatarThumb(item.photoUrl, item.fullName) + '<div><strong>' + item.fullName + '</strong>' + blBadge + '<span class="text-[10px] text-slate-400 block font-mono">NIK: ' + item.nik + '</span></div></div></td>' +
+                    '<td class="p-3" data-label="Nasabah"><div class="flex items-center gap-2.5">' + renderAvatarThumb(item.photoUrl, item.fullName) + '<div class="min-w-0"><strong class="break-words">' + item.fullName + '</strong>' + blBadge + '<span class="text-[10px] text-slate-400 block font-mono">NIK: ' + item.nik + '</span>' + loanPhoneHtml + '</div></div></td>' +
                     '<td class="p-3" data-label="Pokok & Bunga"><strong>Rp ' + (item.principal || 0).toLocaleString('id-ID') + '</strong><span class="text-[10px] text-slate-400 block">Bunga: Rp ' + (item.interestTotal || 0).toLocaleString('id-ID') + '</span></td>' +
                     '<td class="p-3" data-label="Sisa Tagihan"><strong class="text-mustard-dark">Rp ' + (item.remainingBalance || 0).toLocaleString('id-ID') + '</strong></td>' +
-                    '<td class="p-3" data-label="Tanggal"><span class="text-slate-800 font-bold block">' + (item.disbursedDate || '-') + '</span><span class="text-[10px] text-slate-400 block font-mono">JTP: ' + (item.dueDate || '-') + '</span>' + paidLine + '</td>' +
+                    '<td class="p-3" data-label="Tgl Cair / JTP"><div class="inline-block text-right sm:text-left"><span class="text-slate-800 font-bold block">' + (item.disbursedDate || '-') + '</span>' + jtpHtml + paidLine + '</div></td>' +
                     '<td class="p-3" data-label="Status"><span class="px-2 py-0.5 rounded text-[10px] font-bold ' + badgeColor + '">' + item.status + '</span></td>' +
                     '<td class="p-3 text-right" data-label="Tindakan">' +
                     '<div class="flex items-center justify-end gap-1 flex-wrap">' +
@@ -7749,13 +8006,28 @@
             }
             var h = '';
             tasks.forEach(function (t) {
-                var msg = encodeURIComponent('Peringatan Tunggakan Pinjam Dong\nHalo ' + t.borrowerName + ',\nTagihan Anda (' + t.loanId + ') sebesar Rp ' + t.totalWithLateFee.toLocaleString('id-ID') + ' telah TERLAMBAT ' + t.daysLate + ' Hari.\nMohon lunasi segera.');
-                var waUrl = 'https://api.whatsapp.com/send?phone=' + t.phone + '&text=' + msg;
+                var msg = encodeURIComponent('Peringatan Tunggakan Pinjam Dong\nHalo ' + t.borrowerName + ',\nTagihan Anda (' + t.loanId + ') sebesar Rp ' + (t.totalWithLateFee || 0).toLocaleString('id-ID') + ' telah TERLAMBAT ' + t.daysLate + ' Hari.\nMohon lunasi segera.');
+                var waDigits = formatWaNumberIntl(t.phone || t.rawPhone || '');
+                var phoneDisp = normalizeIndoPhoneDisplay(t.rawPhone || t.phone || '') || '-';
+                var waUrl = waDigits ? ('https://api.whatsapp.com/send?phone=' + waDigits + '&text=' + msg) : '#';
+                var colKey = 'COL_' + (t.loanId || Math.random());
+                window._jtpModalCache[colKey] = {
+                    refId: t.loanId || '-',
+                    name: t.borrowerName || '-',
+                    phone: phoneDisp,
+                    disbursedDate: '-',
+                    dueDate: t.dueDate || '-',
+                    dueTimestampIso: '',
+                    amount: t.totalWithLateFee || t.totalNormal || 0
+                };
                 h += '<div class="p-3 bg-white border border-rose-200 rounded-2xl flex flex-wrap justify-between items-center gap-2">' +
-                    '<div class="flex items-center gap-2.5">' + renderAvatarThumb(t.photoUrl, t.borrowerName) +
-                    '<div><strong class="text-navy-dark">' + t.borrowerName + '</strong> <span class="font-mono text-[10px] text-slate-400">(' + t.loanId + ')</span>' +
-                    '<span class="block text-[10px] text-rose-700 font-bold">Lewat ' + t.daysLate + ' Hari • Tagihan Rp ' + (t.totalWithLateFee || 0).toLocaleString('id-ID') + '</span></div></div>' +
-                    '<a href="' + waUrl + '" target="_blank" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold text-xs transition"><i class="fa-brands fa-whatsapp"></i> Tagih WA</a>' +
+                    '<div class="flex items-center gap-2.5 min-w-0">' + renderAvatarThumb(t.photoUrl, t.borrowerName) +
+                    '<div class="min-w-0"><strong class="text-navy-dark break-words">' + t.borrowerName + '</strong> <span class="font-mono text-[10px] text-slate-400">(' + t.loanId + ')</span>' +
+                    '<span class="block text-[10px] text-slate-600 font-mono"><i class="fa-solid fa-phone text-emerald-600 text-[9px] mr-1"></i>' + phoneDisp + '</span>' +
+                    '<span class="block text-[10px] text-rose-700 font-bold">Lewat ' + t.daysLate + ' Hari • Tagihan Rp ' + (t.totalWithLateFee || 0).toLocaleString('id-ID') + '</span>' +
+                    '<button type="button" onclick="openJtpCountdownByKey(\'' + colKey.replace(/'/g, '') + '\')" class="mt-0.5 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-mono text-[10px] font-bold"><i class="fa-solid fa-hourglass-half text-[9px]"></i> JTP: ' + (t.dueDate || '-') + '</button>' +
+                    '</div></div>' +
+                    '<a href="' + waUrl + '" target="_blank" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold text-xs transition shrink-0"><i class="fa-brands fa-whatsapp"></i> Tagih WA</a>' +
                     '</div>';
             });
             container.innerHTML = h;
@@ -7767,8 +8039,9 @@
                 return;
             }
             var container = document.getElementById('collector-tasks-container');
-            if (container && !staffCache.collectors) container.innerHTML = '<p class="text-slate-400"><i class="fa-solid fa-spinner fa-spin"></i> Memuat data tunggakan...</p>';
-
+            if (container && !staffCache.collectors) {
+                container.innerHTML = '<div class="p-6 text-center text-slate-400 italic"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Memuat tugas penagihan...</div>';
+            }
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run.withSuccessHandler(function (tasks) {
                     staffCache.collectors = tasks || [];
@@ -7777,25 +8050,32 @@
             }
         }
 
-        // POIN 9: KELOLA PROMO
         function renderPromosList(list) {
-            var c = document.getElementById('promo-list-container');
-            if (!c) return;
+            var container = document.getElementById('promo-list-container');
+            if (!container) return;
             if (!list || list.length === 0) {
-                c.innerHTML = '<p class="text-slate-400 italic text-center py-2">Belum ada kode promo aktif.</p>';
+                container.innerHTML = '<p class="text-slate-400 italic text-center py-2">Belum ada kode promo aktif.</p>';
                 return;
             }
             var html = '';
             list.forEach(function (p) {
-                html += '<div class="flex justify-between items-center p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl">' +
-                    '<div><strong class="font-mono text-emerald-900">' + p.code + '</strong> <span class="px-1.5 py-0.5 bg-emerald-600 text-white rounded text-[9px] font-bold">-' + p.discountPercent + '% Bunga</span>' +
-                    '<span class="block text-[10px] text-slate-500">Terpakai: ' + p.usedCount + 'x' + (p.validUntil ? (' • s.d. ' + p.validUntil) : '') + '</span></div>' +
-                    '<button type="button" onclick="deletePromoItem(\'' + p.promoId + '\')" class="text-rose-500 hover:text-rose-700 p-1"><i class="fa-solid fa-trash"></i></button></div>';
+                html += '<div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between gap-2">' +
+                    '<div class="min-w-0">' +
+                    '<span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 font-mono font-black rounded text-[11px]">' + (p.code || '-') + '</span>' +
+                    '<span class="ml-2 font-bold text-navy-dark">Diskon ' + (p.discountPercent || 0) + '%</span>' +
+                    '<span class="block text-[10px] text-slate-500 mt-0.5">Dipakai: ' + (p.usedCount || 0) + 'x' + (p.validUntil ? (' • Berlaku s/d ' + p.validUntil) : ' • Tanpa batas tanggal') + '</span>' +
+                    '</div>' +
+                    '<button type="button" onclick="deletePromoItem(\'' + (p.promoId || '').replace(/'/g, '') + '\')" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-lg text-[10px] shrink-0"><i class="fa-solid fa-trash"></i> Hapus</button>' +
+                    '</div>';
             });
-            c.innerHTML = html;
+            container.innerHTML = html;
         }
+
         function loadPromosList(force) {
-            if (!force && staffCache.promos) { renderPromosList(staffCache.promos); return; }
+            if (!force && staffCache.promos) {
+                renderPromosList(staffCache.promos);
+                return;
+            }
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run.withSuccessHandler(function (list) {
                     staffCache.promos = list || [];
@@ -7803,56 +8083,75 @@
                 }).getPromosList();
             }
         }
+
         function handlePromoCreateSubmit(e) {
             e.preventDefault();
-            var code = document.getElementById('promo-new-code').value.trim().toUpperCase();
-            var disc = document.getElementById('promo-new-disc').value;
-            var valid = document.getElementById('promo-new-valid').value;
             var btn = document.getElementById('btn-promo-submit');
-            btn.disabled = true; btn.innerText = '...';
+            if (btn) { btn.disabled = true; btn.innerText = 'Menyimpan...'; }
+            var payload = {
+                code: document.getElementById('promo-new-code').value.trim().toUpperCase(),
+                discountPercent: parseFloat(document.getElementById('promo-new-disc').value) || 0,
+                validUntil: document.getElementById('promo-new-valid') ? document.getElementById('promo-new-valid').value : ''
+            };
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run.withSuccessHandler(function (res) {
-                    btn.disabled = false; btn.innerText = '+ Buat Promo';
-                    showToast(res.message, res.success ? 'success' : 'error');
-                    if (res.success) {
+                    if (btn) { btn.disabled = false; btn.innerText = '+ Buat Promo'; }
+                    showToast((res && res.message) || 'Promo diproses.', res && res.success ? 'success' : 'error');
+                    if (res && res.success) {
                         document.getElementById('promo-new-code').value = '';
                         document.getElementById('promo-new-disc').value = '';
+                        if (document.getElementById('promo-new-valid')) document.getElementById('promo-new-valid').value = '';
                         staffCache.promos = null;
                         loadPromosList(true);
                     }
-                }).savePromoCode({ code: code, discountPercent: disc, validUntil: valid }, currentUser ? currentUser.email : 'Owner');
-            }
-        }
-        function deletePromoItem(promoId) {
-            if (typeof google !== 'undefined' && google.script && google.script.run) {
-                google.script.run.withSuccessHandler(function (res) {
-                    showToast(res.message || 'Promo dihapus', 'success');
-                    staffCache.promos = null;
-                    loadPromosList(true);
-                }).deletePromoCode(promoId, currentUser ? currentUser.email : 'Owner');
+                }).savePromoCode(payload, currentUser ? currentUser.email : 'Owner');
             }
         }
 
+        function deletePromoItem(promoId) {
+            showNiceConfirm('Hapus kode promo ' + promoId + '?', 'Hapus Promo', function (ok) {
+                if (!ok) return;
+                if (typeof google !== 'undefined' && google.script && google.script.run) {
+                    google.script.run.withSuccessHandler(function (res) {
+                        showToast((res && res.message) || 'Promo dihapus.', res && res.success ? 'success' : 'info');
+                        staffCache.promos = null;
+                        loadPromosList(true);
+                    }).deletePromoCode(promoId, currentUser ? currentUser.email : 'Owner');
+                }
+            }, 'danger');
+        }
+
         function renderStaffUsersList(list) {
-            var c = document.getElementById('staff-list-container');
-            if (!c) return;
+            var container = document.getElementById('staff-list-container');
+            if (!container) return;
             if (!list || list.length === 0) {
-                c.innerHTML = '<div class="p-3 text-center text-slate-400 italic">Belum ada staf terdaftar.</div>';
+                container.innerHTML = '<div class="p-3 text-center text-slate-400 italic">Belum ada data staf.</div>';
                 return;
             }
             var html = '';
             list.forEach(function (s) {
-                html += '<div class="p-3 bg-slate-50 rounded-2xl border border-slate-100 flex justify-between items-center">' +
-                    '<div><strong class="text-slate-800">' + s.fullName + '</strong><br><span class="text-[10px] text-slate-400">' + s.email + ' • ' + s.role + '</span></div>' +
-                    '<div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[9px]">Active</span>' +
-                    '<button onclick="deleteStaff(\'' + s.userId + '\')" class="text-rose-500 hover:text-rose-700 p-1"><i class="fa-solid fa-trash"></i></button></div>' +
+                var ph = normalizeIndoPhoneDisplay(s.phone || '') || '-';
+                var isOwnerRow = String(s.role || '').toLowerCase().indexOf('owner') > -1;
+                html += '<div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between gap-2">' +
+                    '<div class="flex items-center gap-2.5 min-w-0">' + renderAvatarThumb(s.photoUrl || '', s.fullName) +
+                    '<div class="min-w-0">' +
+                    '<strong class="text-navy-dark block truncate">' + (s.fullName || '-') + '</strong>' +
+                    '<span class="text-[10px] text-purple-700 font-bold uppercase block">' + (s.role || '-') + '</span>' +
+                    '<span class="text-[10px] text-slate-500 font-mono break-all block"><i class="fa-solid fa-envelope text-sky-600 mr-1"></i>' + (s.email || '-') + ' • <i class="fa-solid fa-phone text-emerald-600 mr-0.5"></i>' + ph + '</span>' +
+                    '</div></div>' +
+                    (isOwnerRow
+                        ? '<span class="px-2 py-1 bg-purple-100 text-purple-800 rounded-lg text-[10px] font-bold shrink-0">Utama</span>'
+                        : '<button type="button" onclick="deleteStaffItem(\'' + (s.userId || '').replace(/'/g, '') + '\')" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-lg text-[10px] shrink-0"><i class="fa-solid fa-trash"></i> Hapus</button>') +
                     '</div>';
             });
-            c.innerHTML = html;
+            container.innerHTML = html;
         }
 
         function loadStaffUsersList(force) {
-            if (!force && staffCache.staff) { renderStaffUsersList(staffCache.staff); return; }
+            if (!force && staffCache.staff) {
+                renderStaffUsersList(staffCache.staff);
+                return;
+            }
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run.withSuccessHandler(function (list) {
                     staffCache.staff = list || [];
@@ -7863,25 +8162,20 @@
 
         function handleStaffSubmit(e) {
             e.preventDefault();
-            var name = document.getElementById('staff-new-name').value.trim();
-            var email = document.getElementById('staff-new-email').value.trim();
-            var phone = document.getElementById('staff-new-phone').value.trim();
-            var pass = document.getElementById('staff-new-pass').value.trim();
-            var role = document.getElementById('staff-new-role').value;
             var btn = document.getElementById('btn-staff-submit');
-
-            if (!name || !email || !pass) return;
-            btn.disabled = true;
-            btn.innerText = '...';
-
-            var payload = { fullName: name, email: email, role: role, phone: phone || '0800000000', password: pass };
-
+            if (btn) { btn.disabled = true; btn.innerText = 'Menambahkan...'; }
+            var payload = {
+                fullName: document.getElementById('staff-new-name').value.trim(),
+                email: document.getElementById('staff-new-email').value.trim(),
+                phone: normalizeIndoPhoneDisplay(document.getElementById('staff-new-phone').value),
+                password: document.getElementById('staff-new-pass').value.trim(),
+                role: document.getElementById('staff-new-role').value
+            };
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run.withSuccessHandler(function (res) {
-                    btn.disabled = false;
-                    btn.innerText = 'Tambah Staf';
-                    showToast(res.message, res.success ? 'success' : 'error');
-                    if (res.success) {
+                    if (btn) { btn.disabled = false; btn.innerText = 'Tambah Staf'; }
+                    showToast((res && res.message) || 'Diproses.', res && res.success ? 'success' : 'error');
+                    if (res && res.success) {
                         document.getElementById('staff-new-name').value = '';
                         document.getElementById('staff-new-email').value = '';
                         document.getElementById('staff-new-phone').value = '';
@@ -7889,49 +8183,56 @@
                         staffCache.staff = null;
                         loadStaffUsersList(true);
                     }
-                }).addNewStaffUser(payload, currentUser.email);
+                }).addNewStaffUser(payload, currentUser ? currentUser.email : 'Owner');
             }
         }
 
-        function deleteStaff(userId) {
-            showNiceConfirm('Hapus akses staf ini?', function () {
+        function deleteStaffItem(userId) {
+            showNiceConfirm('Hapus akun staf ' + userId + '?', 'Hapus Staf', function (ok) {
+                if (!ok) return;
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     google.script.run.withSuccessHandler(function (res) {
-                        showToast('Staf berhasil dihapus', 'success');
+                        showToast((res && res.success) ? 'Staf berhasil dihapus' : 'Gagal menghapus staf', res && res.success ? 'success' : 'error');
                         staffCache.staff = null;
                         loadStaffUsersList(true);
-                    }).deleteStaffUser(userId, currentUser.email);
+                    }).deleteStaffUser(userId, currentUser ? currentUser.email : 'Owner');
                 }
-            }, { title: 'Hapus Akses Staf', okText: 'Ya, Hapus' });
+            }, 'danger');
         }
 
-        function renderBlacklistUsersList(list) {
-            var c = document.getElementById('blacklist-list-container');
-            if (!c) return;
+        function renderBlacklistList(list) {
+            var container = document.getElementById('blacklist-list-container');
+            if (!container) return;
             if (!list || list.length === 0) {
-                c.innerHTML = '<p class="text-slate-400 italic text-center py-2">Tidak ada nasabah dalam daftar hitam (Semua NIK Clean).</p>';
+                container.innerHTML = '<p class="text-slate-400 italic text-center py-2">Tidak ada nasabah dalam daftar hitam (Semua NIK Clean).</p>';
                 return;
             }
             var html = '';
             list.forEach(function (b) {
-                html += '<div class="flex justify-between items-center p-2.5 bg-rose-50 border border-rose-100 rounded-xl gap-2">' +
-                    '<div class="flex items-center gap-2">' + renderAvatarThumb(b.photoUrl, b.fullName) +
-                    '<div><strong class="text-[11px] text-rose-900 block">' + b.fullName + '</strong>' +
-                    '<span class="text-[9px] text-rose-700 font-mono block">NIK: ' + b.nik + '</span>' +
-                    (b.reason ? '<span class="text-[9px] text-rose-600 italic block">' + b.reason + '</span>' : '') +
+                var ph = normalizeIndoPhoneDisplay(b.phone || '') || '-';
+                var safeNik = String(b.nik || '').replace(/'/g, '');
+                html += '<div class="p-2.5 bg-rose-50/60 rounded-xl border border-rose-200 flex items-center justify-between gap-2">' +
+                    '<div class="flex items-center gap-2.5 min-w-0">' + renderAvatarThumb(b.photoUrl || '', b.fullName || 'BL') +
+                    '<div class="min-w-0">' +
+                    '<strong class="text-rose-900 block truncate">' + (b.fullName || '-') + '</strong>' +
+                    '<span class="text-[10px] font-mono text-rose-700 font-bold block">NIK: ' + (b.nik || '-') + ' • <i class="fa-solid fa-phone text-[9px]"></i> ' + ph + '</span>' +
+                    (b.reason ? '<span class="text-[10px] text-slate-600 block">' + b.reason + '</span>' : '') +
                     '</div></div>' +
-                    '<button onclick="whitelistUser(\'' + b.nik + '\')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[10px] font-bold transition shrink-0">Buka Blokir</button>' +
+                    '<button type="button" onclick="whitelistUser(\'' + safeNik + '\')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-[10px] shrink-0">Buka BL</button>' +
                     '</div>';
             });
-            c.innerHTML = html;
+            container.innerHTML = html;
         }
 
         function loadBlacklistUsersList(force) {
-            if (!force && staffCache.blacklist) { renderBlacklistUsersList(staffCache.blacklist); return; }
+            if (!force && staffCache.blacklist) {
+                renderBlacklistList(staffCache.blacklist);
+                return;
+            }
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run.withSuccessHandler(function (list) {
                     staffCache.blacklist = list || [];
-                    renderBlacklistUsersList(staffCache.blacklist);
+                    renderBlacklistList(staffCache.blacklist);
                 }).getBlacklistUsersList();
             }
         }
@@ -7940,15 +8241,19 @@
             e.preventDefault();
             var nik = document.getElementById('bl-manual-nik').value.trim();
             var reason = document.getElementById('bl-manual-reason').value.trim();
-            if (!nik) return;
+            if (!nik || nik.replace(/[^0-9]/g, '').length < 8) {
+                showToast('Masukkan NIK yang valid.', 'warning');
+                return;
+            }
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run.withSuccessHandler(function (res) {
-                    showToast(res.message, res.success ? 'success' : 'error');
-                    if (res.success) {
+                    showToast((res && res.message) || 'Blacklist diperbarui.', res && res.success ? 'success' : 'error');
+                    if (res && res.success) {
                         document.getElementById('bl-manual-nik').value = '';
                         document.getElementById('bl-manual-reason').value = '';
                         staffCache.blacklist = null;
                         staffCache.loans = {};
+                        staffCache.apps = {};
                         loadBlacklistUsersList(true);
                     }
                 }).manualBlacklistUser(nik, reason, currentUser ? currentUser.email : 'Owner');
@@ -7956,83 +8261,81 @@
         }
 
         function quickBlacklistFromLoan(nik, loanId) {
-            showNicePrompt('Masukkan alasan memasukkan NIK ' + nik + ' ke daftar hitam:', 'Blacklist dari kontrak ' + loanId, function (reason) {
+            showNiceConfirm('Masukkan NIK ' + nik + ' (' + loanId + ') ke Daftar Hitam (Blacklist)? Nasabah tidak akan bisa mengajukan pinjaman baru.', 'Blacklist NIK', function (ok) {
+                if (!ok) return;
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     google.script.run.withSuccessHandler(function (res) {
-                        showToast(res.message, res.success ? 'success' : 'error');
+                        showToast((res && res.message) || 'Status blacklist diperbarui.', res && res.success ? 'success' : 'error');
                         staffCache.blacklist = null;
                         staffCache.loans = {};
+                        staffCache.apps = {};
                         loadLoansTable(true);
-                    }).manualBlacklistUser(nik, reason || ('Blacklist dari kontrak ' + loanId), currentUser ? currentUser.email : 'Owner');
+                    }).manualBlacklistUser(nik, 'Blacklist dari Loans ' + loanId, currentUser ? currentUser.email : 'Owner');
                 }
-            }, { title: 'Blacklist NIK Nasabah', tone: 'danger', okText: 'Blokir NIK' });
+            }, 'danger');
         }
 
         function whitelistUser(nik) {
-            showNiceConfirm('Anda yakin ingin memulihkan NIK ' + nik + ' dari daftar hitam?', function () {
+            showNiceConfirm('Buka blokir Blacklist untuk NIK ' + nik + '?', 'Whitelist NIK', function (ok) {
+                if (!ok) return;
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     google.script.run.withSuccessHandler(function (res) {
-                        showToast(res.message, res.success ? 'success' : 'error');
-                        if (res.success) {
-                            staffCache.blacklist = null;
-                            staffCache.loans = {};
-                            loadBlacklistUsersList(true);
-                            if (!document.getElementById('st-pane-loans').classList.contains('hidden')) loadLoansTable(true);
-                        }
-                    }).whitelistBlacklistUser(nik, currentUser.email);
+                        showToast((res && res.message) || 'Whitelist diproses.', res && res.success ? 'success' : 'error');
+                        staffCache.blacklist = null;
+                        staffCache.loans = {};
+                        staffCache.apps = {};
+                        loadBlacklistUsersList(true);
+                        if (currentStaffTab === 'loans') loadLoansTable(true);
+                    }).whitelistBlacklistUser(nik, currentUser ? currentUser.email : 'Owner');
                 }
-            }, { title: 'Pulihkan NIK', tone: 'info', okText: 'Ya, Buka Blokir' });
-        }
-
-        // POIN 1-11 REVISI: KERJA SAMA AGEN, DASHBOARD AGEN, DEBITUR KYC+OCR, EDIT/HAPUS/BL & LAPORAN KEUANGAN
-        var currentAgentPortalBundle = null;
-        var liveAgentsCacheList = [];
-        var liveAgentTxsCacheList = [];
-        var agentSetorProofBase64 = '';
-        var agentProfilePhotoBase64 = '';
-        var agentBorrowerKtpBase64 = '';
-        var agentBorrowerSelfieBase64 = '';
-        var agentKtpRawImgObj = null;
-        var agentKtpRotation = 0;
-
-        function findCachedAgent(agentId) {
-            for (var i = 0; i < liveAgentsCacheList.length; i++) {
-                if (liveAgentsCacheList[i].agentId === agentId) return liveAgentsCacheList[i];
-            }
-            return null;
-        }
-        function findCachedAgentTx(txId) {
-            for (var i = 0; i < liveAgentTxsCacheList.length; i++) {
-                if (liveAgentTxsCacheList[i].txId === txId) return liveAgentTxsCacheList[i];
-            }
-            if (currentAgentPortalBundle && currentAgentPortalBundle.transactions) {
-                var list = currentAgentPortalBundle.transactions;
-                for (var j = 0; j < list.length; j++) {
-                    if (list[j].txId === txId) return list[j];
-                }
-            }
-            return null;
-        }
-        function buildAgentWaReminderUrl(t) {
-            if (!t || !t.borrowerPhone) return '';
-            var waPh = t.borrowerPhone.toString().replace(/[^0-9]/g, '');
-            if (waPh.indexOf('0') === 0) waPh = '62' + waPh.substring(1);
-            var tagihanAmt = t.borrowerDueTotal || t.borrowerTotalDue || Math.round((t.principalAmount || 0) * (1 + ((t.agentRatePct || 0) / 100)));
-            return 'https://wa.me/' + waPh + '?text=' + encodeURIComponent('Halo ' + (t.borrowerName || '') + ', pengingat tagihan pinjaman (' + t.txId + ') sebesar Rp ' + tagihanAmt.toLocaleString('id-ID') + ' jatuh tempo ' + (t.dueDate || '-') + '. Mohon segera konfirmasi pelunasan. Terima kasih.');
+            }, 'info');
         }
 
         function switchOwnerAgentSubTab(tab) {
             currentOwnerAgentSubTab = tab || 'mitra';
             ['mitra', 'debitur', 'mutasi'].forEach(function (k) {
-                var el = document.getElementById('st-agtab-' + k);
+                var pane = document.getElementById('st-agtab-' + k);
                 var btn = document.getElementById('st-agbtn-' + k);
-                if (el) el.classList.toggle('hidden', k !== currentOwnerAgentSubTab);
+                if (pane) pane.classList.toggle('hidden', k !== currentOwnerAgentSubTab);
                 if (btn) {
-                    btn.className = k === currentOwnerAgentSubTab
+                    btn.className = (k === currentOwnerAgentSubTab)
                         ? 'px-3 py-1.5 rounded-xl bg-navy-card text-white font-bold text-[11px] transition'
                         : 'px-3 py-1.5 rounded-xl text-slate-600 hover:bg-white font-bold text-[11px] transition';
                 }
             });
+        }
+
+        function findCachedAgent(agentId) {
+            var list = (liveAgentsCacheList && liveAgentsCacheList.length)
+                ? liveAgentsCacheList
+                : ((staffCache.agents && staffCache.agents.agents) || []);
+            for (var i = 0; i < list.length; i++) {
+                if (list[i].agentId === agentId) return list[i];
+            }
+            return null;
+        }
+        function findCachedAgentTx(txId) {
+            var lists = [
+                liveAgentTxsCacheList || [],
+                (staffCache.agents && staffCache.agents.transactions) || [],
+                (currentAgentPortalBundle && currentAgentPortalBundle.transactions) || []
+            ];
+            for (var l = 0; l < lists.length; l++) {
+                for (var i = 0; i < lists[l].length; i++) {
+                    if (lists[l][i].txId === txId) return lists[l][i];
+                }
+            }
+            return null;
+        }
+        function buildAgentWaReminderUrl(t) {
+            if (!t) return '';
+            var waDigits = formatWaNumberIntl(t.borrowerPhone || t.phone || '');
+            if (!waDigits) return '';
+            var bDue = t.borrowerDueTotal || Math.round((t.principalAmount || 0) * (1 + ((t.agentRatePct || 0) / 100)));
+            var msg = 'Halo ' + (t.borrowerName || 'Bapak/Ibu') + ',\n' +
+                'Mengingatkan tagihan Pinjam Dong (' + (t.txId || '-') + ') sebesar Rp ' + bDue.toLocaleString('id-ID') +
+                ' dengan tanggal jatuh tempo ' + (t.dueDate || '-') + '.\nMohon konfirmasinya. Terima kasih.';
+            return 'https://api.whatsapp.com/send?phone=' + waDigits + '&text=' + encodeURIComponent(msg);
         }
 
         function renderOwnerAgentMitraTable(resetPage) {
@@ -8040,7 +8343,7 @@
             var q = (document.getElementById('agm-search') ? document.getElementById('agm-search').value : '').trim().toLowerCase();
             var filtered = (liveAgentsCacheList || []).filter(function (a) {
                 if (!q) return true;
-                var hay = ((a.fullName || '') + ' ' + (a.email || '') + ' ' + (a.agentId || '') + ' ' + (a.nik || '')).toLowerCase();
+                var hay = ((a.agentId || '') + ' ' + (a.fullName || '') + ' ' + (a.email || '') + ' ' + (a.nik || '') + ' ' + (a.phone || '')).toLowerCase();
                 return hay.indexOf(q) > -1;
             });
             var totalItems = filtered.length;
@@ -8063,8 +8366,14 @@
                     ? '<button type="button" onclick="toggleBlacklistAgentAdmin(\'' + a.agentId + '\', false)" class="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold rounded text-[10px]">Buka BL</button>'
                     : '<button type="button" onclick="toggleBlacklistAgentAdmin(\'' + a.agentId + '\', true)" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold rounded text-[10px]">BL</button>';
 
+                var agPhDisp = normalizeIndoPhoneDisplay(a.phone || '') || '-';
+                var agWaNum = formatWaNumberIntl(a.phone || '');
+                var agPhLine = agWaNum
+                    ? '<a href="https://api.whatsapp.com/send?phone=' + agWaNum + '" target="_blank" class="block text-[10px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-phone text-[9px] mr-0.5"></i> ' + agPhDisp + '</a>'
+                    : '<span class="block text-[10px] text-slate-400"><i class="fa-solid fa-phone text-[9px] mr-0.5"></i> ' + agPhDisp + '</span>';
+
                 agHtml += '<tr class="hover:bg-slate-50">' +
-                    '<td class="p-2.5" data-label="Agen & NIK"><div class="flex items-center gap-2">' + renderAvatarThumb(a.photoUrl, a.fullName) + '<div><div class="flex items-center gap-1.5 flex-wrap"><strong>' + a.fullName + '</strong><span class="px-1.5 py-0.5 rounded text-[9px] font-bold ' + stCls + '">' + st + '</span></div><span class="block text-[10px] text-slate-400">' + a.email + ' • ' + a.agentId + '</span>' + nikTag + '</div></div></td>' +
+                    '<td class="p-2.5" data-label="Agen & NIK"><div class="flex items-center gap-2">' + renderAvatarThumb(a.photoUrl, a.fullName) + '<div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><strong>' + a.fullName + '</strong><span class="px-1.5 py-0.5 rounded text-[9px] font-bold ' + stCls + '">' + st + '</span></div><span class="block text-[10px] text-slate-500 break-all"><i class="fa-solid fa-envelope text-sky-600 text-[9px] mr-0.5"></i> ' + a.email + ' • ' + a.agentId + '</span>' + agPhLine + nikTag + '</div></div></td>' +
                     '<td class="p-2.5 font-bold" data-label="Modal & Tersalur">Rp ' + (a.allocatedCapital || 0).toLocaleString('id-ID') + '<span class="block text-[10px] text-amber-700">Tersalur: Rp ' + (a.disbursedPrincipal || 0).toLocaleString('id-ID') + '</span><span class="block text-[10px] text-emerald-600">Sisa: Rp ' + (a.availableAgentCapital || 0).toLocaleString('id-ID') + '</span></td>' +
                     '<td class="p-2.5" data-label="Bunga Owner"><strong class="text-purple-700">' + a.ownerRatePct + '%</strong><span class="block text-[10px] text-slate-400">JTP di Mutasi</span></td>' +
                     '<td class="p-2.5 font-bold text-emerald-700" data-label="Setor Kembali">Rp ' + (a.totalRepaidToOwner || 0).toLocaleString('id-ID') + '</td>' +
@@ -8113,9 +8422,30 @@
                 var lunasBtn = t.status !== 'Lunas'
                     ? '<button type="button" onclick="verifyAgentTx(\'' + t.txId + '\', true)" class="px-2 py-1 bg-emerald-600 text-white rounded text-[10px] font-bold">Lunas</button>'
                     : '';
+                var debPhoneDisp = normalizeIndoPhoneDisplay(t.borrowerPhone || '') || '-';
+                var debWaDigits = formatWaNumberIntl(t.borrowerPhone || '');
+                var debPhoneLine = debWaDigits
+                    ? '<a href="https://api.whatsapp.com/send?phone=' + debWaDigits + '" target="_blank" class="inline-flex items-center gap-1 text-[10px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-phone text-[9px]"></i> ' + debPhoneDisp + '</a>'
+                    : '<span class="text-[10px] text-slate-400"><i class="fa-solid fa-phone text-[9px] mr-0.5"></i> ' + debPhoneDisp + '</span>';
+                var debJtpLine = '';
+                if (t.status === 'Lunas') {
+                    debJtpLine = '<span class="block text-emerald-700 font-bold">Lunas' + (t.paidOffDate ? ' (' + t.paidOffDate + ')' : '') + '</span>';
+                } else {
+                    var debJtpKey = 'OWNAGDEB_' + (t.txId || Math.random());
+                    window._jtpModalCache[debJtpKey] = {
+                        refId: t.txId || '-',
+                        name: t.borrowerName || '-',
+                        phone: debPhoneDisp,
+                        disbursedDate: t.createdAt || '-',
+                        dueDate: t.dueDate || '-',
+                        dueTimestampIso: '',
+                        amount: bDue
+                    };
+                    debJtpLine = '<button type="button" onclick="openJtpCountdownByKey(\'' + debJtpKey.replace(/'/g, '') + '\')" class="mt-0.5 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[10px] cursor-pointer" title="Klik detail hitung mundur JTP"><i class="fa-solid fa-hourglass-half text-[9px]"></i> JTP: ' + (t.dueDate || '-') + '</button>';
+                }
                 debHtml += '<tr class="hover:bg-slate-50">' +
-                    '<td class="p-2 font-mono text-[10px]" data-label="ID">' + t.txId + '<span class="block text-slate-400">' + (t.createdAt || '-') + '</span><span class="block text-amber-700 font-bold">JTP: ' + (t.dueDate || '-') + '</span>' + (t.fundTxId ? '<span class="block text-purple-700">Batch: ' + t.fundTxId + '</span>' : '') + '</td>' +
-                    '<td class="p-2" data-label="Debitur"><div class="flex items-center gap-2">' + renderAvatarThumb(t.selfieImage || '', t.borrowerName) + '<div><strong>' + t.borrowerName + '</strong><span class="block text-[10px] font-mono text-slate-400">NIK: ' + (t.borrowerNik || '-') + '</span><span class="block text-[10px] text-slate-500">' + (t.borrowerPhone || '-') + ' • Agen: ' + t.agentId + '</span></div></div></td>' +
+                    '<td class="p-2 font-mono text-[10px]" data-label="ID / JTP"><div>' + t.txId + '<span class="block text-slate-400">' + (t.createdAt || '-') + '</span>' + debJtpLine + (t.fundTxId ? '<span class="block text-purple-700">Batch: ' + t.fundTxId + '</span>' : '') + '</div></td>' +
+                    '<td class="p-2" data-label="Debitur"><div class="flex items-center gap-2">' + renderAvatarThumb(t.selfieImage || '', t.borrowerName) + '<div class="min-w-0"><strong>' + t.borrowerName + '</strong><span class="block text-[10px] font-mono text-slate-400">NIK: ' + (t.borrowerNik || '-') + '</span><span class="block">' + debPhoneLine + ' <span class="text-[10px] text-slate-400">• ' + t.agentId + '</span></span></div></div></td>' +
                     '<td class="p-2" data-label="Nominal"><strong>Pokok: Rp ' + (t.principalAmount || 0).toLocaleString('id-ID') + '</strong><span class="block text-[10px] text-emerald-700 font-bold">Tagihan (' + t.agentRatePct + '%): Rp ' + bDue.toLocaleString('id-ID') + '</span></td>' +
                     '<td class="p-2" data-label="Status"><span class="px-2 py-0.5 rounded font-bold text-[10px] ' + stBadge + '">' + t.status + '</span></td>' +
                     '<td class="p-2 text-right" data-label="Aksi"><div class="flex flex-wrap justify-end gap-1">' +
@@ -8722,9 +9052,30 @@
                     ? '<button type="button" onclick="markAgentBorrowerPaid(\'' + t.txId + '\')" class="px-2 py-1 bg-emerald-600 text-white rounded text-[10px] font-bold">Lunas</button>'
                     : '';
                 var stCls = t.status === 'Lunas' ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-800';
+                var agPhoneDisp = normalizeIndoPhoneDisplay(t.borrowerPhone || '') || '-';
+                var agWaDigits = formatWaNumberIntl(t.borrowerPhone || '');
+                var agPhoneLine = agWaDigits
+                    ? '<a href="https://api.whatsapp.com/send?phone=' + agWaDigits + '" target="_blank" class="inline-flex items-center gap-1 text-[10px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-phone text-[9px]"></i> ' + agPhoneDisp + '</a>'
+                    : '<span class="text-[10px] text-slate-400"><i class="fa-solid fa-phone text-[9px] mr-0.5"></i> ' + agPhoneDisp + '</span>';
+                var agJtpLine = '';
+                if (t.status === 'Lunas') {
+                    agJtpLine = '<span class="block text-emerald-700 font-bold">Lunas' + (t.paidOffDate ? ' (' + t.paidOffDate + ')' : '') + '</span>';
+                } else {
+                    var agJtpKey = 'AGPORTAL_' + (t.txId || Math.random());
+                    window._jtpModalCache[agJtpKey] = {
+                        refId: t.txId || '-',
+                        name: t.borrowerName || '-',
+                        phone: agPhoneDisp,
+                        disbursedDate: t.createdAt || '-',
+                        dueDate: t.dueDate || '-',
+                        dueTimestampIso: '',
+                        amount: bDue
+                    };
+                    agJtpLine = '<button type="button" onclick="openJtpCountdownByKey(\'' + agJtpKey.replace(/'/g, '') + '\')" class="mt-0.5 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[10px] cursor-pointer" title="Klik detail hitung mundur JTP"><i class="fa-solid fa-hourglass-half text-[9px]"></i> JTP: ' + (t.dueDate || '-') + '</button>';
+                }
                 disbHtml += '<tr class="hover:bg-slate-50">' +
-                    '<td class="p-2 font-mono text-[10px]" data-label="ID">' + t.txId + '<span class="block text-slate-400">' + (t.createdAt || '-') + '</span><span class="block text-amber-700 font-bold">JTP: ' + (t.dueDate || '-') + '</span>' + (t.fundTxId ? '<span class="block text-purple-700">Batch: ' + t.fundTxId + '</span>' : '') + '</td>' +
-                    '<td class="p-2" data-label="Debitur"><div class="flex items-center gap-2">' + renderAvatarThumb(t.selfieImage || '', t.borrowerName) + '<div><strong>' + t.borrowerName + '</strong><span class="block text-[10px] font-mono text-slate-400">' + (t.borrowerNik || '-') + '</span><span class="block text-[10px] text-slate-500">' + (t.borrowerPhone || '') + (t.borrowerJob && t.borrowerJob !== '-' ? (' • ' + t.borrowerJob) : '') + '</span></div></div></td>' +
+                    '<td class="p-2 font-mono text-[10px]" data-label="ID / JTP"><div>' + t.txId + '<span class="block text-slate-400">' + (t.createdAt || '-') + '</span>' + agJtpLine + (t.fundTxId ? '<span class="block text-purple-700">Batch: ' + t.fundTxId + '</span>' : '') + '</div></td>' +
+                    '<td class="p-2" data-label="Debitur"><div class="flex items-center gap-2">' + renderAvatarThumb(t.selfieImage || '', t.borrowerName) + '<div class="min-w-0"><strong>' + t.borrowerName + '</strong><span class="block text-[10px] font-mono text-slate-400">' + (t.borrowerNik || '-') + '</span><span class="block">' + agPhoneLine + (t.borrowerJob && t.borrowerJob !== '-' ? (' <span class="text-[10px] text-slate-400">• ' + t.borrowerJob + '</span>') : '') + '</span></div></div></td>' +
                     '<td class="p-2" data-label="Tagihan Debitur"><strong>Pokok: Rp ' + (t.principalAmount || 0).toLocaleString('id-ID') + '</strong><span class="block text-[10px] text-emerald-700 font-bold">Tagihan (' + t.agentRatePct + '%): Rp ' + bDue.toLocaleString('id-ID') + '</span></td>' +
                     '<td class="p-2 font-bold text-purple-700" data-label="Hak Owner">Rp ' + (t.ownerDueTotal || 0).toLocaleString('id-ID') + '</td>' +
                     '<td class="p-2 text-right" data-label="Aksi"><div class="flex flex-wrap gap-1 items-center justify-end"><span class="px-2 py-0.5 rounded font-bold text-[10px] ' + stCls + '">' + t.status + '</span>' +
@@ -8796,7 +9147,10 @@
             }
 
             if (document.getElementById('agp-prof-name')) document.getElementById('agp-prof-name').value = a.fullName || '';
-            if (document.getElementById('agp-prof-phone')) document.getElementById('agp-prof-phone').value = a.phone || '';
+            var aPhoneNorm = normalizeIndoPhoneDisplay(a.phone || (currentUser ? currentUser.phone : '') || '');
+            if (document.getElementById('agp-prof-phone')) document.getElementById('agp-prof-phone').value = aPhoneNorm;
+            if (document.getElementById('ag-portal-phone')) document.getElementById('ag-portal-phone').innerText = aPhoneNorm || '-';
+            if (currentUser && aPhoneNorm) currentUser.phone = aPhoneNorm;
 
             // POIN 10 STAGE 4: CEK STATUS VERIFIKASI NIK AGEN & KUNCI PENYALURAN BILA BELUM VERIFIKASI
             var nikClean = String(a.nik || '').replace(/[^0-9]/g, '');
@@ -9025,7 +9379,9 @@
         function loadAgentPortal() {
             if (!currentUser) return;
             document.getElementById('ag-portal-name').innerText = 'Halo, ' + (currentUser.fullName || 'Mitra Agen');
-            document.getElementById('ag-portal-email').innerText = currentUser.email;
+            document.getElementById('ag-portal-email').innerText = currentUser.email || '-';
+            var agPhoneEl = document.getElementById('ag-portal-phone');
+            if (agPhoneEl) agPhoneEl.innerText = normalizeIndoPhoneDisplay(currentUser.phone || '') || '-';
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run.withSuccessHandler(renderAgentPortalData).getAgentPortalData(currentUser.email);
             }
@@ -9441,9 +9797,9 @@
                 INTEREST_RATE_14DAYS: rate14.toString(),
                 INTEREST_RATE_30DAYS: rate30.toString(),
                 LATE_FEE_PER_DAY: document.getElementById('sett-late-fee').value.replace(/[^0-9]/g, ''),
-                OWNER_PHONE: document.getElementById('sett-owner-phone').value,
+                OWNER_PHONE: normalizeIndoPhoneDisplay(document.getElementById('sett-owner-phone').value),
                 SUPPORT_EMAIL: document.getElementById('sett-support-email') ? document.getElementById('sett-support-email').value.trim() : 'support@pinjamdong.id',
-                SUPPORT_PHONE: document.getElementById('sett-support-phone') ? document.getElementById('sett-support-phone').value.trim() : document.getElementById('sett-owner-phone').value,
+                SUPPORT_PHONE: normalizeIndoPhoneDisplay(document.getElementById('sett-support-phone') ? document.getElementById('sett-support-phone').value.trim() : document.getElementById('sett-owner-phone').value),
                 BANK_NAME: bName,
                 BANK_ACCOUNT_NO: bAcc,
                 BANK_ACCOUNT_HOLDER: bHolder,
@@ -9465,9 +9821,15 @@
                         publicConfig.availablePlafond = parseFloat(newPlafond) || 0;
                         publicConfig.interestRate14Days = rate14;
                         publicConfig.interestRate30Days = rate30;
+                        publicConfig.ownerPhone = p.OWNER_PHONE;
+                        publicConfig.ownerPhoneFormatted = formatWaNumberIntl(p.OWNER_PHONE);
                         publicConfig.supportEmail = p.SUPPORT_EMAIL;
                         publicConfig.supportPhone = p.SUPPORT_PHONE;
-                        publicConfig.supportPhoneFormatted = p.SUPPORT_PHONE;
+                        publicConfig.supportPhoneFormatted = formatWaNumberIntl(p.SUPPORT_PHONE);
+                        var oInp = document.getElementById('sett-owner-phone');
+                        if (oInp && p.OWNER_PHONE) oInp.value = p.OWNER_PHONE;
+                        var spInp = document.getElementById('sett-support-phone');
+                        if (spInp && p.SUPPORT_PHONE) spInp.value = p.SUPPORT_PHONE;
                         if (qrisUploadBase64) publicConfig.qrisImage = qrisUploadBase64;
                         updateSupportFooterLinks();
 
@@ -9660,9 +10022,9 @@
 
         function updateSupportFooterLinks() {
             var sEmail = publicConfig.supportEmail || 'support@pinjamdong.id';
-            var sPhone = publicConfig.supportPhone || publicConfig.ownerPhone || '085135534450';
-            var sWaNum = sPhone.replace(/[^0-9]/g, '');
-            if (sWaNum.indexOf('0') === 0) sWaNum = '62' + sWaNum.substring(1);
+            var rawPhone = publicConfig.supportPhone || publicConfig.ownerPhone || '085135534450';
+            var sPhone = normalizeIndoPhoneDisplay(rawPhone) || '085135534450';
+            var sWaNum = formatWaNumberIntl(sPhone);
 
             var acctInfo = currentUser ? (currentUser.fullName + ' (' + currentUser.email + ' | Role: ' + currentUser.role + ')') : 'Pengunjung Web App';
             var compTitle = document.getElementById('footer-company-title');
@@ -9816,7 +10178,7 @@
             fetchNotificationsSilent(true);
             notifPollTimer = setInterval(function () {
                 if (currentUser) fetchNotificationsSilent(false);
-            }, 25000);
+            }, 12000);
         }
         function fetchNotificationsSilent(isInitial) {
             if (!currentUser || typeof google === 'undefined' || !google.script || !google.script.run) return;
