@@ -189,7 +189,7 @@
                 word-break: break-word;
             }
 
-            .responsive-table tbody td > div {
+            .responsive-table tbody td>div {
                 text-align: left;
                 max-width: 100%;
                 min-width: 0;
@@ -489,7 +489,8 @@
                         <span class="text-[10px] text-amber-800">Tempel URL Web App Google Apps Script (<code
                                 class="font-mono">/exec</code>) agar Login &amp; Database terhubung:</span>
                     </div>
-                    <input type="url" id="pref-api-url" placeholder="https://script.google.com/macros/s/.../exec"
+                    <input type="url" id="pref-api-url"
+                        placeholder="https://script.google.com/macros/s/AKfycbwZlW1OQPchbOueqTHx0M-Rm0G8ETTCf7FLLlcLaFMWGdrtTxqPo5Q5jmO3WWp6bWSjBQ/exec"
                         class="w-full bg-white p-2 rounded-xl border border-amber-300 font-mono text-[11px] outline-none">
                     <button type="button" onclick="saveExternalGasApiUrl()"
                         class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-[11px] shadow-xs">
@@ -1148,16 +1149,22 @@
         class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
         <div
             class="bg-white rounded-3xl w-full max-w-2xl p-5 md:p-6 shadow-2xl space-y-4 relative border border-slate-100 text-xs max-h-[90vh] flex flex-col">
-            <div class="flex justify-between items-center border-b pb-3 shrink-0">
+            <div class="flex flex-wrap justify-between items-center border-b pb-3 shrink-0 gap-2">
                 <div>
                     <h3 class="font-bold text-navy-dark text-sm flex items-center gap-2">
                         <i class="fa-solid fa-clock-rotate-left text-emerald-600"></i> Rincian Riwayat Pinjaman Nasabah
                     </h3>
                     <p class="text-[11px] text-slate-500 mt-0.5" id="hist-modal-subtitle">Memuat profil nasabah...</p>
                 </div>
-                <button onclick="toggleUserFullHistoryModal(false)" class="text-slate-400 hover:text-slate-700 p-1">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="btn-hist-cetak-skl" onclick="openModalHistSuratLunas()"
+                        class="hidden px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-[11px] inline-flex items-center gap-1.5 shadow-xs">
+                        <i class="fa-solid fa-award"></i> Surat Lunas (NIK)
+                    </button>
+                    <button onclick="toggleUserFullHistoryModal(false)" class="text-slate-400 hover:text-slate-700 p-1">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
             </div>
             <div id="hist-modal-summary" class="grid grid-cols-2 md:grid-cols-4 gap-2 shrink-0"></div>
             <div id="hist-modal-list" class="space-y-3 overflow-y-auto pr-1 flex-1"></div>
@@ -1444,6 +1451,28 @@
                         class="w-40 h-40 mx-auto object-contain cursor-pointer" onclick="previewImageModal(this.src)">
                 </div>
             </div>
+            <!-- KODE PEMBAYARAN OPSIONAL (SETORAN AGEN KE OWNER) -->
+            <div id="apay-paycode-card" class="p-3 bg-emerald-50/70 border border-emerald-200 rounded-2xl space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <strong class="text-emerald-900 text-[11px] block"><i class="fa-solid fa-barcode mr-1"></i>Kode Pembayaran (Opsional)</strong>
+                        <span class="text-[10px] text-emerald-700 block">Nominal tetap sesuai setoran &amp; terikat Batch + NIK Agen.</span>
+                    </div>
+                    <button type="button" id="btn-gen-apay-code" onclick="generateAgentPaymentCode()"
+                        class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-[10px] shrink-0">
+                        + Buat Kode
+                    </button>
+                </div>
+                <div id="apay-paycode-result" class="hidden p-2.5 bg-white rounded-xl border border-emerald-200 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <strong id="apay-paycode-val" class="font-mono text-xs font-black text-navy-dark">-</strong>
+                        <button type="button" onclick="copyToClipboard(document.getElementById('apay-paycode-val').innerText)"
+                            class="px-2 py-0.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold rounded text-[10px]">Salin Kode</button>
+                    </div>
+                    <p id="apay-paycode-meta" class="text-[10px] text-slate-500 font-mono">-</p>
+                    <p class="text-[10px] text-amber-700 font-semibold">Cantumkan kode ini di Berita/Catatan Transfer Anda.</p>
+                </div>
+            </div>
             <form onsubmit="submitAgentPayOwnerModal(event)" class="space-y-3">
                 <div>
                     <label class="block font-semibold text-slate-600 mb-1">Nominal Setoran (Rp) *</label>
@@ -1714,9 +1743,12 @@
                     </div>
                 </div>
 
-                <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-navy-card text-center text-white space-y-1.5 shadow-inner">
-                    <span class="text-[10px] uppercase tracking-wider font-bold text-slate-300 block">Status &amp; Hitung Mundur Waktu JTP</span>
-                    <div id="jtp-modal-timer" class="font-mono font-black text-base sm:text-lg text-amber-300 tracking-wide">
+                <div
+                    class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-navy-card text-center text-white space-y-1.5 shadow-inner">
+                    <span class="text-[10px] uppercase tracking-wider font-bold text-slate-300 block">Status &amp;
+                        Hitung Mundur Waktu JTP</span>
+                    <div id="jtp-modal-timer"
+                        class="font-mono font-black text-base sm:text-lg text-amber-300 tracking-wide">
                         -- Hari : -- Jam : -- Menit : -- Detik
                     </div>
                     <p id="jtp-modal-note" class="text-[11px] text-slate-300">-</p>
@@ -1732,6 +1764,35 @@
                         Tutup
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL SURAT KETERANGAN LUNAS RESMI (AKUMULASI PER-NIK) -->
+    <div id="modal-skl-preview"
+        class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-[140] hidden flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-navy-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-white shrink-0">
+                <div class="min-w-0">
+                    <h4 class="font-extrabold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-award text-emerald-300"></i>
+                        <span>Surat Keterangan Lunas Resmi (Per-NIK)</span>
+                    </h4>
+                    <p id="skl-modal-sub" class="text-[10px] font-mono text-slate-300 mt-0.5">Memuat dokumen resmi...</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="btn-print-skl" onclick="printSuratKeteranganLunas()"
+                        class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs inline-flex items-center gap-1.5 shadow">
+                        <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+                    </button>
+                    <button type="button" onclick="toggleSklPreviewModal(false)"
+                        class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="skl-doc-holder" class="p-3 sm:p-5 overflow-y-auto bg-slate-100 flex-1 text-xs">
+                <p class="text-center py-10 text-slate-500 italic">Menyiapkan Surat Keterangan Lunas...</p>
             </div>
         </div>
     </div>
@@ -1950,11 +2011,13 @@
                     <img id="b-avatar-img" src="" class="w-full h-full object-cover hidden">
                 </div>
                 <div class="min-w-0 flex-1 space-y-0.5">
-                    <h2 class="font-black text-sm sm:text-base text-navy-dark break-words" id="b-welcome-name">Hello, Resky
+                    <h2 class="font-black text-sm sm:text-base text-navy-dark break-words" id="b-welcome-name">Hello,
+                        Resky
                         Thalib</h2>
                     <div class="flex items-start gap-1.5 text-[11px] sm:text-xs text-slate-600">
                         <i class="fa-solid fa-envelope text-sky-600 mt-0.5 shrink-0"></i>
-                        <span class="font-mono font-semibold break-all leading-snug" id="b-user-email">reskythalib08@gmail.com</span>
+                        <span class="font-mono font-semibold break-all leading-snug"
+                            id="b-user-email">reskythalib08@gmail.com</span>
                     </div>
                     <div class="flex items-center gap-1.5 text-[11px] sm:text-xs text-slate-600">
                         <i class="fa-solid fa-phone text-emerald-600 shrink-0"></i>
@@ -2010,6 +2073,10 @@
                     <div id="b-active-loan-late-row"
                         class="hidden flex justify-between text-rose-300 font-bold border-t border-white/10 pt-1">
                         <span>Denda Keterlambatan:</span><span id="b-active-loan-late-display">Rp 0</span>
+                    </div>
+                    <div id="b-active-loan-paid-row"
+                        class="hidden flex justify-between text-emerald-300 font-bold border-t border-white/10 pt-1">
+                        <span>Sudah Dibayar (Terverifikasi):</span><span id="b-active-loan-paid-display">- Rp 0</span>
                     </div>
                 </div>
                 <div class="p-3 bg-white/10 rounded-2xl flex items-center justify-between text-xs">
@@ -2116,6 +2183,24 @@
                 <button onclick="switchBorrowerTab('apply')"
                     class="px-6 py-2.5 bg-mustard hover:bg-mustard-hover text-white font-extrabold text-xs rounded-full shadow transition">
                     Mulai Ajukan Pinjaman Pertama
+                </button>
+            </div>
+
+            <!-- KARTU CETAK SURAT KETERANGAN LUNAS PER-NIK (MUNCUL BILA ADA PINJAMAN LUNAS) -->
+            <div id="b-skl-ready-card"
+                class="hidden bg-gradient-to-r from-emerald-50 to-teal-50 p-4 sm:p-5 rounded-3xl border border-emerald-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-award text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h4 class="font-extrabold text-emerald-950 text-xs sm:text-sm">Surat Keterangan Lunas Resmi (Per-NIK)</h4>
+                        <p id="b-skl-ready-desc" class="text-[11px] text-emerald-800">Anda memiliki riwayat pinjaman Lunas terakumulasi. Cetak bukti resmi ber-KOP &amp; QR.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="openMySuratKeteranganLunas()"
+                    class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-xs inline-flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-print"></i> Cetak Surat Lunas
                 </button>
             </div>
 
@@ -2498,11 +2583,50 @@
                                 0</strong></div>
                         <div class="flex justify-between text-rose-700"><span>Denda Keterlambatan:</span><strong
                                 id="bill-recap-latefee">Rp 0</strong></div>
+                        <div id="bill-recap-paid-row" class="hidden flex justify-between text-emerald-700 font-bold">
+                            <span>Sudah Dibayar (Terverifikasi):</span>
+                            <strong id="bill-recap-paid">- Rp 0</strong>
+                        </div>
                         <div
                             class="flex justify-between pt-1 border-t border-amber-200 font-extrabold text-navy-dark text-sm">
-                            <span>Total Tagihan Wajib Dibayar:</span>
+                            <span>Sisa Tagihan Wajib Dibayar:</span>
                             <span class="text-amber-900 text-base" id="bill-recap-total">Rp 0</span>
                         </div>
+                    </div>
+                    <div id="bill-partial-history-box" class="hidden pt-2 border-t border-amber-200/80 space-y-1 text-[10px]">
+                        <span class="font-bold text-amber-950 block">Riwayat Pembayaran Cicilan Pinjaman Ini:</span>
+                        <div id="bill-partial-history-list" class="space-y-1"></div>
+                    </div>
+                </div>
+
+                <!-- KODE PEMBAYARAN OPSIONAL (PEMINJAM) -->
+                <div id="bill-paycode-card" class="p-3.5 bg-emerald-50/70 rounded-2xl border border-emerald-200 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <strong class="text-emerald-950 text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-barcode text-emerald-700"></i> Kode Pembayaran (Opsional — Rekomendasi Cepat)
+                            </strong>
+                            <span class="text-[10px] text-emerald-800 block mt-0.5">Nominal otomatis sesuai sisa tagihan + denda (bisa bayar sebagian). Kode mengikat ID Loan &amp; NIK.</span>
+                        </div>
+                        <button type="button" id="btn-gen-bill-paycode" onclick="generateBorrowerPaymentCode()"
+                            class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl text-[11px] shrink-0 shadow-xs">
+                            + Buat Kode Pembayaran
+                        </button>
+                    </div>
+                    <div id="bill-paycode-result" class="hidden p-3 bg-white rounded-xl border border-emerald-300 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[10px] text-slate-400 block uppercase font-bold">Kode Pembayaran Anda:</span>
+                                <strong id="bill-paycode-val" class="font-mono text-sm font-black text-navy-dark">-</strong>
+                            </div>
+                            <button type="button" onclick="copyToClipboard(document.getElementById('bill-paycode-val').innerText)"
+                                class="px-2.5 py-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold rounded-lg text-[10px]">Salin Kode</button>
+                        </div>
+                        <div class="flex flex-wrap justify-between gap-2 text-[11px] pt-1 border-t border-slate-100">
+                            <span class="text-slate-600">Nominal Setoran/Tagihan: <strong id="bill-paycode-amt" class="text-emerald-700 font-mono">Rp 0</strong></span>
+                            <span id="bill-paycode-meta" class="text-[10px] text-slate-500 font-mono">-</span>
+                        </div>
+                        <p class="text-[10px] text-amber-700 font-semibold">Salin kode ini ke kolom Berita/Catatan Transfer di m-banking Anda agar verifikasi Owner instan &amp; bebas bentrok.</p>
                     </div>
                 </div>
 
@@ -2642,11 +2766,17 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h4 class="font-black text-navy-dark text-xs uppercase tracking-wider">Ringkasan Portofolio
                         Pinjaman:</h4>
-                    <span
-                        class="px-2.5 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-800 text-[10px] font-bold">
-                        <i class="fa-solid fa-calendar-check mr-1"></i>Pertama Mengajukan: <span
-                            id="acc-first-applied">-</span>
-                    </span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btn-acc-cetak-skl" onclick="openMySuratKeteranganLunas()"
+                            class="hidden px-2.5 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-extrabold inline-flex items-center gap-1 shadow-xs">
+                            <i class="fa-solid fa-award"></i> Cetak Surat Lunas (NIK)
+                        </button>
+                        <span
+                            class="px-2.5 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-800 text-[10px] font-bold">
+                            <i class="fa-solid fa-calendar-check mr-1"></i>Pertama Mengajukan: <span
+                                id="acc-first-applied">-</span>
+                        </span>
+                    </div>
                 </div>
 
                 <!-- 4 Kotak Indikator (Total Lunas & Aktif) -->
@@ -2721,7 +2851,8 @@
                         <i class="fa-solid fa-envelope text-sky-600 mt-0.5 shrink-0"></i>
                         <span id="st-email">basirfanesa@gmail.com</span>
                     </p>
-                    <p class="text-[10px] text-slate-600 w-full mt-0.5 flex items-center justify-center gap-1 font-mono font-semibold">
+                    <p
+                        class="text-[10px] text-slate-600 w-full mt-0.5 flex items-center justify-center gap-1 font-mono font-semibold">
                         <i class="fa-solid fa-phone text-emerald-600 shrink-0"></i>
                         <span id="st-phone">085135534450</span>
                     </p>
@@ -3835,10 +3966,12 @@
                                 class="pointer-events-none absolute inset-2 border border-dashed border-emerald-400/70 rounded-xl">
                                 <div
                                     class="absolute top-[18%] left-[5%] w-[58%] h-[18%] border border-white/60 rounded bg-white/5 flex items-center pl-1">
-                                    <span class="text-[7px] font-bold text-emerald-200">KOTAK NIK</span></div>
+                                    <span class="text-[7px] font-bold text-emerald-200">KOTAK NIK</span>
+                                </div>
                                 <div
                                     class="absolute top-[18%] right-[5%] w-[24%] h-[48%] border border-white/60 rounded bg-white/5 flex items-end justify-center pb-0.5">
-                                    <span class="text-[7px] font-bold text-emerald-200">FOTO</span></div>
+                                    <span class="text-[7px] font-bold text-emerald-200">FOTO</span>
+                                </div>
                             </div>
                             <span id="agp-ktp-empty"
                                 class="text-[11px] text-slate-300 text-center px-3 relative z-10">Gunakan Kamera KTP
@@ -4280,7 +4413,8 @@
                 'getStaffDashboardMetrics', 'getApplicationsPaged', 'processApplicationDecision',
                 'getLoansPaged', 'getLoanDetailAndFiles', 'updateLoanAmounts',
                 'getUserFullLoanHistory', 'searchBorrowersForManualLoan', 'createManualLoanForExistingUser',
-                'getReminderTasks', 'getCollectorTasks', 'getPendingPayments', 'verifyManualPayment', 'getAgentsOverview',
+                'getReminderTasks', 'getCollectorTasks', 'getPendingPayments', 'verifyManualPayment',
+                'generatePaymentCode', 'getSuratKeteranganLunasData', 'getAgentsOverview',
                 'createOrTopupAgent', 'updateAgentByAdmin', 'toggleBlacklistAgentByAdmin',
                 'deleteAgentByAdmin', 'verifyAgentTransaction', 'getStaffUsersList', 'addNewStaffUser',
                 'deleteStaffUser', 'getBlacklistUsersList', 'manualBlacklistUser', 'whitelistBlacklistUser',
@@ -4483,6 +4617,12 @@
         var agmPageState = { page: 1, pageSize: 10, totalPages: 1, totalItems: 0 };
         var agdebPageState = { page: 1, pageSize: 10, totalPages: 1, totalItems: 0 };
         var agmutPageState = { page: 1, pageSize: 10, totalPages: 1, totalItems: 0 };
+        var activeBorrowerPaymentCode = '';
+        var activeAgentPaymentCode = '';
+        var currentHistModalNik = '';
+        var currentHistModalEmail = '';
+        var currentSklHtmlCache = '';
+        var currentSklTitleCache = '';
         var currentOwnerAgentSubTab = 'mitra';
         var currentAgentTxFilter = 'Aktif';
         var currentBorrowerPayMethod = 'bank';
@@ -6758,8 +6898,9 @@
                 if (rejBox) rejBox.classList.add('hidden');
                 if (activeBox) {
                     activeBox.classList.remove('hidden');
+                    var remAmt = (res.activeLoan.remainingDue !== undefined) ? res.activeLoan.remainingDue : (res.activeLoan.totalWithLateFee || res.activeLoan.totalNormal);
                     document.getElementById('b-active-loan-id-display').innerText = res.activeLoan.loanId;
-                    document.getElementById('b-active-loan-total-display').innerText = 'Rp ' + (res.activeLoan.totalWithLateFee || res.activeLoan.totalNormal).toLocaleString('id-ID');
+                    document.getElementById('b-active-loan-total-display').innerText = 'Rp ' + (remAmt || 0).toLocaleString('id-ID');
                     document.getElementById('b-active-loan-principal-display').innerText = 'Rp ' + res.activeLoan.principal.toLocaleString('id-ID');
                     document.getElementById('b-active-loan-interest-display').innerText = 'Rp ' + res.activeLoan.interestTotal.toLocaleString('id-ID');
                     document.getElementById('b-active-loan-due-display').innerText = res.activeLoan.dueDate || '14 Hari';
@@ -6768,6 +6909,16 @@
                         document.getElementById('b-active-loan-late-display').innerText = 'Rp ' + res.activeLoan.lateFee.toLocaleString('id-ID');
                     } else {
                         document.getElementById('b-active-loan-late-row').classList.add('hidden');
+                    }
+                    var paidHomeRow = document.getElementById('b-active-loan-paid-row');
+                    var paidHomeDisp = document.getElementById('b-active-loan-paid-display');
+                    if (paidHomeRow && paidHomeDisp) {
+                        if ((res.activeLoan.verifiedPaidTotal || 0) > 0) {
+                            paidHomeRow.classList.remove('hidden');
+                            paidHomeDisp.innerText = '- Rp ' + res.activeLoan.verifiedPaidTotal.toLocaleString('id-ID');
+                        } else {
+                            paidHomeRow.classList.add('hidden');
+                        }
                     }
                 }
 
@@ -6857,18 +7008,56 @@
             if (recapRateLabel) recapRateLabel.innerText = currentRatePct;
 
             if (recapBox) {
+                activeBorrowerPaymentCode = '';
+                var payCodeResEl = document.getElementById('bill-paycode-result');
+                if (payCodeResEl) payCodeResEl.classList.add('hidden');
+                var paidRowEl = document.getElementById('bill-recap-paid-row');
+                var paidValEl = document.getElementById('bill-recap-paid');
+                var partHistBox = document.getElementById('bill-partial-history-box');
+                var partHistList = document.getElementById('bill-partial-history-list');
+
                 if (res.activeLoan) {
+                    var billRem = (res.activeLoan.remainingDue !== undefined) ? res.activeLoan.remainingDue : (res.activeLoan.totalWithLateFee || res.activeLoan.totalNormal);
+                    var billPaid = res.activeLoan.verifiedPaidTotal || 0;
                     document.getElementById('bill-recap-id').innerText = res.activeLoan.loanId;
                     document.getElementById('bill-recap-principal').innerText = 'Rp ' + res.activeLoan.principal.toLocaleString('id-ID');
                     document.getElementById('bill-recap-interest').innerText = 'Rp ' + res.activeLoan.interestTotal.toLocaleString('id-ID');
                     document.getElementById('bill-recap-latefee').innerText = 'Rp ' + (res.activeLoan.lateFee || 0).toLocaleString('id-ID');
-                    document.getElementById('bill-recap-total').innerText = 'Rp ' + (res.activeLoan.totalWithLateFee || res.activeLoan.totalNormal).toLocaleString('id-ID');
-                    document.getElementById('pay-amount-input').value = (res.activeLoan.totalWithLateFee || res.activeLoan.totalNormal).toLocaleString('id-ID');
+                    if (paidRowEl && paidValEl) {
+                        if (billPaid > 0) {
+                            paidRowEl.classList.remove('hidden');
+                            paidValEl.innerText = '- Rp ' + billPaid.toLocaleString('id-ID');
+                        } else {
+                            paidRowEl.classList.add('hidden');
+                        }
+                    }
+                    document.getElementById('bill-recap-total').innerText = 'Rp ' + (billRem || 0).toLocaleString('id-ID');
+                    document.getElementById('pay-amount-input').value = (billRem || 0).toLocaleString('id-ID');
+
+                    if (partHistBox && partHistList) {
+                        var loanPaysArr = res.activeLoan.payments || [];
+                        if (loanPaysArr.length > 0) {
+                            var phHtml = '';
+                            loanPaysArr.forEach(function (lp) {
+                                var pCls = lp.status === 'Terverifikasi' ? 'bg-emerald-100 text-emerald-800' : (lp.status === 'Ditolak' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800');
+                                phHtml += '<div class="flex justify-between items-center bg-white px-2 py-1 rounded-lg border border-amber-100">' +
+                                    '<span class="font-mono">' + (lp.paymentId || '-') + ' • ' + (lp.timestamp || '-') + '</span>' +
+                                    '<span><b>Rp ' + (lp.amount || 0).toLocaleString('id-ID') + '</b> <span class="px-1.5 py-0.5 rounded font-bold ' + pCls + '">' + lp.status + '</span></span>' +
+                                    '</div>';
+                            });
+                            partHistList.innerHTML = phHtml;
+                            partHistBox.classList.remove('hidden');
+                        } else {
+                            partHistBox.classList.add('hidden');
+                        }
+                    }
                 } else {
                     document.getElementById('bill-recap-id').innerText = '-';
                     document.getElementById('bill-recap-principal').innerText = 'Rp 0';
                     document.getElementById('bill-recap-interest').innerText = 'Rp 0';
                     document.getElementById('bill-recap-latefee').innerText = 'Rp 0';
+                    if (paidRowEl) paidRowEl.classList.add('hidden');
+                    if (partHistBox) partHistBox.classList.add('hidden');
                     document.getElementById('bill-recap-total').innerText = 'Rp 0';
                     document.getElementById('pay-amount-input').value = '';
                 }
@@ -6907,6 +7096,18 @@
 
             var elAmountActive = document.getElementById('acc-amount-active');
             if (elAmountActive) elAmountActive.innerText = 'Rp ' + (pSummary.totalActiveAmount || 0).toLocaleString('id-ID');
+
+            var paidOffNum = pSummary.countPaidOff || 0;
+            var sklHomeCard = document.getElementById('b-skl-ready-card');
+            var sklHomeDesc = document.getElementById('b-skl-ready-desc');
+            var sklAccBtn = document.getElementById('btn-acc-cetak-skl');
+            if (sklHomeCard) sklHomeCard.classList.toggle('hidden', paidOffNum <= 0);
+            if (sklHomeDesc && paidOffNum > 0) {
+                sklHomeDesc.innerText = 'Tercatat ' + paidOffNum + ' pinjaman Lunas (akumulasi Rp ' + (pSummary.totalPaidOffAmount || 0).toLocaleString('id-ID') + '). Siap cetak resmi ber-KOP & QR.';
+            }
+            if (sklAccBtn) {
+                sklAccBtn.classList.toggle('hidden', paidOffNum <= 0);
+            }
 
             if (res.interestRate14Days) publicConfig.interestRate14Days = res.interestRate14Days;
             if (res.interestRate30Days) publicConfig.interestRate30Days = res.interestRate30Days;
@@ -7211,6 +7412,38 @@
             link.click();
         }
 
+        function generateBorrowerPaymentCode() {
+            if (!currentBorrowerData || !currentBorrowerData.activeLoan) {
+                showToast('Tidak ada tagihan aktif untuk dibuatkan kode pembayaran.', 'warning');
+                return;
+            }
+            var btn = document.getElementById('btn-gen-bill-paycode');
+            if (btn) { btn.disabled = true; btn.innerText = 'Membuat Kode...'; }
+            var amtVal = document.getElementById('pay-amount-input') ? document.getElementById('pay-amount-input').value.replace(/[^0-9]/g, '') : '';
+            var mLabel = currentBorrowerPayMethod === 'qris' ? 'QRIS' : (document.getElementById('pay-bank-name') ? document.getElementById('pay-bank-name').innerText : 'Transfer Bank');
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run.withSuccessHandler(function (res) {
+                    if (btn) { btn.disabled = false; btn.innerText = '+ Buat Kode Pembayaran'; }
+                    if (!res || !res.success) {
+                        showToast((res && res.message) || 'Gagal membuat kode pembayaran.', 'error');
+                        return;
+                    }
+                    activeBorrowerPaymentCode = res.paymentCode || '';
+                    document.getElementById('bill-paycode-val').innerText = activeBorrowerPaymentCode;
+                    document.getElementById('bill-paycode-amt').innerText = 'Rp ' + (res.targetAmount || 0).toLocaleString('id-ID');
+                    document.getElementById('bill-paycode-meta').innerText = 'Loan: ' + (res.refId || '-') + ' • NIK: ' + (res.userNik || '-');
+                    document.getElementById('bill-paycode-result').classList.remove('hidden');
+                    showToast('Kode Pembayaran ' + activeBorrowerPaymentCode + ' dibuat!', 'success');
+                }).generatePaymentCode({
+                    refType: 'LOAN',
+                    refId: currentBorrowerData.activeLoan.loanId,
+                    userEmail: currentUser ? currentUser.email : '',
+                    amount: amtVal,
+                    method: mLabel
+                });
+            }
+        }
+
         function handleSubmitProofPayment(e) {
             if (e) e.preventDefault();
             var btn = document.getElementById('btn-submit-payment');
@@ -7241,6 +7474,7 @@
                     userEmail: currentUser.email,
                     amount: amt,
                     paymentMethod: methodLabel,
+                    paymentCode: activeBorrowerPaymentCode || '',
                     proofImage: base64Proof
                 };
 
@@ -7459,10 +7693,32 @@
             var html = '';
             list.forEach(function (p) {
                 var safeImg = (p.proofImg || '').replace(/'/g, "\\'");
+                var pAmt = parseFloat(p.amount) || 0;
+                var remCur = parseFloat(p.currentRemaining) || 0;
+                var estAfter = Math.max(0, remCur - pAmt);
+                var partialBadge = remCur > 0
+                    ? (estAfter <= 0
+                        ? '<span class="inline-block mt-0.5 px-1.5 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[9px] font-bold">Lunas Penuh setelah disetujui</span>'
+                        : '<span class="inline-block mt-0.5 px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded text-[9px] font-bold">Parsial • Sisa jadi Rp ' + estAfter.toLocaleString('id-ID') + '</span>')
+                    : '';
+                var codeBadge = p.paymentCode
+                    ? '<span class="inline-block mt-0.5 px-1.5 py-0.5 bg-sky-100 text-sky-900 border border-sky-200 rounded font-mono text-[9px] font-black">Kode: ' + p.paymentCode + '</span>'
+                    : '';
+                var pPhoneDisp = normalizeIndoPhoneDisplay(p.phone || '') || '-';
                 html += '<tr class="hover:bg-slate-50 border-b border-slate-100">' +
-                    '<td class="p-2 font-mono text-[10px]" data-label="ID / Loan">' + p.payId + '<br><b>' + p.loanId + '</b></td>' +
-                    '<td class="p-2 font-bold text-mustard-dark text-[11px]" data-label="Nominal">Rp ' + parseFloat(p.amount).toLocaleString('id-ID') + '</td>' +
-                    '<td class="p-2" data-label="Struk"><button type="button" onclick="previewImageModal(\'' + safeImg + '\')" class="text-sky-600 font-bold text-[10px] underline hover:text-sky-800">Lihat Struk</button><br><span class="text-[9px] text-slate-400">' + p.time + '</span></td>' +
+                    '<td class="p-2 text-[10px]" data-label="ID / Nasabah">' +
+                    '<div class="min-w-0">' +
+                    '<strong class="font-mono text-navy-dark">' + p.payId + '</strong> • <b class="font-mono text-purple-800">' + p.loanId + '</b>' +
+                    '<span class="block font-bold text-slate-800 mt-0.5">' + (p.borrowerName || '-') + '</span>' +
+                    '<span class="block font-mono text-slate-500">NIK: ' + (p.nik || '-') + ' • ' + pPhoneDisp + '</span>' +
+                    codeBadge +
+                    '</div></td>' +
+                    '<td class="p-2 text-[11px]" data-label="Nominal">' +
+                    '<strong class="text-mustard-dark block">Rp ' + pAmt.toLocaleString('id-ID') + '</strong>' +
+                    '<span class="text-[10px] text-slate-500 block">Tagihan sisa: Rp ' + remCur.toLocaleString('id-ID') + '</span>' +
+                    partialBadge +
+                    '</td>' +
+                    '<td class="p-2" data-label="Struk"><button type="button" onclick="previewImageModal(\'' + safeImg + '\')" class="text-sky-600 font-bold text-[10px] underline hover:text-sky-800">Lihat Struk</button><br><span class="text-[9px] text-slate-400">' + (p.paymentMethod || '') + ' • ' + p.time + '</span></td>' +
                     '<td class="p-2 text-right" data-label="Aksi">' +
                     '<button onclick="verifyPayment(\'' + p.payId + '\', true)" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded mr-1 text-[10px] font-bold transition">Setujui</button>' +
                     '<button onclick="verifyPayment(\'' + p.payId + '\', false)" class="px-2 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded text-[10px] font-bold transition">Tolak</button>' +
@@ -7756,7 +8012,7 @@
                     '<td class="p-3 font-mono font-bold text-navy-dark" data-label="ID Kontrak">' + item.loanId + '</td>' +
                     '<td class="p-3" data-label="Nasabah"><div class="flex items-center gap-2.5">' + renderAvatarThumb(item.photoUrl, item.fullName) + '<div class="min-w-0"><strong class="break-words">' + item.fullName + '</strong>' + blBadge + '<span class="text-[10px] text-slate-400 block font-mono">NIK: ' + item.nik + '</span>' + loanPhoneHtml + '</div></div></td>' +
                     '<td class="p-3" data-label="Pokok & Bunga"><strong>Rp ' + (item.principal || 0).toLocaleString('id-ID') + '</strong><span class="text-[10px] text-slate-400 block">Bunga: Rp ' + (item.interestTotal || 0).toLocaleString('id-ID') + '</span></td>' +
-                    '<td class="p-3" data-label="Sisa Tagihan"><strong class="text-mustard-dark">Rp ' + (item.remainingBalance || 0).toLocaleString('id-ID') + '</strong></td>' +
+                    '<td class="p-3" data-label="Sisa Tagihan"><strong class="text-mustard-dark">Rp ' + (item.remainingBalance || 0).toLocaleString('id-ID') + '</strong>' + ((item.verifiedPaidTotal > 0 && item.status !== 'Lunas') ? ('<span class="block text-[10px] text-emerald-700 font-bold">Terbayar: Rp ' + item.verifiedPaidTotal.toLocaleString('id-ID') + '</span>') : '') + '</td>' +
                     '<td class="p-3" data-label="Tgl Cair / JTP"><div class="inline-block text-right sm:text-left"><span class="text-slate-800 font-bold block">' + (item.disbursedDate || '-') + '</span>' + jtpHtml + paidLine + '</div></td>' +
                     '<td class="p-3" data-label="Status"><span class="px-2 py-0.5 rounded text-[10px] font-bold ' + badgeColor + '">' + item.status + '</span></td>' +
                     '<td class="p-3 text-right" data-label="Tindakan">' +
@@ -7782,6 +8038,10 @@
             if (subEl) subEl.innerText = 'Memuat riwayat lengkap nasabah...';
             if (sumEl) sumEl.innerHTML = '';
             if (listEl) listEl.innerHTML = '<p class="text-center py-6 text-slate-400">Mengambil seluruh data pinjaman &amp; bukti slip...</p>';
+            currentHistModalNik = nik || '';
+            currentHistModalEmail = userEmail || '';
+            var sklBtnTop = document.getElementById('btn-hist-cetak-skl');
+            if (sklBtnTop) sklBtnTop.classList.add('hidden');
             toggleUserFullHistoryModal(true);
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run.withSuccessHandler(function (res) {
@@ -7790,7 +8050,10 @@
                         if (listEl) listEl.innerHTML = '<p class="text-center py-4 text-rose-600">' + ((res && res.message) || 'Data tidak ditemukan') + '</p>';
                         return;
                     }
+                    currentHistModalNik = res.nik || nik || '';
+                    currentHistModalEmail = res.userEmail || userEmail || '';
                     var sm = res.summary || {};
+                    if (sklBtnTop) sklBtnTop.classList.toggle('hidden', (sm.paidOffCount || 0) <= 0);
                     if (subEl) subEl.innerText = (res.fullName || '-') + ' • NIK: ' + (res.nik || '-') + ' • WA: ' + (res.phone || '-') + ' • Pertama Ajuan: ' + (res.firstAppliedDate || '-');
                     if (sumEl) {
                         sumEl.innerHTML =
@@ -7841,6 +8104,56 @@
                     listEl.innerHTML = out;
                 }).getUserFullLoanHistory(nik, userEmail);
             }
+        }
+
+        function toggleSklPreviewModal(show) {
+            var m = document.getElementById('modal-skl-preview');
+            if (m) m.classList.toggle('hidden', !show);
+        }
+        function openModalHistSuratLunas() {
+            openSuratKeteranganLunas(currentHistModalNik, currentHistModalEmail);
+        }
+        function openMySuratKeteranganLunas() {
+            if (!currentUser) return;
+            openSuratKeteranganLunas(currentUser.nik || '', currentUser.email || '');
+        }
+        function openSuratKeteranganLunas(nik, userEmail) {
+            var holder = document.getElementById('skl-doc-holder');
+            var subEl = document.getElementById('skl-modal-sub');
+            if (subEl) subEl.innerText = 'Menyusun akumulasi dokumen Lunas per NIK...';
+            if (holder) holder.innerHTML = '<p class="text-center py-10 text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Menyiapkan Surat Keterangan Lunas resmi...</p>';
+            currentSklHtmlCache = '';
+            toggleSklPreviewModal(true);
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run.withSuccessHandler(function (res) {
+                    if (!res || !res.success) {
+                        if (subEl) subEl.innerText = 'Belum tersedia';
+                        if (holder) holder.innerHTML = '<div class="p-6 bg-white rounded-2xl border border-rose-200 text-center text-rose-700 font-semibold">' + ((res && res.message) || 'Belum ada pinjaman berstatus Lunas untuk NIK ini.') + '</div>';
+                        return;
+                    }
+                    currentSklHtmlCache = res.html || '';
+                    currentSklTitleCache = 'Surat Keterangan Lunas ' + (res.fullName || '') + ' (' + (res.sklNumber || '') + ')';
+                    if (subEl) subEl.innerText = (res.sklNumber || '') + ' • ' + (res.paidCount || 0) + ' Pinjaman Lunas • Total Rp ' + (res.totalBillLunas || 0).toLocaleString('id-ID');
+                    if (holder) {
+                        holder.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">' + currentSklHtmlCache + '</div>';
+                        hydrateQrCodesInContainer(holder);
+                    }
+                }).getSuratKeteranganLunasData(nik, userEmail);
+            }
+        }
+        function printSuratKeteranganLunas() {
+            if (!currentSklHtmlCache) { showToast('Dokumen Surat Keterangan Lunas belum siap dicetak.', 'warning'); return; }
+            var win = window.open('', '_blank', 'width=860,height=950');
+            if (!win) { showToast('Izinkan popup browser untuk mencetak dokumen.', 'warning'); return; }
+            var tempWrap = document.createElement('div');
+            tempWrap.innerHTML = currentSklHtmlCache;
+            hydrateQrCodesInContainer(tempWrap);
+            win.document.write('<!DOCTYPE html><html><head><title>' + (currentSklTitleCache || 'Surat Keterangan Lunas') + '</title>' +
+                '<style>@page{size:A4;margin:10mm 12mm;}*{box-sizing:border-box;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;padding:12px;margin:0;background:#fff;color:#0f172a;}</style></head><body>' +
+                tempWrap.innerHTML + '</body></html>');
+            win.document.close();
+            win.focus();
+            setTimeout(function () { win.print(); }, 450);
         }
 
         // POIN 13 & POIN 2 REVISI: EDIT NOMINAL POKOK, BUNGA & TANGGAL PENGAJUAN / JTP
@@ -9486,6 +9799,8 @@
                 document.getElementById('apay-amount').value = '';
             }
             agentPayProofBase64 = '';
+            activeAgentPaymentCode = '';
+            if (document.getElementById('apay-paycode-result')) document.getElementById('apay-paycode-result').classList.add('hidden');
             if (document.getElementById('apay-proof')) document.getElementById('apay-proof').value = '';
             if (document.getElementById('apay-proof-preview')) document.getElementById('apay-proof-preview').classList.add('hidden');
             if (document.getElementById('apay-notes')) document.getElementById('apay-notes').value = '';
@@ -9497,6 +9812,34 @@
 
             switchAgentPayMethod('bank');
             toggleAgentPayOwnerModal(true);
+        }
+        function generateAgentPaymentCode() {
+            if (!currentUser) return;
+            var btn = document.getElementById('btn-gen-apay-code');
+            if (btn) { btn.disabled = true; btn.innerText = 'Membuat...'; }
+            var batchId = document.getElementById('apay-batch-id') ? document.getElementById('apay-batch-id').value.trim() : '';
+            var amtVal = document.getElementById('apay-amount') ? document.getElementById('apay-amount').value.replace(/[^0-9]/g, '') : '';
+            var mLabel = currentAgentPayMethod === 'qris' ? 'QRIS' : (document.getElementById('apay-bank-name') ? document.getElementById('apay-bank-name').innerText : 'Transfer Bank');
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run.withSuccessHandler(function (res) {
+                    if (btn) { btn.disabled = false; btn.innerText = '+ Buat Kode'; }
+                    if (!res || !res.success) {
+                        showToast((res && res.message) || 'Gagal membuat kode pembayaran agen.', 'error');
+                        return;
+                    }
+                    activeAgentPaymentCode = res.paymentCode || '';
+                    document.getElementById('apay-paycode-val').innerText = activeAgentPaymentCode;
+                    document.getElementById('apay-paycode-meta').innerText = 'Batch: ' + (res.refId || '-') + ' • Nominal: Rp ' + (res.targetAmount || 0).toLocaleString('id-ID') + ' • NIK: ' + (res.userNik || '-');
+                    document.getElementById('apay-paycode-result').classList.remove('hidden');
+                    showToast('Kode Pembayaran Agen ' + activeAgentPaymentCode + ' dibuat!', 'success');
+                }).generatePaymentCode({
+                    refType: 'AGENT_BATCH',
+                    refId: batchId,
+                    userEmail: currentUser.email,
+                    amount: amtVal,
+                    method: mLabel
+                });
+            }
         }
         function handleAgentPayProofChange(input) {
             if (!input.files || !input.files[0]) return;
@@ -9525,6 +9868,7 @@
                 txType: 'SetoranKeOwner',
                 fundTxId: document.getElementById('apay-batch-id').value.trim(),
                 paymentMethod: methodLabel,
+                paymentCode: activeAgentPaymentCode || '',
                 principalAmount: amt,
                 proofImage: agentPayProofBase64,
                 notes: document.getElementById('apay-notes').value.trim()
