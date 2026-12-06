@@ -4180,7 +4180,7 @@
                 'getStaffDashboardMetrics', 'getApplicationsPaged', 'processApplicationDecision',
                 'getLoansPaged', 'getLoanDetailAndFiles', 'updateLoanAmounts',
                 'getUserFullLoanHistory', 'searchBorrowersForManualLoan', 'createManualLoanForExistingUser',
-                'getCollectorTasks', 'getPendingPayments', 'verifyManualPayment', 'getAgentsOverview',
+                'getReminderTasks', 'getCollectorTasks', 'getPendingPayments', 'verifyManualPayment', 'getAgentsOverview',
                 'createOrTopupAgent', 'updateAgentByAdmin', 'toggleBlacklistAgentByAdmin',
                 'deleteAgentByAdmin', 'verifyAgentTransaction', 'getStaffUsersList', 'addNewStaffUser',
                 'deleteStaffUser', 'getBlacklistUsersList', 'manualBlacklistUser', 'whitelistBlacklistUser',
@@ -4220,7 +4220,14 @@
                                     throw new Error('Respons server bukan JSON (pastikan Deploy GAS memakai URL /exec dan akses: Anyone / Siapa saja).');
                                 }
                                 var val = (d && d.ok !== undefined && d.result !== undefined) ? d.result : d;
-                                if (typeof okCb === 'function') okCb(val);
+                                if (typeof okCb === 'function') {
+                                    try {
+                                        okCb(val);
+                                    } catch (uiErr) {
+                                        if (typeof console !== 'undefined' && console.error) console.error('UI callback error (' + name + '):', uiErr);
+                                        if (typeof showToast === 'function') showToast('Kendala tampilan (' + name + '): ' + (uiErr && uiErr.message ? uiErr.message : uiErr), 'error');
+                                    }
+                                }
                             }).catch(function (err) {
                                 if (typeof errCb === 'function') errCb(err && err.message ? err.message : String(err));
                                 else if (typeof showToast === 'function') showToast('Koneksi GAS gagal: ' + (err && err.message ? err.message : err), 'error');
@@ -4257,6 +4264,7 @@
         var liveApplicationsList = [];
         var liveLoansList = [];
         var currentAppSubTab = 'PENDING';
+        var currentStaffTab = 'overview';
         var currentLoanStatusFilter = 'Aktif';
 
         var appPageState = { page: 1, pageSize: 25, totalPages: 1, totalItems: 0 };
@@ -7163,6 +7171,7 @@
         }
 
         function switchStaffTab(tab) {
+            currentStaffTab = tab || 'overview';
             ['overview', 'applications', 'loans', 'collectors', 'payments', 'agents', 'settings'].forEach(function (p) {
                 var el = document.getElementById('st-pane-' + p);
                 var btn = document.getElementById('st-tab-btn-' + p);
