@@ -272,10 +272,13 @@
         }
 
         header,
-        main,
-        footer#app-support-footer {
+        main {
             position: relative;
             z-index: 1;
+        }
+
+        footer#app-support-footer {
+            position: relative;
         }
 
         #app-bg-bubbles {
@@ -2470,24 +2473,6 @@
                 </div>
             </div>
         </div>
-        <nav id="b-mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-6px_24px_rgba(15,23,42,0.08)] px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] grid grid-cols-4 gap-1">
-            <button type="button" id="b-mob-btn-home" onclick="switchBorrowerTab('home')" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-emerald-50 text-[#2d7d59] font-extrabold text-[10px] transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/></svg>
-                <span>Beranda</span>
-            </button>
-            <button type="button" id="b-mob-btn-apply" onclick="switchBorrowerTab('apply')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-bold text-[10px] transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h6l6 6v10a2 2 0 01-2 2z"/></svg>
-                <span>Ajukan</span>
-            </button>
-            <button type="button" id="b-mob-btn-bill" onclick="switchBorrowerTab('bill')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-bold text-[10px] transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 16.5v-9zM3 10h18M7 14.5h3"/></svg>
-                <span>Tagihan</span>
-            </button>
-            <button type="button" id="b-mob-btn-account" onclick="switchBorrowerTab('account')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-bold text-[10px] transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0"/></svg>
-                <span>Akun</span>
-            </button>
-        </nav>
     </main>
     <main id="view-staff" class="flex-1 w-full flex flex-col md:flex-row min-h-[calc(100vh-4rem)] hidden">
         <aside class="w-full md:w-64 bg-white border-r border-slate-200/80 p-5 flex flex-col justify-between">
@@ -2554,15 +2539,29 @@
                     <h2 class="text-xl font-black text-slate-900" id="staff-greeting-text">Hello, Fanesa</h2>
                     <p class="text-xs text-slate-400 font-medium">Panel Operasional Perusahaan</p>
                 </div>
-                <div class="flex flex-wrap items-center gap-2"><button type="button" onclick="toggleCheckNikModal(true)"
+                <div class="flex flex-wrap items-center gap-2"><button type="button" id="st-btn-check-nik" onclick="toggleCheckNikModal(true)"
                         class="px-3.5 py-2 bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-xs font-bold rounded-xl transition flex items-center gap-1.5 shadow-sm"><i
-                            class="fa-solid fa-shield-halved"></i> Cek NIK Mitra </button><button type="button"
+                            class="fa-solid fa-shield-halved"></i> Cek NIK Mitra </button><button type="button" id="st-btn-export-csv"
                         onclick="handleExportLoansCsv()"
                         class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5 shadow-sm"><i
                             class="fa-solid fa-file-csv"></i> Export CSV </button></div>
             </header>
             <div class="p-6 space-y-6">
                 <div id="st-pane-overview" class="space-y-6">
+                    <div id="st-overview-role-banner" class="hidden space-y-4">
+                        <div class="p-4 sm:p-5 bg-gradient-to-r from-navy-dark via-navy-card to-emerald-900 text-white rounded-3xl shadow-md flex flex-wrap items-center justify-between gap-3">
+                            <div><span class="px-2.5 py-0.5 bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 font-extrabold text-[10px] rounded-full uppercase">Dashboard Staf Verifikator</span>
+                                <h3 class="text-base font-black mt-1">Pusat Pemeriksaan &amp; Persetujuan Berkas</h3>
+                                <p class="text-[11px] text-emerald-100 mt-0.5">Akses operasional verifikasi KTP, Selfie, GPS &amp; pengecekan transfer (mode baca &amp; approve).</p>
+                            </div><button type="button" onclick="switchStaffTab('applications')" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold rounded-xl text-xs shadow transition shrink-0">Buka Antrean Verifikasi →</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-white p-4 rounded-2xl border border-purple-200 shadow-sm"><span class="text-[10px] font-bold text-purple-700 uppercase block">Antrean Pengajuan</span><strong id="st-verif-kpi-pending" class="text-2xl font-black text-navy-dark mt-0.5 block">0</strong><span class="text-[10px] text-slate-400">Menunggu verifikasi berkas</span></div>
+                            <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-sm"><span class="text-[10px] font-bold text-emerald-700 uppercase block">Kontrak Pinjaman Aktif</span><strong id="st-verif-kpi-active" class="text-2xl font-black text-emerald-800 mt-0.5 block">0</strong><span class="text-[10px] text-slate-400">Pinjaman berjalan dipantau</span></div>
+                            <div class="bg-white p-4 rounded-2xl border border-rose-200 shadow-sm"><span class="text-[10px] font-bold text-rose-700 uppercase block">Perlu Penagihan</span><strong id="st-verif-kpi-overdue" class="text-2xl font-black text-rose-700 mt-0.5 block">0 Nasabah</strong><span class="text-[10px] text-slate-400">Melewati tanggal jatuh tempo</span></div>
+                        </div>
+                    </div>
+                    <div id="st-overview-finance-wrap" class="space-y-6">
                     <div
                         class="p-4 bg-gradient-to-r from-purple-950 via-slate-900 to-navy-dark text-white rounded-3xl shadow-md border border-purple-800/40 flex flex-col md:flex-row justify-between items-center gap-4">
                         <div class="flex items-center gap-3">
@@ -2683,6 +2682,7 @@
                             </table>
                         </div>
                     </div>
+                    </div>
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-2">
                         <div
                             class="lg:col-span-2 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
@@ -2715,7 +2715,7 @@
                                         class="px-3.5 py-1.5 bg-white hover:bg-purple-50 text-purple-700 font-bold rounded-xl border border-purple-200 text-xs shadow-sm transition">
                                         Verifikasi </button>
                                 </div>
-                                <div
+                                <div id="st-task-owner-approval"
                                     class="p-3.5 bg-emerald-50/60 rounded-2xl border-l-4 border-emerald-600 border border-slate-100 flex items-center justify-between gap-3">
                                     <div>
                                         <h5 class="font-bold text-slate-800">Approval & Transfer Owner</h5>
@@ -2808,7 +2808,7 @@
                                     class="px-3 py-1.5 rounded-xl text-slate-500 hover:text-navy-dark">Lunas</button><button
                                     onclick="filterLoansByStatus('Terlambat')" id="loan-flt-Terlambat"
                                     class="px-3 py-1.5 rounded-xl text-slate-500 hover:text-navy-dark">Terlambat</button>
-                            </div><button type="button" onclick="openManualLoanModal()"
+                            </div><button type="button" id="st-btn-manual-loan" onclick="openManualLoanModal()"
                                 class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm flex items-center gap-1 transition"><i
                                     class="fa-solid fa-plus"></i> Tambah Pinjaman User </button>
                         </div>
@@ -2843,11 +2843,13 @@
                     </div>
                 </div>
                 <div id="st-pane-collectors" class="space-y-4 hidden text-xs">
-                    <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 shadow-sm">
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-sm">Menu Petugas Penagih (Field Collector)</h3>
-                            <p class="text-xs text-slate-500">Monitoring pinjaman terlambat dan kontak WhatsApp
-                                langsung.</p>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-sm flex items-center gap-1.5"><i class="fa-solid fa-motorcycle text-rose-600"></i> Menu Petugas Penagih (Field Collector)</h3>
+                                <p class="text-xs text-slate-500">Daftar khusus nasabah terlambat/jatuh tempo beserta Berkas, Akad, Lokasi GPS, dan kontak WhatsApp.</p>
+                            </div>
+                            <button type="button" onclick="loadCollectorTasks(true)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-navy-dark font-bold rounded-xl text-[11px]"><i class="fa-solid fa-rotate mr-1"></i>Refresh Tugas</button>
                         </div>
                         <div id="collector-tasks-container" class="space-y-3"></div>
                     </div>
@@ -2896,7 +2898,7 @@
                         </div>
                     </div>
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+                        <div id="st-agent-create-card" class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
                             <h4 class="font-bold text-emerald-900 text-sm flex items-center gap-1.5"><i
                                     class="fa-solid fa-user-plus text-emerald-600"></i> Tambah Mitra Agen Baru </h4>
                             <p class="text-[11px] text-slate-500">Daftarkan Mitra Agen baru beserta modal awalnya. Untuk
@@ -2946,7 +2948,7 @@
                                     Daftarkan Agen Baru &amp; Alokasikan Modal </button>
                             </form>
                         </div>
-                        <div class="lg:col-span-2 bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4 min-w-0">
+                        <div id="st-agent-list-card" class="lg:col-span-2 bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4 min-w-0">
                             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b pb-3">
                                 <div class="w-full sm:w-auto flex bg-slate-100 p-1 rounded-2xl gap-1 overflow-x-auto hide-scrollbar"><button type="button"
                                         id="st-agbtn-mitra" onclick="switchOwnerAgentSubTab('mitra')"
@@ -3286,36 +3288,6 @@
                 </div>
             </div>
         </section>
-        <nav id="st-mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-6px_24px_rgba(15,23,42,0.08)] px-1.5 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] flex items-center gap-1 overflow-x-auto hide-scrollbar">
-            <button type="button" id="st-mob-btn-overview" onclick="switchStaffTab('overview')" class="flex-1 min-w-[64px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-emerald-50 text-[#2d7d59] font-extrabold text-[10px] transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/></svg>
-                <span>Home</span>
-            </button>
-            <button type="button" id="st-mob-btn-applications" onclick="switchStaffTab('applications')" class="flex-1 min-w-[68px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-500 font-bold text-[10px] transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 12l2 2 4-4"/></svg>
-                <span>Pengajuan</span>
-            </button>
-            <button type="button" id="st-mob-btn-loans" onclick="switchStaffTab('loans')" class="flex-1 min-w-[64px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-500 font-bold text-[10px] transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 16.5v-9zM12 10v4m-2-2h4"/></svg>
-                <span>Loans</span>
-            </button>
-            <button type="button" id="st-mob-btn-collectors" onclick="switchStaffTab('collectors')" class="flex-1 min-w-[64px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-500 font-bold text-[10px] transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.2-6-10a6 6 0 1112 0c0 4.8-6 10-6 10zm0-7a3 3 0 100-6 3 3 0 000 6z"/></svg>
-                <span>Penagih</span>
-            </button>
-            <button type="button" id="st-mob-btn-payments" onclick="switchStaffTab('payments')" class="flex-1 min-w-[66px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-500 font-bold text-[10px] transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.6-1.4A9 9 0 1112 3a9 9 0 018.6 5.6z"/></svg>
-                <span>Transfer</span>
-            </button>
-            <button type="button" id="st-mob-btn-agents" onclick="switchStaffTab('agents')" class="flex-1 min-w-[64px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-500 font-bold text-[10px] transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2m18 0v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75M10 10a4 4 0 100-8 4 4 0 000 8z"/></svg>
-                <span>Agen</span>
-            </button>
-            <button type="button" id="st-mob-btn-settings" onclick="switchStaffTab('settings')" class="flex-1 min-w-[64px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-500 font-bold text-[10px] transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 100-6 3 3 0 000 6zm7.4-1.5l1.6-1.2-1.5-2.6-1.9.4a6.9 6.9 0 00-1.6-.9L15.7 7h-3l-.3 2.2c-.6.2-1.1.5-1.6.9l-1.9-.4-1.5 2.6 1.6 1.2a6.6 6.6 0 000 1.8l-1.6 1.2 1.5 2.6 1.9-.4c.5.4 1 .7 1.6.9l.3 2.2h3l.3-2.2c.6-.2 1.1-.5 1.6-.9l1.9.4 1.5-2.6-1.6-1.2c.1-.6.1-1.2 0-1.8z"/></svg>
-                <span>Sistem</span>
-            </button>
-        </nav>
     </main>
     <main id="view-agent" class="flex-1 max-w-6xl mx-auto w-full p-4 pb-24 md:p-6 md:pb-6 space-y-5 hidden text-xs">
         <div
@@ -3853,24 +3825,6 @@
                 </form>
             </div>
         </div>
-        <nav id="agp-mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-6px_24px_rgba(15,23,42,0.08)] px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] grid grid-cols-4 gap-1">
-            <button type="button" id="agp-mob-btn-home" onclick="switchAgentTab('home')" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-emerald-50 text-[#2d7d59] font-extrabold text-[10px] transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/></svg>
-                <span>Ringkasan</span>
-            </button>
-            <button type="button" id="agp-mob-btn-disburse" onclick="switchAgentTab('disburse')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-bold text-[10px] transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2m16-7v6m3-3h-6M10 10a4 4 0 100-8 4 4 0 000 8z"/></svg>
-                <span>Penyaluran</span>
-            </button>
-            <button type="button" id="agp-mob-btn-setor" onclick="switchAgentTab('setor')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-bold text-[10px] transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 16.5v-9zM3 10h18M15 14.5h3"/></svg>
-                <span>Setoran</span>
-            </button>
-            <button type="button" id="agp-mob-btn-report" onclick="switchAgentTab('report')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-bold text-[10px] transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 15v-4m5 4V7m5 8v-6"/></svg>
-                <span>Rekap</span>
-            </button>
-        </nav>
     </main>
     <main id="view-agent-form" class="flex-1 max-w-xl mx-auto w-full p-4 md:p-6 space-y-4 hidden text-xs">
         <div
@@ -4013,6 +3967,72 @@
                         id="footer-support-email-txt">support@pinjamdong.id</span></a></div>
         </div>
     </footer>
+    <nav id="b-mobile-bottom-nav" class="hidden md:hidden fixed bottom-0 left-0 right-0 z-[90] bg-white border-t border-slate-200 shadow-[0_-6px_26px_rgba(15,23,42,0.12)] px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] grid grid-cols-4 gap-1">
+        <button type="button" id="b-mob-btn-home" onclick="switchBorrowerTab('home')" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-emerald-50 text-[#2d7d59] font-extrabold text-[10px] transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+            <span>Beranda</span>
+        </button>
+        <button type="button" id="b-mob-btn-apply" onclick="switchBorrowerTab('apply')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 font-bold text-[10px] transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h6l6 6v10a2 2 0 01-2 2z"/></svg>
+            <span>Ajukan</span>
+        </button>
+        <button type="button" id="b-mob-btn-bill" onclick="switchBorrowerTab('bill')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 font-bold text-[10px] transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 16.5v-9zM3 10h18M7 14.5h3"/></svg>
+            <span>Tagihan</span>
+        </button>
+        <button type="button" id="b-mob-btn-account" onclick="switchBorrowerTab('account')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 font-bold text-[10px] transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0"/></svg>
+            <span>Akun</span>
+        </button>
+    </nav>
+    <nav id="st-mobile-bottom-nav" class="hidden md:hidden fixed bottom-0 left-0 right-0 z-[90] bg-white border-t border-slate-200 shadow-[0_-6px_26px_rgba(15,23,42,0.12)] px-1.5 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] flex items-center gap-1 overflow-x-auto hide-scrollbar">
+        <button type="button" id="st-mob-btn-overview" onclick="switchStaffTab('overview')" class="flex-1 min-w-[64px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-emerald-50 text-[#2d7d59] font-extrabold text-[10px] transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+            <span>Home</span>
+        </button>
+        <button type="button" id="st-mob-btn-applications" onclick="switchStaffTab('applications')" class="flex-1 min-w-[68px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 font-bold text-[10px] transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 12l2 2 4-4"/></svg>
+            <span>Pengajuan</span>
+        </button>
+        <button type="button" id="st-mob-btn-loans" onclick="switchStaffTab('loans')" class="flex-1 min-w-[64px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 font-bold text-[10px] transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 16.5v-9zM12 10v4m-2-2h4"/></svg>
+            <span>Loans</span>
+        </button>
+        <button type="button" id="st-mob-btn-collectors" onclick="switchStaffTab('collectors')" class="flex-1 min-w-[64px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 font-bold text-[10px] transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.2-6-10a6 6 0 1112 0c0 4.8-6 10-6 10zm0-7a3 3 0 100-6 3 3 0 000 6z"/></svg>
+            <span>Penagih</span>
+        </button>
+        <button type="button" id="st-mob-btn-payments" onclick="switchStaffTab('payments')" class="flex-1 min-w-[66px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 font-bold text-[10px] transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.6-1.4A9 9 0 1112 3a9 9 0 018.6 5.6z"/></svg>
+            <span>Transfer</span>
+        </button>
+        <button type="button" id="st-mob-btn-agents" onclick="switchStaffTab('agents')" class="flex-1 min-w-[64px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 font-bold text-[10px] transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2m18 0v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75M10 10a4 4 0 100-8 4 4 0 000 8z"/></svg>
+            <span>Agen</span>
+        </button>
+        <button type="button" id="st-mob-btn-settings" onclick="switchStaffTab('settings')" class="flex-1 min-w-[64px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 font-bold text-[10px] transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 100-6 3 3 0 000 6zm7.4-1.5l1.6-1.2-1.5-2.6-1.9.4a6.9 6.9 0 00-1.6-.9L15.7 7h-3l-.3 2.2c-.6.2-1.1.5-1.6.9l-1.9-.4-1.5 2.6 1.6 1.2a6.6 6.6 0 000 1.8l-1.6 1.2 1.5 2.6 1.9-.4c.5.4 1 .7 1.6.9l.3 2.2h3l.3-2.2c.6-.2 1.1-.5 1.6-.9l1.9.4 1.5-2.6-1.6-1.2c.1-.6.1-1.2 0-1.8z"/></svg>
+            <span>Sistem</span>
+        </button>
+    </nav>
+    <nav id="agp-mobile-bottom-nav" class="hidden md:hidden fixed bottom-0 left-0 right-0 z-[90] bg-white border-t border-slate-200 shadow-[0_-6px_26px_rgba(15,23,42,0.12)] px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] grid grid-cols-4 gap-1">
+        <button type="button" id="agp-mob-btn-home" onclick="switchAgentTab('home')" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-emerald-50 text-[#2d7d59] font-extrabold text-[10px] transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+            <span>Ringkasan</span>
+        </button>
+        <button type="button" id="agp-mob-btn-disburse" onclick="switchAgentTab('disburse')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 font-bold text-[10px] transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2m16-7v6m3-3h-6M10 10a4 4 0 100-8 4 4 0 000 8z"/></svg>
+            <span>Penyaluran</span>
+        </button>
+        <button type="button" id="agp-mob-btn-setor" onclick="switchAgentTab('setor')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 font-bold text-[10px] transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 16.5v-9zM3 10h18M15 14.5h3"/></svg>
+            <span>Setoran</span>
+        </button>
+        <button type="button" id="agp-mob-btn-report" onclick="switchAgentTab('report')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 font-bold text-[10px] transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 15v-4m5 4V7m5 8v-6"/></svg>
+            <span>Rekap</span>
+        </button>
+    </nav>
     <script>
         window.PINJAM_DONG_API_URL = 'https://script.google.com/macros/s/AKfycbwZlW1OQPchbOueqTHx0M-Rm0G8ETTCf7FLLlcLaFMWGdrtTxqPo5Q5jmO3WWp6bWSjBQ/exec';
         window.IS_EXTERNAL_HOST_MODE = false;
@@ -4883,18 +4903,54 @@
                 showToast('Kamera masih memuat gambar, tunggu sebentar...', 'info');
                 return;
             }
-            var maxW = 1280;
-            var scale = vid.videoWidth > maxW ? (maxW / vid.videoWidth) : 1;
-            cvs.width = Math.round(vid.videoWidth * scale);
-            cvs.height = Math.round(vid.videoHeight * scale);
             var ctx = cvs.getContext('2d');
-            ctx.drawImage(vid, 0, 0, cvs.width, cvs.height);
-            liveCamSnapshotBase64 = cvs.toDataURL('image/jpeg', 0.88);
+            var guideKtp = document.getElementById('cam-guide-ktp');
+            var isKtpMode = (liveCamTargetMode === 'borrower-ktp' || liveCamTargetMode === 'agent-ktp' || liveCamTargetMode === 'agentpub-ktp');
+            var croppedOk = false;
+            if (isKtpMode && guideKtp && !guideKtp.classList.contains('hidden')) {
+                var vRect = vid.getBoundingClientRect();
+                var gRect = guideKtp.getBoundingClientRect();
+                var vw = vid.videoWidth;
+                var vh = vid.videoHeight;
+                if (vRect.width > 0 && vRect.height > 0 && gRect.width > 0 && gRect.height > 0) {
+                    var scaleCover = Math.max(vRect.width / vw, vRect.height / vh);
+                    var dispW = vw * scaleCover;
+                    var dispH = vh * scaleCover;
+                    var offX = (vRect.width - dispW) / 2;
+                    var offY = (vRect.height - dispH) / 2;
+                    var padX = gRect.width * 0.025;
+                    var padY = gRect.height * 0.025;
+                    var gx = (gRect.left - vRect.left) - padX;
+                    var gy = (gRect.top - vRect.top) - padY;
+                    var gw = gRect.width + (padX * 2);
+                    var gh = gRect.height + (padY * 2);
+                    var sx = Math.max(0, (gx - offX) / scaleCover);
+                    var sy = Math.max(0, (gy - offY) / scaleCover);
+                    var sw = Math.min(vw - sx, gw / scaleCover);
+                    var sh = Math.min(vh - sy, gh / scaleCover);
+                    if (sw >= 120 && sh >= 70) {
+                        var outW = 1280;
+                        var outH = Math.max(120, Math.round(outW * (sh / sw)));
+                        cvs.width = outW;
+                        cvs.height = outH;
+                        ctx.drawImage(vid, sx, sy, sw, sh, 0, 0, outW, outH);
+                        croppedOk = true;
+                    }
+                }
+            }
+            if (!croppedOk) {
+                var maxW = 1280;
+                var scale = vid.videoWidth > maxW ? (maxW / vid.videoWidth) : 1;
+                cvs.width = Math.round(vid.videoWidth * scale);
+                cvs.height = Math.round(vid.videoHeight * scale);
+                ctx.drawImage(vid, 0, 0, cvs.width, cvs.height);
+            }
+            liveCamSnapshotBase64 = cvs.toDataURL('image/jpeg', 0.90);
             if (prev) { prev.src = liveCamSnapshotBase64; prev.classList.remove('hidden'); }
             vid.classList.add('hidden');
             if (document.getElementById('cam-btn-capture')) document.getElementById('cam-btn-capture').classList.add('hidden');
             if (document.getElementById('cam-btn-use')) document.getElementById('cam-btn-use').classList.remove('hidden');
-            if (document.getElementById('cam-guide-ktp')) document.getElementById('cam-guide-ktp').classList.add('hidden');
+            if (guideKtp) guideKtp.classList.add('hidden');
             if (document.getElementById('cam-guide-selfie')) document.getElementById('cam-guide-selfie').classList.add('hidden');
         }
         function confirmLiveCameraSnapshot() {
@@ -6054,6 +6110,88 @@
                 }).verifyOTPAndResetPassword(email, otp, newPass);
             }
         }
+        function updateMobileBottomNavVisibility() {
+            var vb = document.getElementById('view-borrower');
+            var vs = document.getElementById('view-staff');
+            var va = document.getElementById('view-agent');
+            var bNav = document.getElementById('b-mobile-bottom-nav');
+            var sNav = document.getElementById('st-mobile-bottom-nav');
+            var aNav = document.getElementById('agp-mobile-bottom-nav');
+            var bVis = !!(vb && !vb.classList.contains('hidden'));
+            var sVis = !!(vs && !vs.classList.contains('hidden'));
+            var aVis = !!(va && !va.classList.contains('hidden'));
+            if (bNav) bNav.classList.toggle('hidden', !bVis);
+            if (sNav) sNav.classList.toggle('hidden', !sVis);
+            if (aNav) aNav.classList.toggle('hidden', !aVis);
+        }
+        function canUseCleanPathRouting() {
+            try {
+                if (!window.location || !window.history || typeof window.history.replaceState !== 'function') return false;
+                var proto = (window.location.protocol || '').toLowerCase();
+                var host = (window.location.hostname || '').toLowerCase();
+                var href = (window.location.href || '').toLowerCase();
+                if (proto !== 'http:' && proto !== 'https:') return false;
+                if (!host || host.indexOf('googleusercontent.com') > -1 || host.indexOf('script.google.com') > -1 || href.indexOf('usercodeapppanel') > -1) return false;
+                return true;
+            } catch (e) { return false; }
+        }
+        function syncCleanUrlPath(pathStr, replaceMode) {
+            if (!canUseCleanPathRouting()) return;
+            try {
+                var cleanPath = String(pathStr || '/').replace(/\/+/g, '/');
+                if (cleanPath.charAt(0) !== '/') cleanPath = '/' + cleanPath;
+                if (window.location.pathname === cleanPath && !window.location.search) return;
+                if (replaceMode) {
+                    window.history.replaceState({ pdPath: cleanPath }, '', cleanPath);
+                } else {
+                    window.history.pushState({ pdPath: cleanPath }, '', cleanPath);
+                }
+            } catch (e) { }
+        }
+        function getStaffRoleTier() {
+            var r = (currentUser && currentUser.role) ? String(currentUser.role).trim().toLowerCase() : '';
+            if (r === 'penagih' || r === 'collector' || r.indexOf('penagih') > -1 || r.indexOf('kolektor') > -1) return 'collector';
+            if (r === 'staf verifikator' || r === 'verifikator' || r === 'verifier' || r.indexOf('verif') > -1) return 'verifier';
+            return 'owner';
+        }
+        function applyStaffRoleAccessUI() {
+            var tier = getStaffRoleTier();
+            var allTabs = ['overview', 'applications', 'loans', 'collectors', 'payments', 'agents', 'settings'];
+            var allowedTabs = allTabs;
+            if (tier === 'collector') {
+                allowedTabs = ['collectors'];
+            } else if (tier === 'verifier') {
+                allowedTabs = ['overview', 'applications', 'loans', 'collectors', 'payments', 'agents'];
+            }
+            allTabs.forEach(function (t) {
+                var ok = allowedTabs.indexOf(t) > -1;
+                var sBtn = document.getElementById('st-tab-btn-' + t);
+                var mBtn = document.getElementById('st-mob-btn-' + t);
+                if (sBtn) sBtn.classList.toggle('hidden', !ok);
+                if (mBtn) mBtn.classList.toggle('hidden', !ok);
+            });
+            var isOwner = (tier === 'owner');
+            var isVerifier = (tier === 'verifier');
+            var btnCheckNik = document.getElementById('st-btn-check-nik');
+            var btnExportCsv = document.getElementById('st-btn-export-csv');
+            var btnManualLoan = document.getElementById('st-btn-manual-loan');
+            if (btnCheckNik) btnCheckNik.classList.toggle('hidden', tier === 'collector');
+            if (btnExportCsv) btnExportCsv.classList.toggle('hidden', !isOwner);
+            if (btnManualLoan) btnManualLoan.classList.toggle('hidden', !isOwner);
+            var roleBanner = document.getElementById('st-overview-role-banner');
+            var finWrap = document.getElementById('st-overview-finance-wrap');
+            var ownerTaskApproval = document.getElementById('st-task-owner-approval');
+            if (roleBanner) roleBanner.classList.toggle('hidden', !isVerifier);
+            if (finWrap) finWrap.classList.toggle('hidden', !isOwner);
+            if (ownerTaskApproval) ownerTaskApproval.classList.toggle('hidden', !isOwner);
+            var agCreateCard = document.getElementById('st-agent-create-card');
+            var agListCard = document.getElementById('st-agent-list-card');
+            if (agCreateCard) agCreateCard.classList.toggle('hidden', !isOwner);
+            if (agListCard) {
+                agListCard.classList.toggle('lg:col-span-2', isOwner);
+                agListCard.classList.toggle('lg:col-span-3', !isOwner);
+            }
+        }
         function handleUserLogout() {
             clearPersistentSession();
             stopNotificationPolling();
@@ -6068,6 +6206,8 @@
             document.getElementById('view-staff').classList.add('hidden');
             var agView = document.getElementById('view-agent');
             if (agView) agView.classList.add('hidden');
+            updateMobileBottomNavVisibility();
+            syncCleanUrlPath('/', false);
             document.getElementById('nav-auth-container').innerHTML =
                 '<button onclick="switchAuthTab(\'login\'); toggleAuthModal(true)" class="px-4 py-2 bg-navy-card hover:bg-navy-dark text-white font-extrabold text-xs rounded-full shadow transition flex items-center gap-1.5">' +
                 '<i class="fa-solid fa-arrow-right-to-bracket"></i> <span>Masuk</span></button>';
@@ -6087,21 +6227,34 @@
         function restoreSessionIfValid() {
             try {
                 var raw = localStorage.getItem(SESSION_KEY);
-                if (!raw) return false;
+                if (!raw) {
+                    updateMobileBottomNavVisibility();
+                    return false;
+                }
                 var sess = JSON.parse(raw);
                 var now = Date.now();
                 if (now - sess.timestamp > SESSION_MAX_AGE_MS) {
                     clearPersistentSession();
+                    updateMobileBottomNavVisibility();
                     return false;
                 }
                 sess.timestamp = now;
                 localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
                 currentUser = sess.user;
                 routeUserRole(currentUser);
+                var cleanIntent = resolveCleanPathIntent();
                 if (currentUser.role === 'Borrower') {
-                    switchBorrowerTab(sess.activeTab || 'home');
-                } else if (currentUser.role !== 'Agen') {
-                    switchStaffTab(sess.activeTab || 'overview');
+                    var bTarget = (cleanIntent && cleanIntent.scope === 'borrower') ? cleanIntent.tab : (sess.activeTab || 'home');
+                    switchBorrowerTab(bTarget, true);
+                } else if (currentUser.role === 'Agen') {
+                    var agTarget = (cleanIntent && cleanIntent.scope === 'agent') ? cleanIntent.tab : 'home';
+                    switchAgentTab(agTarget, true);
+                } else {
+                    var tier = getStaffRoleTier();
+                    var sTarget = (cleanIntent && cleanIntent.scope === 'staff') ? cleanIntent.tab : (sess.activeTab || 'overview');
+                    if (tier === 'collector') sTarget = 'collectors';
+                    else if (tier === 'verifier' && sTarget === 'settings') sTarget = 'overview';
+                    switchStaffTab(sTarget, true);
                 }
                 return true;
             } catch (e) { return false; }
@@ -6127,11 +6280,13 @@
                 if (bPhoneEl) bPhoneEl.innerText = normalizeIndoPhoneDisplay(user.phone || '') || '-';
                 document.getElementById('b-avatar').innerText = (user.fullName || 'R').charAt(0).toUpperCase();
                 loadBorrowerDashboardData();
+                switchBorrowerTab('home', true);
             } else if (user.role === 'Agen') {
                 document.getElementById('view-borrower').classList.add('hidden');
                 document.getElementById('view-staff').classList.add('hidden');
                 if (agView) agView.classList.remove('hidden');
                 loadAgentPortal();
+                switchAgentTab('home', true);
             } else {
                 document.getElementById('view-borrower').classList.add('hidden');
                 if (agView) agView.classList.add('hidden');
@@ -6154,8 +6309,12 @@
                     stImgEl.classList.add('hidden');
                     if (stInitEl) stInitEl.classList.remove('hidden');
                 }
+                applyStaffRoleAccessUI();
+                var initStaffTab = getStaffRoleTier() === 'collector' ? 'collectors' : 'overview';
+                switchStaffTab(initStaffTab, true);
                 hydrateStaffFromBundle();
             }
+            updateMobileBottomNavVisibility();
             var notifWrap = document.getElementById('nav-notif-wrapper');
             if (notifWrap) notifWrap.classList.remove('hidden');
             startNotificationPolling();
@@ -6228,7 +6387,7 @@
                 .updateUserProfile(payload);
             }
         }
-        function switchBorrowerTab(tab) {
+        function switchBorrowerTab(tab, suppressPush) {
             ['home', 'apply', 'bill', 'account'].forEach(function (p) {
                 var pane = document.getElementById('b-pane-' + p);
                 var btn = document.getElementById('b-tab-btn-' + p);
@@ -6255,6 +6414,9 @@
                     if (kEl) kEl.value = currentUser.nik || '';
                 }
             }
+            var bPathMap = { home: '/Beranda', apply: '/Ajukan', bill: '/Tagihan', account: '/Akun' };
+            syncCleanUrlPath(bPathMap[tab] || '/Beranda', suppressPush);
+            updateMobileBottomNavVisibility();
             savePersistentSession(currentUser, tab);
         }
         function handleUpdateProfile(e) {
@@ -7088,38 +7250,63 @@
                         renderLoansTable(lRes.data || []);
                         renderPaginationBar('loan-pagination-bar', { page: lRes.currentPage, pageSize: 25, totalPages: lRes.totalPages, totalItems: lRes.totalItems }, 'loan');
                     }
+                    if (getStaffRoleTier() === 'collector') {
+                        renderCollectorTasksList(staffCache.collectors || []);
+                    }
                 }).withFailureHandler(function () { }).getStaffInitialBundle();
             }
         }
-        function switchStaffTab(tab) {
+        function switchStaffTab(tab, suppressPush) {
+            var tier = getStaffRoleTier();
+            if (tier === 'collector') tab = 'collectors';
+            else if (tier === 'verifier' && tab === 'settings') tab = 'overview';
             currentStaffTab = tab || 'overview';
+            applyStaffRoleAccessUI();
             ['overview', 'applications', 'loans', 'collectors', 'payments', 'agents', 'settings'].forEach(function (p) {
                 var el = document.getElementById('st-pane-' + p);
                 var btn = document.getElementById('st-tab-btn-' + p);
                 var mBtn = document.getElementById('st-mob-btn-' + p);
-                if (el) el.classList.toggle('hidden', p !== tab);
-                if (btn) btn.className = p === tab
-                    ? 'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-900 text-white font-bold transition'
-                    : 'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition';
-                if (mBtn) mBtn.className = p === tab
-                    ? 'flex-1 min-w-[64px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-emerald-50 text-[#2d7d59] font-extrabold text-[10px] transition'
-                    : 'flex-1 min-w-[64px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-500 font-bold text-[10px] transition';
+                if (el) el.classList.toggle('hidden', p !== currentStaffTab);
+                if (btn) {
+                    var hidCls = (tier === 'collector' && p !== 'collectors') || (tier === 'verifier' && p === 'settings') ? ' hidden' : '';
+                    btn.className = (p === currentStaffTab
+                        ? 'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-900 text-white font-bold transition'
+                        : 'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition') + hidCls;
+                }
+                if (mBtn) {
+                    var mHidCls = (tier === 'collector' && p !== 'collectors') || (tier === 'verifier' && p === 'settings') ? ' hidden' : '';
+                    mBtn.className = (p === currentStaffTab
+                        ? 'flex-1 min-w-[64px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-emerald-50 text-[#2d7d59] font-extrabold text-[10px] transition'
+                        : 'flex-1 min-w-[64px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-500 font-bold text-[10px] transition') + mHidCls;
+                }
             });
-            if (tab === 'overview') loadStaffOverviewData(false);
-            if (tab === 'applications') refreshLiveApplications(false);
-            if (tab === 'loans') {
+            if (currentStaffTab === 'overview') loadStaffOverviewData(false);
+            if (currentStaffTab === 'applications') refreshLiveApplications(false);
+            if (currentStaffTab === 'loans') {
                 updateLoanFilterButtonsVisual(currentLoanStatusFilter);
                 loadLoansTable(false);
             }
-            if (tab === 'collectors') loadCollectorTasks(false);
-            if (tab === 'payments') loadPendingPayments(false);
-            if (tab === 'agents') loadAgentsOverviewData(false);
-            if (tab === 'settings') {
+            if (currentStaffTab === 'collectors') loadCollectorTasks(false);
+            if (currentStaffTab === 'payments') loadPendingPayments(false);
+            if (currentStaffTab === 'agents') loadAgentsOverviewData(false);
+            if (currentStaffTab === 'settings') {
                 loadStaffUsersList(false);
                 loadBlacklistUsersList(false);
                 loadBannerList(false);
+                loadPromosList(false);
             }
-            savePersistentSession(currentUser, tab);
+            var stPathMap = {
+                overview: '/Dashboard',
+                applications: '/Pengajuan',
+                loans: '/Loans',
+                collectors: '/Penagih',
+                payments: '/VerifikasiTransfer',
+                agents: '/KerjaSamaAgen',
+                settings: '/KelolaSistem'
+            };
+            syncCleanUrlPath(stPathMap[currentStaffTab] || '/Dashboard', suppressPush);
+            updateMobileBottomNavVisibility();
+            savePersistentSession(currentUser, currentStaffTab);
         }
         function handleExportLoansCsv() {
             if (typeof google !== 'undefined' && google.script && google.script.run) {
@@ -7236,6 +7423,17 @@
         }
         function renderStaffMetrics(metrics) {
             if (!metrics) return;
+            var vPend = document.getElementById('st-verif-kpi-pending');
+            var vAct = document.getElementById('st-verif-kpi-active');
+            var vOver = document.getElementById('st-verif-kpi-overdue');
+            if (vPend) vPend.innerText = metrics.totalPendingApps || metrics.totalApps || 0;
+            if (vAct) vAct.innerText = metrics.totalLoansActive || 0;
+            if (vOver) vOver.innerText = (metrics.countOverdue || 0) + ' Nasabah';
+            var statApps = document.getElementById('m-stat-apps');
+            if (statApps) statApps.innerText = metrics.totalPendingApps || metrics.totalApps || 0;
+            var statLoans = document.getElementById('m-stat-loans');
+            if (statLoans) statLoans.innerText = metrics.totalLoansActive || 0;
+            if (getStaffRoleTier() !== 'owner') return;
             document.getElementById('m-disbursed').innerText = 'Rp ' + (metrics.totalDisbursed || 0).toLocaleString('id-ID');
             document.getElementById('m-outstanding').innerText = 'Rp ' + (metrics.totalOutstanding || 0).toLocaleString('id-ID');
             document.getElementById('m-overdue').innerText = (metrics.countOverdue || 0) + ' Nasabah';
@@ -7246,10 +7444,6 @@
             if (readyEl) readyEl.innerText = 'Rp ' + (metrics.readyPlafond || 0).toLocaleString('id-ID');
             var barEl = document.getElementById('m-liquidity-bar');
             if (barEl) barEl.style.width = Math.min(absRate, 100) + '%';
-            var statApps = document.getElementById('m-stat-apps');
-            if (statApps) statApps.innerText = metrics.totalPendingApps || metrics.totalApps || 0;
-            var statLoans = document.getElementById('m-stat-loans');
-            if (statLoans) statLoans.innerText = metrics.totalLoansActive || 0;
             if (metrics.chartData) renderOwnerDashboardCharts(metrics.chartData);
         }
         function renderReminderTasks(tasks) {
@@ -7269,10 +7463,12 @@
             rc.innerHTML = html;
         }
         function loadStaffOverviewData(force) {
+            var tier = getStaffRoleTier();
+            if (tier === 'collector') return;
             if (!force && staffCache.overview) {
                 renderStaffMetrics(staffCache.overview);
                 if (staffCache.reminderTasks) renderReminderTasks(staffCache.reminderTasks);
-                loadOwnerFinancialReport(false);
+                if (tier === 'owner') loadOwnerFinancialReport(false);
                 return;
             }
             if (typeof google !== 'undefined' && google.script && google.script.run) {
@@ -7291,7 +7487,7 @@
                     .withFailureHandler(function () { })
                     .getReminderTasks();
             }
-            loadOwnerFinancialReport(force);
+            if (tier === 'owner') loadOwnerFinancialReport(force);
         }
         var currentOwnerFinPeriod = 'weekly';
         var cachedOwnerFinReport = null;
@@ -7399,19 +7595,24 @@
                     riskBadge = '<span class="px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded text-[9px] font-bold ml-1">CEK RIWAYAT</span>';
                 }
                 var promoBadge = item.promoCode ? '<span class="text-[9px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded font-bold block mt-0.5">Promo: ' + item.promoCode + ' (-' + item.promoDiscountPct + '%)</span>' : '';
+                var isOwnerRole = (getStaffRoleTier() === 'owner');
                 var actions = '<div class="flex items-center justify-end gap-1.5 flex-wrap">';
                 actions += '<button type="button" onclick="quickCheckNik(\'' + item.nik + '\')" class="px-2 py-1 bg-purple-50 hover:bg-purple-100 text-purple-800 font-bold rounded-lg text-[10px]" title="Cek Screening NIK"><i class="fa-solid fa-shield-halved"></i></button>';
                 actions += '<button type="button" onclick="openViewFilesModal(\'' + item.appId + '\')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-navy-dark font-bold rounded-lg text-[10px]"><i class="fa-solid fa-eye"></i> Berkas</button>';
                 if (item.status === 'Proses Persetujuan' || item.status === 'Verifikasi') {
                     actions += '<button type="button" onclick="processAppDecision(\'' + item.appId + '\', \'Approve\')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-lg text-[10px]">Approve</button>';
-                    actions += '<button type="button" onclick="openRecommendModal(\'' + item.appId + '\')" class="px-2 py-1 bg-mustard hover:bg-mustard-hover text-white font-extrabold rounded-lg text-[10px]">Plafon</button>';
-                    actions += '<button type="button" onclick="openRejectModal(\'' + item.appId + '\')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-lg text-[10px]">Tolak</button>';
+                    if (isOwnerRole) {
+                        actions += '<button type="button" onclick="openRecommendModal(\'' + item.appId + '\')" class="px-2 py-1 bg-mustard hover:bg-mustard-hover text-white font-extrabold rounded-lg text-[10px]">Plafon</button>';
+                        actions += '<button type="button" onclick="openRejectModal(\'' + item.appId + '\')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-lg text-[10px]">Tolak</button>';
+                    }
                 } else if (item.status === 'Rekomendasi Plafon') {
                     actions += '<span class="text-[10px] text-purple-700 font-bold px-1.5 py-0.5 bg-purple-50 rounded">Menunggu Nasabah</span>';
                 } else if (item.status === 'Disetujui') {
                     actions += '<span class="text-[10px] text-emerald-700 font-bold px-1.5 py-0.5 bg-emerald-50 rounded">Dana Cair</span>';
                 }
-                actions += '<button type="button" onclick="processAppDecision(\'' + item.appId + '\', \'Delete\')" class="p-1 text-slate-400 hover:text-rose-600 rounded text-[11px]"><i class="fa-solid fa-trash"></i></button>';
+                if (isOwnerRole) {
+                    actions += '<button type="button" onclick="processAppDecision(\'' + item.appId + '\', \'Delete\')" class="p-1 text-slate-400 hover:text-rose-600 rounded text-[11px]"><i class="fa-solid fa-trash"></i></button>';
+                }
                 actions += '</div>';
                 var appPhoneDisp = normalizeIndoPhoneDisplay(item.phone || '') || '-';
                 var appWaDigits = formatWaNumberIntl(item.phone || '');
@@ -7523,8 +7724,7 @@
                     '<td class="p-3 text-right" data-label="Tindakan">' +
                     '<div class="flex items-center justify-end gap-1 flex-wrap">' +
                     '<button type="button" onclick="openUserFullHistoryModal(\'' + safeNik + '\', \'' + safeEmail + '\')" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold rounded-lg text-[10px]" title="Rincian Riwayat Pinjaman & Bukti Slip"><i class="fa-solid fa-clock-rotate-left"></i> Rincian</button>' +
-                    '<button type="button" onclick="openEditLoanModal(\'' + safeLoanId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold rounded-lg text-[10px]" title="Edit Pokok, Bunga & Tanggal"><i class="fa-solid fa-pen"></i> Edit</button>' +
-                    blActionBtn +
+                    (getStaffRoleTier() === 'owner' ? ('<button type="button" onclick="openEditLoanModal(\'' + safeLoanId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold rounded-lg text-[10px]" title="Edit Pokok, Bunga & Tanggal"><i class="fa-solid fa-pen"></i> Edit</button>' + blActionBtn) : '') +
                     '<button type="button" onclick="openViewFilesModal(\'' + (item.appId || item.loanId) + '\')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-navy-dark font-bold rounded-lg text-[10px]"><i class="fa-solid fa-folder-open"></i> Berkas</button>' +
                     '</div>' +
                     '</td>' +
@@ -7831,6 +8031,12 @@
                 var phoneDisp = normalizeIndoPhoneDisplay(t.rawPhone || t.phone || '') || '-';
                 var waUrl = waDigits ? ('https://api.whatsapp.com/send?phone=' + waDigits + '&text=' + msg) : '#';
                 var colKey = 'COL_' + (t.loanId || Math.random());
+                var safeRefId = String(t.appId || t.loanId || '').replace(/'/g, '');
+                var safeMaps = t.mapsUrl || (t.latitude && t.longitude ? ('https://maps.google.com/?q=' + t.latitude + ',' + t.longitude) : '');
+                var addrLine = t.alamatKtp ? ('<span class="block text-[10px] text-slate-500 mt-0.5"><i class="fa-solid fa-map-pin text-sky-600 text-[9px] mr-1"></i>' + String(t.alamatKtp).replace(/</g, '&lt;') + '</span>') : '';
+                var locBtn = safeMaps
+                    ? '<a href="' + safeMaps + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-xl font-bold text-[11px] transition inline-flex items-center gap-1"><i class="fa-solid fa-location-dot"></i> Lokasi GPS</a>'
+                    : '';
                 window._jtpModalCache[colKey] = {
                     refId: t.loanId || '-',
                     name: t.borrowerName || '-',
@@ -7840,14 +8046,19 @@
                     dueTimestampIso: '',
                     amount: t.totalWithLateFee || t.totalNormal || 0
                 };
-                h += '<div class="p-3 bg-white border border-rose-200 rounded-2xl flex flex-wrap justify-between items-center gap-2">' +
-                    '<div class="flex items-center gap-2.5 min-w-0">' + renderAvatarThumb(t.photoUrl, t.borrowerName) +
+                h += '<div class="p-3.5 bg-white border border-rose-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">' +
+                    '<div class="flex items-start gap-2.5 min-w-0">' + renderAvatarThumb(t.photoUrl, t.borrowerName) +
                     '<div class="min-w-0"><strong class="text-navy-dark break-words">' + t.borrowerName + '</strong> <span class="font-mono text-[10px] text-slate-400">(' + t.loanId + ')</span>' +
                     '<span class="block text-[10px] text-slate-600 font-mono"><i class="fa-solid fa-phone text-emerald-600 text-[9px] mr-1"></i>' + phoneDisp + '</span>' +
                     '<span class="block text-[10px] text-rose-700 font-bold">Lewat ' + t.daysLate + ' Hari • Tagihan Rp ' + (t.totalWithLateFee || 0).toLocaleString('id-ID') + '</span>' +
-                    '<button type="button" onclick="openJtpCountdownByKey(\'' + colKey.replace(/'/g, '') + '\')" class="mt-0.5 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-mono text-[10px] font-bold"><i class="fa-solid fa-hourglass-half text-[9px]"></i> JTP: ' + (t.dueDate || '-') + '</button>' +
+                    addrLine +
+                    '<button type="button" onclick="openJtpCountdownByKey(\'' + colKey.replace(/'/g, '') + '\')" class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-mono text-[10px] font-bold"><i class="fa-solid fa-hourglass-half text-[9px]"></i> JTP: ' + (t.dueDate || '-') + '</button>' +
                     '</div></div>' +
-                    '<a href="' + waUrl + '" target="_blank" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold text-xs transition shrink-0"><i class="fa-brands fa-whatsapp"></i> Tagih WA</a>' +
+                    '<div class="flex items-center flex-wrap gap-1.5 shrink-0 sm:justify-end">' +
+                    '<button type="button" onclick="openViewFilesModal(\'' + safeRefId + '\', \'contract\')" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-navy-dark border border-slate-200 rounded-xl font-bold text-[11px] transition inline-flex items-center gap-1"><i class="fa-solid fa-folder-open"></i> Berkas &amp; Akad</button>' +
+                    locBtn +
+                    '<a href="' + waUrl + '" target="_blank" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold text-[11px] transition inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i> Tagih WA</a>' +
+                    '</div>' +
                     '</div>';
             });
             container.innerHTML = h;
@@ -8280,11 +8491,9 @@
                     '<td class="p-2.5 font-bold text-emerald-700" data-label="Setor Kembali">Rp ' + (a.totalRepaidToOwner || 0).toLocaleString('id-ID') + '</td>' +
                     '<td class="p-2.5 text-right" data-label="Aksi">' +
                     '<div class="flex flex-wrap justify-end gap-1">' +
-                    '<button type="button" onclick="openTopupAgentModal(\'' + a.agentId + '\')" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded text-[10px]" title="Top-Up Dana Baru">+ Top-Up</button>' +
+                    (getStaffRoleTier() === 'owner' ? ('<button type="button" onclick="openTopupAgentModal(\'' + a.agentId + '\')" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded text-[10px]" title="Top-Up Dana Baru">+ Top-Up</button>') : '') +
                     '<button type="button" onclick="openOwnerAgentReportModal(\'' + a.agentId + '\')" class="px-2 py-1 bg-navy-card hover:bg-navy-dark text-white font-bold rounded text-[10px]"><i class="fa-solid fa-file-contract"></i> Laporan</button>' +
-                    '<button type="button" onclick="openEditAgentModal(\'' + a.agentId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold rounded text-[10px]">Edit</button>' +
-                    blBtn +
-                    '<button type="button" onclick="deleteAgentAdmin(\'' + a.agentId + '\', \'' + (a.fullName || '').replace(/'/g, '') + '\')" class="px-2 py-1 bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 font-bold rounded text-[10px]" title="Hapus Agen"><i class="fa-solid fa-trash"></i></button>' +
+                    (getStaffRoleTier() === 'owner' ? ('<button type="button" onclick="openEditAgentModal(\'' + a.agentId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold rounded text-[10px]">Edit</button>' + blBtn + '<button type="button" onclick="deleteAgentAdmin(\'' + a.agentId + '\', \'' + (a.fullName || '').replace(/'/g, '') + '\')" class="px-2 py-1 bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 font-bold rounded text-[10px]" title="Hapus Agen"><i class="fa-solid fa-trash"></i></button>') : '') +
                     '</div>' +
                     '</td></tr>';
             });
@@ -8351,9 +8560,8 @@
                     '<td class="p-2" data-label="Status"><span class="px-2 py-0.5 rounded font-bold text-[10px] ' + stBadge + '">' + t.status + '</span></td>' +
                     '<td class="p-2 text-right" data-label="Aksi"><div class="flex flex-wrap justify-end gap-1">' +
                     '<button type="button" onclick="openAgentBorrowerFilesModal(\'' + t.txId + '\')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-navy-dark font-bold rounded text-[10px]">Berkas</button>' +
-                    '<button type="button" onclick="openEditAgentTxModal(\'' + t.txId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold rounded text-[10px]">Edit</button>' +
-                    '<button type="button" onclick="deleteAgentTxConfirm(\'' + t.txId + '\', true)" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded text-[10px]">Hapus</button>' +
-                    lunasBtn + waBtn +
+                    (getStaffRoleTier() === 'owner' ? ('<button type="button" onclick="openEditAgentTxModal(\'' + t.txId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold rounded text-[10px]">Edit</button><button type="button" onclick="deleteAgentTxConfirm(\'' + t.txId + '\', true)" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded text-[10px]">Hapus</button>' + lunasBtn) : '') +
+                    waBtn +
                     '</div></td></tr>';
             });
             var debBodyEl = document.getElementById('ag-borrowers-admin-tbody');
@@ -8821,7 +9029,7 @@
             toggleAgentReportModal(true);
             renderAgentReportModalContent(currentAgentPortalBundle);
         }
-        function switchAgentTab(tab) {
+        function switchAgentTab(tab, suppressPush) {
             ['home', 'disburse', 'setor', 'report'].forEach(function (k) {
                 var pane = document.getElementById('agp-tab-' + k);
                 var btn = document.getElementById('agp-btn-' + k);
@@ -8834,6 +9042,9 @@
                     ? 'flex flex-col items-center justify-center py-1.5 rounded-xl bg-emerald-50 text-[#2d7d59] font-extrabold text-[10px] transition'
                     : 'flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-bold text-[10px] transition';
             });
+            var agPathMap = { home: '/Agen/Dashboard', disburse: '/Agen/Penyaluran', setor: '/Agen/Setoran', report: '/Agen/Rekap' };
+            syncCleanUrlPath(agPathMap[tab] || '/Agen/Dashboard', suppressPush);
+            updateMobileBottomNavVisibility();
         }
         function runAgentKtpAnomalyChecks(forceShow) {
             var box = document.getElementById('agp-ocr-warning-box');
@@ -9075,8 +9286,8 @@
             var locHref = (window.location && window.location.href) ? window.location.href.split('?')[0].split('#')[0] : '';
             var locHost = (window.location && window.location.hostname) ? window.location.hostname.toLowerCase() : '';
             var isGasSandbox = !locHost || locHost.indexOf('googleusercontent.com') > -1 || locHost.indexOf('script.google.com') > -1 || locHref.indexOf('userCodeAppPanel') > -1;
-            if (!isGasSandbox && /^https?:\/\//i.test(locHref)) {
-                return locHref;
+            if (!isGasSandbox && window.location && window.location.origin && /^https?:\/\//i.test(window.location.origin)) {
+                return window.location.origin.replace(/\/+$/, '') + '/';
             }
             var cfgUrl = (publicConfig && publicConfig.publicFrontendUrl) ? String(publicConfig.publicFrontendUrl).trim() : '';
             if (cfgUrl && cfgUrl.indexOf('googleusercontent.com') === -1 && cfgUrl.indexOf('userCodeAppPanel') === -1) {
@@ -9269,7 +9480,10 @@
             var shareInp = document.getElementById('agp-share-link-input');
             if (shareInp && a.agentId) {
                 var baseUrl = getPreferredAgentFormBaseUrl();
-                shareInp.value = baseUrl + '?agentForm=' + encodeURIComponent(a.agentId);
+                var isGasShare = (baseUrl.indexOf('script.google.com') > -1 || baseUrl.indexOf('googleusercontent.com') > -1);
+                shareInp.value = isGasShare
+                    ? (baseUrl + '?agentForm=' + encodeURIComponent(a.agentId))
+                    : (baseUrl + 'FormAgen/' + encodeURIComponent(a.agentId));
             }
             if (rp.financialReport) {
                 cachedAgentFinReport = rp.financialReport;
@@ -9921,13 +10135,15 @@
             if (currentUser) {
                 if (currentUser.role === 'Borrower') switchBorrowerTab('home');
                 else if (currentUser.role === 'Agen') loadAgentPortal();
-                else switchStaffTab('overview');
+                else switchStaffTab(getStaffRoleTier() === 'collector' ? 'collectors' : 'overview');
             } else {
                 document.getElementById('view-landing').classList.remove('hidden');
                 document.getElementById('view-borrower').classList.add('hidden');
                 document.getElementById('view-staff').classList.add('hidden');
                 var agView = document.getElementById('view-agent');
                 if (agView) agView.classList.add('hidden');
+                updateMobileBottomNavVisibility();
+                syncCleanUrlPath('/', false);
             }
         }
         var currentBanners = [];
@@ -10564,6 +10780,53 @@
                     .submitAgentPublicBorrowerForm(payload);
             }
         }
+        function resolveCleanPathIntent() {
+            try {
+                if (!canUseCleanPathRouting()) return null;
+                var rawPath = String(window.location.pathname || '/').replace(/\/+$/, '') || '/';
+                var lowPath = rawPath.toLowerCase();
+                var agMatch = rawPath.match(/^\/FormAgen\/([^\/?#]+)/i);
+                if (agMatch && agMatch[1]) {
+                    return { scope: 'agentForm', agentId: decodeURIComponent(agMatch[1]) };
+                }
+                var bMap = { '/beranda': 'home', '/ajukan': 'apply', '/tagihan': 'bill', '/akun': 'account' };
+                if (bMap[lowPath]) return { scope: 'borrower', tab: bMap[lowPath] };
+                var stMap = {
+                    '/dashboard': 'overview',
+                    '/pengajuan': 'applications',
+                    '/loans': 'loans',
+                    '/penagih': 'collectors',
+                    '/verifikasitransfer': 'payments',
+                    '/kerjasamaagen': 'agents',
+                    '/kelolasistem': 'settings'
+                };
+                if (stMap[lowPath]) return { scope: 'staff', tab: stMap[lowPath] };
+                var agPortalMap = {
+                    '/agen/dashboard': 'home',
+                    '/agen/penyaluran': 'disburse',
+                    '/agen/setoran': 'setor',
+                    '/agen/rekap': 'report'
+                };
+                if (agPortalMap[lowPath]) return { scope: 'agent', tab: agPortalMap[lowPath] };
+            } catch (e) { }
+            return null;
+        }
+        window.addEventListener('popstate', function () {
+            var intent = resolveCleanPathIntent();
+            if (intent && intent.scope === 'agentForm' && intent.agentId) {
+                initAgentPublicBorrowerView(intent.agentId);
+                return;
+            }
+            if (currentUser) {
+                if (currentUser.role === 'Borrower') {
+                    switchBorrowerTab((intent && intent.scope === 'borrower') ? intent.tab : 'home', true);
+                } else if (currentUser.role === 'Agen') {
+                    switchAgentTab((intent && intent.scope === 'agent') ? intent.tab : 'home', true);
+                } else {
+                    switchStaffTab((intent && intent.scope === 'staff') ? intent.tab : (getStaffRoleTier() === 'collector' ? 'collectors' : 'overview'), true);
+                }
+            }
+        });
         function initAgentPublicBorrowerView(agentIdParam) {
             agentPubActiveAgentId = (agentIdParam || '').trim();
             ['view-landing', 'view-borrower', 'view-staff', 'view-agent'].forEach(function (vid) {
@@ -10572,6 +10835,10 @@
             });
             var vForm = document.getElementById('view-agent-form');
             if (vForm) vForm.classList.remove('hidden');
+            updateMobileBottomNavVisibility();
+            if (agentPubActiveAgentId) {
+                syncCleanUrlPath('/FormAgen/' + encodeURIComponent(agentPubActiveAgentId), true);
+            }
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
                     .withSuccessHandler(function (res) {
@@ -10605,6 +10872,12 @@
                 agentFormParam = (urlParamsDom.get('agentForm') || window.__GAS_AGENT_FORM__ || '').trim();
             } catch (pe) {
                 if (window.__GAS_AGENT_FORM__) agentFormParam = String(window.__GAS_AGENT_FORM__).trim();
+            }
+            if (!agentFormParam) {
+                var pathIntent = resolveCleanPathIntent();
+                if (pathIntent && pathIntent.scope === 'agentForm' && pathIntent.agentId) {
+                    agentFormParam = pathIntent.agentId;
+                }
             }
             var vp = document.getElementById('vf-viewport');
             if (vp) {
