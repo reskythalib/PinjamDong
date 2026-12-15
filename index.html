@@ -1346,6 +1346,57 @@
                 Simpan Perubahan Data Agen </button>
         </div>
     </div>
+    <div id="modal-edit-agent-batch"
+        class="fixed inset-0 bg-slate-900/60 z-[55] flex items-center justify-center p-4 hidden backdrop-blur-sm">
+        <div
+            class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl space-y-4 relative border border-slate-100 text-xs">
+            <button type="button" onclick="toggleEditAgentBatchModal(false)"
+                class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-base">&#10005;</button>
+            <div>
+                <h3 class="text-base font-extrabold text-navy-dark flex items-center gap-2"><i
+                        class="fa-solid fa-pen-to-square text-purple-600"></i> Edit Penyaluran Modal Agen</h3>
+                <p id="edit-agbatch-subtitle" class="text-[11px] text-slate-500 mt-0.5">-</p>
+            </div>
+            <input type="hidden" id="edit-agbatch-id">
+            <input type="hidden" id="edit-agbatch-agentid">
+            <div class="grid grid-cols-2 gap-3">
+                <div><label class="block font-semibold text-slate-600 mb-1">Pokok Modal Disalurkan (Rp) *</label><input
+                        type="text" id="edit-agbatch-amount"
+                        oninput="formatRupiahInput(this); previewEditAgentBatchDue()"
+                        class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-extrabold outline-none">
+                </div>
+                <div><label class="block font-semibold text-slate-600 mb-1">Bunga Owner (%) *</label><input
+                        type="number" id="edit-agbatch-rate" step="0.5" min="0"
+                        oninput="previewEditAgentBatchDue()"
+                        class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none">
+                </div>
+                <div><label class="block font-semibold text-slate-600 mb-1">Tenor (Hari)</label><input
+                        type="number" id="edit-agbatch-tenor" min="1"
+                        class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none">
+                </div>
+                <div><label class="block font-semibold text-slate-600 mb-1">Tanggal JTP</label><input type="date"
+                        id="edit-agbatch-due"
+                        class="w-full bg-slate-50 p-2 rounded-xl border border-slate-200 font-semibold outline-none">
+                </div>
+            </div>
+            <div class="p-2.5 bg-purple-50 border border-purple-200 rounded-xl flex items-center justify-between text-[11px]">
+                <span class="text-purple-800 font-semibold">Total Wajib Setor ke Owner:</span>
+                <strong id="edit-agbatch-due-preview" class="text-purple-950 font-extrabold">Rp 0</strong>
+            </div>
+            <div><label class="block font-semibold text-slate-600 mb-1">Catatan Penyaluran</label><input type="text"
+                    id="edit-agbatch-notes"
+                    class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 outline-none">
+            </div>
+            <label class="flex items-center gap-2 text-[11px] font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" id="edit-agbatch-sync-plafond" checked class="w-4 h-4 accent-emerald-600 rounded">
+                <span>Sesuaikan selisih perubahan modal ke Plafond Utama Owner</span>
+            </label>
+            <button type="button" id="btn-save-edit-agent-batch" onclick="submitEditAgentBatchModal()"
+                class="w-full py-2.5 bg-purple-700 hover:bg-purple-800 text-white font-extrabold rounded-xl shadow transition">
+                Simpan Perubahan Penyaluran
+            </button>
+        </div>
+    </div>
     <div id="modal-topup-agent"
         class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
         <div
@@ -3353,7 +3404,7 @@
                             </div>
                             <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold text-[10px]">Akses: Owner &amp; Verifikator</span>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Modal dari Investor (Rp)</label>
                                 <input type="text" id="inv-calc-capital" value="1.000.000"
@@ -3361,17 +3412,12 @@
                                     class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-extrabold text-navy-dark outline-none focus:border-indigo-400">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Pengembalian ke Investor (Rp)</label>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Pengembalian ke Investor (Rp Manual)</label>
                                 <input type="text" id="inv-calc-return" value="1.150.000"
                                     oninput="formatRupiahInput(this); recalcInvestorSim('return')"
                                     class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-extrabold text-indigo-800 outline-none focus:border-indigo-400">
                             </div>
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Bunga Investor (% Otomatis)</label>
-                                <input type="number" id="inv-calc-inv-pct" value="15" step="0.1" min="0"
-                                    oninput="recalcInvestorSim('pct')"
-                                    class="w-full bg-indigo-50/70 p-2.5 rounded-xl border border-indigo-200 font-extrabold text-indigo-900 outline-none">
-                            </div>
+                            <input type="hidden" id="inv-calc-inv-pct" value="15">
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Bunga Penyaluran Debitur (%)</label>
                                 <input type="number" id="inv-calc-loan-pct" value="30" step="0.5" min="0"
@@ -3476,10 +3522,22 @@
                             <div class="lg:col-span-2 bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3 min-w-0">
                                 <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2.5">
                                     <h4 class="font-bold text-navy-dark text-sm">Daftar Catatan Loans Investor &amp; Profit Real Owner</h4>
-                                    <div class="relative w-full sm:w-56">
-                                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
-                                        <input type="text" id="inv-notes-search" oninput="renderInvestorNotesTable()" placeholder="Cari ID Loan, debitur, investor..."
-                                            class="w-full pl-7 pr-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] outline-none">
+                                    <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+                                        <div class="relative flex-1 sm:w-48">
+                                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
+                                            <input type="text" id="inv-notes-search" oninput="renderInvestorNotesTable()" placeholder="Cari ID Loan, debitur, investor..."
+                                                class="w-full pl-7 pr-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] outline-none">
+                                        </div>
+                                        <button type="button" onclick="printInvestorReportPdf()"
+                                            class="px-2.5 py-1.5 bg-navy-card hover:bg-navy-dark text-white font-bold rounded-xl text-[10px] inline-flex items-center gap-1 shrink-0 transition"
+                                            title="Cetak / Simpan Laporan PDF">
+                                            <i class="fa-solid fa-file-pdf"></i> Laporan PDF
+                                        </button>
+                                        <button type="button" onclick="exportInvestorReportExcel()"
+                                            class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-[10px] inline-flex items-center gap-1 shrink-0 transition"
+                                            title="Download Laporan Excel (CSV)">
+                                            <i class="fa-solid fa-file-excel"></i> Download Excel
+                                        </button>
                                     </div>
                                 </div>
                                 <div class="overflow-x-auto">
@@ -4291,7 +4349,7 @@
                 'deleteStaffUser', 'getBlacklistUsersList', 'searchDatabaseForBlacklist', 'manualBlacklistUser', 'whitelistBlacklistUser',
                 'getPromosList', 'savePromoCode', 'deletePromoCode', 'submitNewBanner', 'deleteBanner',
                 'updateSystemSettings', 'exportLoansAndHistoryCsv', 'getInvestorWorkspaceData',
-                'saveInvestorLoanNote', 'deleteInvestorLoanNote'
+                'saveInvestorLoanNote', 'deleteInvestorLoanNote', 'updateAgentFundBatch', 'deleteAgentFundBatch'
             ];
             function makeRunner(okCb, errCb) {
                 var runner = {
@@ -6003,7 +6061,7 @@
                     })
                     .withFailureHandler(function (err) {
                         btn.disabled = false;
-                        btn.innerHTML = 'SAYA MEMBACA, MENYETUJUI & SAHKAN PERJANJIAN';
+                        btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-1"></i> SETUJUI AKAD &amp; KIRIM PENGAJUAN KE ADMIN';
                         showToast('Gagal mengirim pengajuan ke server: ' + (err && err.message ? err.message : err), 'error');
                     })
                     .submitLoanApplication(payload);
@@ -6945,65 +7003,43 @@
                     if (step2) step2.className = 'p-2.5 bg-purple-100 text-purple-800 rounded-xl font-extrabold border border-purple-300';
                     if (step3) step3.className = 'p-2.5 bg-slate-100 text-slate-400 rounded-xl';
                     if (step4) step4.className = 'p-2.5 bg-slate-100 text-slate-400 rounded-xl';
-                    if (stepperText) stepperText.innerText = 'Owner memberikan penawaran rekomendasi plafon alternatif. Harap berikan konfirmasi persetujuan di atas.';
-                } else if (res.pendingApp.status === 'Verifikasi') {
-                    if (recBox) recBox.classList.add('hidden');
-                    if (pendingBox) {
-                        pendingBox.classList.remove('hidden');
-                        document.getElementById('b-pending-app-id').innerText = res.pendingApp.appId;
-                        document.getElementById('b-pending-amount').innerText = 'Rp ' + (res.pendingApp.amount || 1000000).toLocaleString('id-ID');
-                        document.getElementById('b-pending-bank').innerText = res.pendingApp.bankName + ' - ' + res.pendingApp.bankAccountNumber;
-                        document.getElementById('b-pending-status-badge').innerText = res.pendingApp.status;
-                    }
-                    if (step1) step1.className = 'p-2.5 bg-emerald-100 text-emerald-800 rounded-xl font-bold';
-                    if (step2) step2.className = 'p-2.5 bg-amber-100 text-amber-800 rounded-xl font-extrabold border border-amber-300';
-                    if (step3) step3.className = 'p-2.5 bg-slate-100 text-slate-400 rounded-xl';
-                    if (step4) step4.className = 'p-2.5 bg-slate-100 text-slate-400 rounded-xl';
-                    if (stepperText) stepperText.innerText = 'Pengajuan telah diverifikasi oleh staf verifikator. Menunggu persetujuan pencairan Owner.';
+                    if (stepperText) stepperText.innerText = 'Owner mengirimkan penawaran Rekomendasi Plafon untuk Anda konfirmasi.';
                 } else {
                     if (recBox) recBox.classList.add('hidden');
                     if (pendingBox) {
                         pendingBox.classList.remove('hidden');
-                        document.getElementById('b-pending-app-id').innerText = res.pendingApp.appId;
-                        document.getElementById('b-pending-amount').innerText = 'Rp ' + (res.pendingApp.amount || 1000000).toLocaleString('id-ID');
-                        document.getElementById('b-pending-bank').innerText = res.pendingApp.bankName + ' - ' + res.pendingApp.bankAccountNumber;
-                        document.getElementById('b-pending-status-badge').innerText = res.pendingApp.status;
+                        var pAppIdEl = document.getElementById('b-pending-app-id');
+                        var pStatusEl = document.getElementById('b-pending-status-badge');
+                        var pAmtEl = document.getElementById('b-pending-amount');
+                        var pBankEl = document.getElementById('b-pending-bank');
+                        if (pAppIdEl) pAppIdEl.innerText = res.pendingApp.appId || '-';
+                        if (pStatusEl) pStatusEl.innerText = res.pendingApp.status || 'Proses Persetujuan';
+                        if (pAmtEl) pAmtEl.innerText = 'Rp ' + (res.pendingApp.amount || 0).toLocaleString('id-ID');
+                        if (pBankEl) pBankEl.innerText = res.pendingApp.bankName || '-';
                     }
+                    var isDisetujui = res.pendingApp.status === 'Disetujui';
                     if (step1) step1.className = 'p-2.5 bg-emerald-100 text-emerald-800 rounded-xl font-bold';
-                    if (step2) step2.className = 'p-2.5 bg-slate-100 text-slate-400 rounded-xl';
-                    if (step3) step3.className = 'p-2.5 bg-slate-100 text-slate-400 rounded-xl';
+                    if (step2) step2.className = isDisetujui ? 'p-2.5 bg-emerald-100 text-emerald-800 rounded-xl font-bold' : 'p-2.5 bg-amber-100 text-amber-800 rounded-xl font-extrabold border border-amber-300';
+                    if (step3) step3.className = isDisetujui ? 'p-2.5 bg-amber-100 text-amber-800 rounded-xl font-extrabold border border-amber-300' : 'p-2.5 bg-slate-100 text-slate-400 rounded-xl';
                     if (step4) step4.className = 'p-2.5 bg-slate-100 text-slate-400 rounded-xl';
-                    if (stepperText) stepperText.innerText = 'Pengajuan pinjaman telah terkirim. Menunggu antrean pemeriksaan verifikasi.';
+                    if (stepperText) stepperText.innerText = isDisetujui ? 'Pengajuan disetujui! Dana dalam antrean pencairan ke rekening Anda.' : 'Pengajuan sedang dalam tahap verifikasi dan persetujuan.';
                 }
             } else {
                 if (cleanBox) cleanBox.classList.remove('hidden');
-                if (pendingBox) pendingBox.classList.add('hidden');
                 if (activeBox) activeBox.classList.add('hidden');
+                if (pendingBox) pendingBox.classList.add('hidden');
                 if (recBox) recBox.classList.add('hidden');
                 if (stepperBox) stepperBox.classList.add('hidden');
-                var tenorContainer = document.getElementById('loyalty-tenor-container');
-                if (res.loyaltyEligible && tenorContainer) {
-                    tenorContainer.classList.remove('hidden');
-                } else if (tenorContainer) {
-                    tenorContainer.classList.add('hidden');
-                }
-                if (res.rejectedApp && !res.activeLoan) {
-                    if (rejBox) {
+                if (rejBox) {
+                    if (res.rejectedApp && !res.activeLoan) {
                         rejBox.classList.remove('hidden');
                         document.getElementById('b-rejected-reason-text').innerText = res.rejectedApp.rejectionReason || 'Tidak memenuhi kualifikasi.';
+                    } else {
+                        rejBox.classList.add('hidden');
                     }
-                } else {
-                    if (rejBox) rejBox.classList.add('hidden');
                 }
             }
-            var currentRatePct = Math.round(((res.companyPaymentInfo && res.companyPaymentInfo.interestRate14Days) || res.interestRate14Days || 0.30) * 100) + '%';
-            var recapRateLabel = document.getElementById('bill-recap-rate-pct');
-            if (recapRateLabel) recapRateLabel.innerText = currentRatePct;
             if (recapBox) {
-                activeBorrowerPaymentCode = '';
-                currentBorrowerPayMethod = '';
-                var payCodeResEl = document.getElementById('bill-paycode-result');
-                if (payCodeResEl) payCodeResEl.classList.add('hidden');
                 switchPayMethod('');
                 var paidRowEl = document.getElementById('bill-recap-paid-row');
                 var paidValEl = document.getElementById('bill-recap-paid');
@@ -7672,23 +7708,17 @@
         }
         var investorWorkspaceCache = null;
         var investorLoansMap = {};
-        function recalcInvestorSim(mode) {
+        function recalcInvestorSim() {
             var capEl = document.getElementById('inv-calc-capital');
             var retEl = document.getElementById('inv-calc-return');
             var pctEl = document.getElementById('inv-calc-inv-pct');
             var loanPctEl = document.getElementById('inv-calc-loan-pct');
-            if (!capEl || !retEl || !pctEl || !loanPctEl) return;
+            if (!capEl || !retEl || !loanPctEl) return;
             var cap = parseFloat(String(capEl.value || '').replace(/[^0-9]/g, '')) || 0;
             var ret = parseFloat(String(retEl.value || '').replace(/[^0-9]/g, '')) || 0;
-            var invPct = parseFloat(pctEl.value) || 0;
+            var invPct = cap > 0 ? Math.round(((ret - cap) / cap) * 10000) / 100 : 0;
+            if (pctEl) pctEl.value = invPct;
             var loanPct = parseFloat(loanPctEl.value) || 0;
-            if (mode === 'pct' || mode === 'capital') {
-                ret = Math.round(cap * (1 + (invPct / 100)));
-                retEl.value = ret > 0 ? ret.toLocaleString('id-ID') : '0';
-            } else if (mode === 'return') {
-                invPct = cap > 0 ? Math.round(((ret - cap) / cap) * 10000) / 100 : 0;
-                pctEl.value = invPct;
-            }
             var loanDue = Math.round(cap * (1 + (loanPct / 100)));
             var ownProfit = loanDue - ret;
             var ownProfitPct = cap > 0 ? Math.round((ownProfit / cap) * 10000) / 100 : 0;
@@ -7709,13 +7739,117 @@
                 return;
             }
             if (typeof google !== 'undefined' && google.script && google.script.run) {
-                google.script.run.withSuccessHandler(function (res) {
-                    if (res && res.success) {
-                        investorWorkspaceCache = res;
-                        renderInvestorWorkspace(res);
-                    }
-                }).getInvestorWorkspaceData(currentUser ? currentUser.email : '');
+                google.script.run
+                    .withSuccessHandler(function (res) {
+                        if (res && res.success) {
+                            investorWorkspaceCache = res;
+                            renderInvestorWorkspace(res);
+                        } else {
+                            showToast((res && res.message) || 'Gagal memuat data investor.', 'error');
+                        }
+                    })
+                    .withFailureHandler(function (err) {
+                        showToast('Gagal memuat database Investor: ' + (err && err.message ? err.message : err), 'error');
+                    })
+                    .getInvestorWorkspaceData(currentUser ? currentUser.email : '');
             }
+        }
+        function getFilteredInvestorNotesForExport() {
+            var q = (document.getElementById('inv-notes-search') ? document.getElementById('inv-notes-search').value : '').trim().toLowerCase();
+            return ((investorWorkspaceCache && investorWorkspaceCache.notes) || []).filter(function (n) {
+                if (!q) return true;
+                var hay = ((n.noteId || '') + ' ' + (n.loanId || '') + ' ' + (n.borrowerName || '') + ' ' + (n.investorName || '') + ' ' + (n.notes || '')).toLowerCase();
+                return hay.indexOf(q) > -1;
+            });
+        }
+        function exportInvestorReportExcel() {
+            if (getStaffRoleTier() !== 'owner') return;
+            var rows = getFilteredInvestorNotesForExport();
+            if (rows.length === 0) {
+                showToast('Belum ada catatan Loan Investor untuk diunduh.', 'warning');
+                return;
+            }
+            var esc = function (v) { return '"' + String(v === undefined || v === null ? '' : v).replace(/"/g, '""') + '"'; };
+            var lines = ['No,ID Catatan,ID Loan,Nama Debitur,Pokok Loan,Bunga Loan (%),Total Tagihan Loan,Nama Investor,Modal Investor,Modal Tambahan Owner,Pengembalian Investor,Bunga Investor (%),Keuntungan Real Owner,Margin Profit Owner (%),Catatan,Tanggal'];
+            var totPrinc = 0, totDue = 0, totICap = 0, totOwnAdd = 0, totIRet = 0, totProfit = 0;
+            rows.forEach(function (n, idx) {
+                totPrinc += (n.loanPrincipal || 0);
+                totDue += (n.loanTotalDue || 0);
+                totICap += (n.investorCapital || 0);
+                totOwnAdd += (n.ownerAdditionalCapital || 0);
+                totIRet += (n.investorReturnAmount || 0);
+                totProfit += (n.ownerNetProfit || 0);
+                lines.push([
+                    idx + 1, n.noteId, n.loanId, n.borrowerName, n.loanPrincipal || 0, n.loanInterestPct || 0,
+                    n.loanTotalDue || 0, n.investorName, n.investorCapital || 0, n.ownerAdditionalCapital || 0,
+                    n.investorReturnAmount || 0, n.investorReturnPct || 0, n.ownerNetProfit || 0, n.ownerNetProfitPct || 0,
+                    n.notes || '', n.createdAt || ''
+                ].map(esc).join(','));
+            });
+            var avgInvPct = totICap > 0 ? Math.round(((totIRet - totICap) / totICap) * 10000) / 100 : 0;
+            var avgOwnPct = totPrinc > 0 ? Math.round((totProfit / totPrinc) * 10000) / 100 : 0;
+            lines.push([
+                'TOTAL', rows.length + ' Catatan', '', '', totPrinc, '', totDue, '', totICap, totOwnAdd,
+                totIRet, avgInvPct, totProfit, avgOwnPct, '', ''
+            ].map(esc).join(','));
+            var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'Laporan_Catatan_Investor_PinjamDong.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('Laporan Excel (CSV) Investor berhasil diunduh.', 'success');
+        }
+        function printInvestorReportPdf() {
+            if (getStaffRoleTier() !== 'owner') return;
+            var rows = getFilteredInvestorNotesForExport();
+            if (rows.length === 0) {
+                showToast('Belum ada catatan Loan Investor untuk dicetak PDF.', 'warning');
+                return;
+            }
+            var companyName = (publicConfig && publicConfig.companyName) || 'PT Pinjam Dong Solusi Teknologi';
+            var companyAddr = (publicConfig && publicConfig.companyAddress) || 'Jl. Data Tomelo, Desa Bunggalo, Kec. Talaga Jaya Kab. Gorontalo';
+            var ownerName = (publicConfig && publicConfig.ownerName) || 'Fanesa Basir, S.E.';
+            var totICap = 0, totIRet = 0, totLoanDue = 0, totOwnAdd = 0, totProfit = 0, totPrinc = 0;
+            var trHtml = rows.map(function (n, idx) {
+                totICap += (n.investorCapital || 0);
+                totIRet += (n.investorReturnAmount || 0);
+                totLoanDue += (n.loanTotalDue || 0);
+                totOwnAdd += (n.ownerAdditionalCapital || 0);
+                totProfit += (n.ownerNetProfit || 0);
+                totPrinc += (n.loanPrincipal || 0);
+                var profTxt = (n.ownerNetProfit < 0 ? '-Rp ' : 'Rp ') + Math.abs(n.ownerNetProfit || 0).toLocaleString('id-ID');
+                return '<tr>' +
+                    '<td style="padding:6px;border:1px solid #cbd5e1;text-align:center;">' + (idx + 1) + '</td>' +
+                    '<td style="padding:6px;border:1px solid #cbd5e1;"><strong>' + n.loanId + '</strong><br><span style="font-size:10px;color:#475569;">' + n.borrowerName + '</span><br><span style="font-size:9px;color:#64748b;">Pokok Rp ' + (n.loanPrincipal || 0).toLocaleString('id-ID') + ' → Tagihan Rp ' + (n.loanTotalDue || 0).toLocaleString('id-ID') + '</span></td>' +
+                    '<td style="padding:6px;border:1px solid #cbd5e1;"><strong>' + n.investorName + '</strong><br><span style="font-size:10px;">Modal: Rp ' + (n.investorCapital || 0).toLocaleString('id-ID') + '</span>' + (n.ownerAdditionalCapital > 0 ? ('<br><span style="font-size:9px;color:#b45309;">+Owner: Rp ' + n.ownerAdditionalCapital.toLocaleString('id-ID') + '</span>') : '') + '</td>' +
+                    '<td style="padding:6px;border:1px solid #cbd5e1;text-align:right;"><strong>Rp ' + (n.investorReturnAmount || 0).toLocaleString('id-ID') + '</strong><br><span style="font-size:10px;color:#4338ca;">(' + (n.investorReturnPct || 0) + '%)</span></td>' +
+                    '<td style="padding:6px;border:1px solid #cbd5e1;text-align:right;color:' + (n.ownerNetProfit >= 0 ? '#047857' : '#be123c') + ';"><strong>' + profTxt + '</strong><br><span style="font-size:10px;">(' + (n.ownerNetProfitPct || 0) + '%)</span></td>' +
+                    '<td style="padding:6px;border:1px solid #cbd5e1;font-size:10px;">' + (n.notes || '-') + '<br><span style="color:#64748b;font-size:9px;">' + (n.createdAt || '') + '</span></td>' +
+                    '</tr>';
+            }).join('');
+            var avgInv = totICap > 0 ? Math.round(((totIRet - totICap) / totICap) * 10000) / 100 : 0;
+            var avgOwn = totPrinc > 0 ? Math.round((totProfit / totPrinc) * 10000) / 100 : 0;
+            var html = '<div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:11px;color:#0f172a;padding:12px;">' +
+                '<div style="border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;">' +
+                '<div><div style="font-size:14px;font-weight:900;">' + companyName.toUpperCase() + '</div>' +
+                '<div style="font-size:9px;color:#475569;">' + companyAddr + '</div>' +
+                '<h2 style="font-size:15px;font-weight:900;margin:6px 0 0 0;">LAPORAN CATATAN DANA INVESTOR &amp; PROFIT REAL OWNER</h2></div>' +
+                '<div style="text-align:right;font-size:9.5px;color:#475569;"><div>Owner: <strong>' + ownerName + '</strong></div><div>Dicetak: ' + new Date().toLocaleString('id-ID') + '</div></div></div>' +
+                '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;">' +
+                '<div style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;"><div style="font-size:9px;color:#64748b;">TOTAL MODAL INVESTOR</div><div style="font-size:13px;font-weight:900;">Rp ' + totICap.toLocaleString('id-ID') + '</div></div>' +
+                '<div style="padding:8px;border:1px solid #c7d2fe;border-radius:8px;background:#eef2ff;"><div style="font-size:9px;color:#4338ca;">KEMBALI KE INVESTOR</div><div style="font-size:13px;font-weight:900;color:#312e81;">Rp ' + totIRet.toLocaleString('id-ID') + ' (' + avgInv + '%)</div></div>' +
+                '<div style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;"><div style="font-size:9px;color:#64748b;">TOTAL TAGIHAN LOANS</div><div style="font-size:13px;font-weight:900;">Rp ' + totLoanDue.toLocaleString('id-ID') + '</div><div style="font-size:9px;color:#64748b;">+Modal Owner: Rp ' + totOwnAdd.toLocaleString('id-ID') + '</div></div>' +
+                '<div style="padding:8px;border:1px solid #a7f3d0;border-radius:8px;background:#ecfdf5;"><div style="font-size:9px;color:#047857;">PROFIT REAL BERSIH OWNER</div><div style="font-size:13px;font-weight:900;color:#065f46;">' + (totProfit < 0 ? '-Rp ' : 'Rp ') + Math.abs(totProfit).toLocaleString('id-ID') + ' (' + avgOwn + '%)</div></div>' +
+                '</div>' +
+                '<table style="width:100%;border-collapse:collapse;font-size:10.5px;">' +
+                '<thead><tr style="background:#f1f5f9;color:#0f172a;"><th style="padding:6px;border:1px solid #cbd5e1;">No</th><th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Loan &amp; Debitur</th><th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Investor &amp; Modal</th><th style="padding:6px;border:1px solid #cbd5e1;text-align:right;">Pengembalian Investor</th><th style="padding:6px;border:1px solid #cbd5e1;text-align:right;">Profit Real Owner</th><th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Catatan</th></tr></thead>' +
+                '<tbody>' + trHtml + '</tbody></table></div>';
+            var wrapPrintEl = document.createElement('div');
+            wrapPrintEl.innerHTML = html;
+            openAndPrintHtml('Laporan Catatan Investor - Pinjam Dong', wrapPrintEl);
         }
         function renderInvestorWorkspace(res) {
             if (!res) return;
@@ -9228,13 +9362,18 @@
                     ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">Lunas ✓</span>'
                     : '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">Aktif Berjalan</span>';
                 var agOwner = findCachedAgent(t.agentId);
+                var isOwnerMutAct = (typeof getStaffRoleTier === 'function' && getStaffRoleTier() === 'owner');
+                var mutOwnerActs = isOwnerMutAct
+                    ? '<button type="button" onclick="openEditAgentBatchModal(\'' + t.txId + '\')" class="px-2 py-1 bg-amber-100 hover:bg-amber-200 text-amber-800 rounded text-[10px] font-bold">Edit</button>' +
+                      '<button type="button" onclick="deleteAgentBatchConfirm(\'' + t.txId + '\', \'' + t.agentId + '\')" class="px-2 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded text-[10px] font-bold" title="Hapus Penyaluran Modal">&#128465;</button>'
+                    : '';
                 mutHtml += '<tr class="hover:bg-slate-50">' +
                     '<td class="p-2 font-mono text-[10px]" data-label="Tahap / ID & JTP"><span class="inline-block px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 font-sans font-extrabold text-[9px] mb-0.5">Penyaluran ke-' + bInf.batchNo + '</span><strong class="block text-navy-dark">' + t.txId + '</strong><span class="block text-slate-400">' + (t.createdAt || '') + '</span><span class="block text-amber-700 font-bold">JTP: ' + (t.dueDate || '-') + ' (' + (t.tenorDays || 14) + ' Hr • ' + (t.ownerRatePct || 30) + '%)</span></td>' +
                     '<td class="p-2" data-label="Agen"><div class="flex items-center gap-2">' + renderAvatarThumb(agOwner ? agOwner.photoUrl : '', t.borrowerName) + '<div><strong>' + t.borrowerName + '</strong><span class="block text-[10px] text-slate-400">' + t.agentId + '</span></div></div></td>' +
                     '<td class="p-2" data-label="Modal & Kewajiban">Pokok: <strong>Rp ' + (t.principalAmount || 0).toLocaleString('id-ID') + '</strong><span class="block text-[10px] text-purple-700 font-bold">Wajib Setor (' + (t.ownerRatePct || 30) + '%): Rp ' + ownerDue.toLocaleString('id-ID') + '</span></td>' +
                     '<td class="p-2" data-label="Progres Setor"><span class="block text-[10px] text-emerald-700 font-bold">Disetor: Rp ' + paidBatch.toLocaleString('id-ID') + '</span><span class="block text-[10px] text-rose-700 font-bold">Sisa: Rp ' + remBatch.toLocaleString('id-ID') + '</span></td>' +
                     '<td class="p-2 text-right" data-label="Akad & Status"><div class="flex flex-wrap justify-end items-center gap-1">' + stBadge +
-                    '<button type="button" onclick="openOwnerAgentReportModal(\'' + t.agentId + '\', \'' + t.txId + '\')" class="px-2 py-1 bg-navy-card hover:bg-navy-dark text-white rounded text-[10px] font-bold">Lihat Akad</button></div></td></tr>';
+                    '<button type="button" onclick="openOwnerAgentReportModal(\'' + t.agentId + '\', \'' + t.txId + '\')" class="px-2 py-1 bg-navy-card hover:bg-navy-dark text-white rounded text-[10px] font-bold">Lihat Akad</button>' + mutOwnerActs + '</div></td></tr>';
             });
             document.getElementById('ag-tx-tbody').innerHTML = mutHtml || '<tr><td colspan="5" class="p-4 text-center text-slate-400 italic">Belum ada mutasi penyaluran modal ke agen.</td></tr>';
             renderPaginationBar('agmut-pagination-bar', agmutPageState, 'agmut');
@@ -9656,6 +9795,111 @@
                 .updateAgentTransaction(payload, currentUser ? currentUser.email : 'Admin');
             }
         }
+        function toggleEditAgentBatchModal(show) {
+            var el = document.getElementById('modal-edit-agent-batch');
+            if (el) el.classList.toggle('hidden', !show);
+        }
+        function previewEditAgentBatchDue() {
+            var amt = parseFloat((document.getElementById('edit-agbatch-amount') ? document.getElementById('edit-agbatch-amount').value : '').replace(/[^0-9]/g, '')) || 0;
+            var rate = parseFloat(document.getElementById('edit-agbatch-rate') ? document.getElementById('edit-agbatch-rate').value : '') || 0;
+            var due = Math.round(amt * (1 + (rate / 100)));
+            var el = document.getElementById('edit-agbatch-due-preview');
+            if (el) el.innerText = 'Rp ' + due.toLocaleString('id-ID');
+        }
+        function openEditAgentBatchModal(batchId) {
+            var tx = (liveAgentTxsCacheList || []).find(function (t) { return t.txId === batchId && t.txType === 'ModalMasuk'; });
+            var agentId = tx ? tx.agentId : '';
+            var agentName = tx ? (tx.borrowerName || '') : '';
+            var principal = tx ? (tx.principalAmount || 0) : 0;
+            var ratePct = tx ? (tx.ownerRatePct !== undefined ? tx.ownerRatePct : 30) : 30;
+            var tenorDays = tx ? (tx.tenorDays || 14) : 14;
+            var dueDate = tx ? (tx.dueDate || '') : '';
+            var notes = tx ? (tx.notes || '') : '';
+            if (!tx && activeAgentReportModalBundle && activeAgentReportModalBundle.report && activeAgentReportModalBundle.report.fundBatches) {
+                var b = activeAgentReportModalBundle.report.fundBatches.find(function (item) { return item.batchId === batchId; });
+                if (b) {
+                    tx = b;
+                    agentId = activeAgentReportModalBundle.agent ? activeAgentReportModalBundle.agent.agentId : '';
+                    agentName = activeAgentReportModalBundle.agent ? activeAgentReportModalBundle.agent.fullName : '';
+                    principal = b.principalAllocated || 0;
+                    ratePct = b.ownerRatePct !== undefined ? b.ownerRatePct : 30;
+                    tenorDays = b.tenorDays || 14;
+                    dueDate = b.dueDate || '';
+                    notes = b.notes || '';
+                }
+            }
+            if (!tx) { showToast('Data penyaluran modal tidak ditemukan di cache.', 'error'); return; }
+            var agInfo = findCachedAgent(agentId);
+            if (!agentName && agInfo) agentName = agInfo.fullName || '';
+            document.getElementById('edit-agbatch-id').value = batchId;
+            document.getElementById('edit-agbatch-agentid').value = agentId;
+            document.getElementById('edit-agbatch-subtitle').innerText = 'ID: ' + batchId + (agentName ? (' • ' + agentName + ' (' + agentId + ')') : '');
+            document.getElementById('edit-agbatch-amount').value = Number(principal || 0).toLocaleString('id-ID');
+            document.getElementById('edit-agbatch-rate').value = ratePct;
+            document.getElementById('edit-agbatch-tenor').value = tenorDays;
+            document.getElementById('edit-agbatch-due').value = indoToInputDate(dueDate);
+            document.getElementById('edit-agbatch-notes').value = notes;
+            var syncCb = document.getElementById('edit-agbatch-sync-plafond');
+            if (syncCb) syncCb.checked = true;
+            previewEditAgentBatchDue();
+            toggleEditAgentBatchModal(true);
+        }
+        function submitEditAgentBatchModal() {
+            var btn = document.getElementById('btn-save-edit-agent-batch');
+            var batchId = document.getElementById('edit-agbatch-id').value;
+            var agentId = document.getElementById('edit-agbatch-agentid').value;
+            var payload = {
+                batchId: batchId,
+                principalAmount: document.getElementById('edit-agbatch-amount').value.replace(/[^0-9]/g, ''),
+                ownerRatePct: document.getElementById('edit-agbatch-rate').value,
+                tenorDays: document.getElementById('edit-agbatch-tenor').value,
+                dueDate: document.getElementById('edit-agbatch-due').value,
+                notes: document.getElementById('edit-agbatch-notes').value.trim(),
+                syncPlafond: document.getElementById('edit-agbatch-sync-plafond') ? document.getElementById('edit-agbatch-sync-plafond').checked : true
+            };
+            btn.disabled = true; btn.innerText = 'Menyimpan...';
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run.withSuccessHandler(function (res) {
+                    btn.disabled = false; btn.innerText = 'Simpan Perubahan Penyaluran';
+                    showToast(res.message, res.success ? 'success' : 'error');
+                    if (res.success) {
+                        toggleEditAgentBatchModal(false);
+                        staffCache.agents = null;
+                        loadAgentsOverviewData(true);
+                        var repModal = document.getElementById('modal-agent-report');
+                        if (repModal && !repModal.classList.contains('hidden') && agentId) {
+                            openOwnerAgentReportModal(agentId, batchId);
+                        }
+                    }
+                })
+                .withFailureHandler(function (err) {
+                    btn.disabled = false; btn.innerText = 'Simpan Perubahan Penyaluran';
+                    showToast('Gagal menyimpan perubahan penyaluran: ' + (err && err.message ? err.message : err), 'error');
+                })
+                .updateAgentFundBatch(payload, currentUser ? currentUser.email : 'Owner');
+            }
+        }
+        function deleteAgentBatchConfirm(batchId, agentId) {
+            showNiceConfirm('Hapus penyaluran modal ' + batchId + '? Jika masih terhubung dengan data debitur/setoran aktif, penghapusan akan dicegah. Plafond Owner & saldo Agen akan otomatis disesuaikan.', function () {
+                if (typeof google !== 'undefined' && google.script && google.script.run) {
+                    google.script.run.withSuccessHandler(function (res) {
+                        showToast(res.message, res.success ? 'success' : 'error');
+                        if (res.success) {
+                            staffCache.agents = null;
+                            loadAgentsOverviewData(true);
+                            var repModal = document.getElementById('modal-agent-report');
+                            if (repModal && !repModal.classList.contains('hidden') && agentId) {
+                                openOwnerAgentReportModal(agentId);
+                            }
+                        }
+                    })
+                    .withFailureHandler(function (err) {
+                        showToast('Gagal menghapus penyaluran: ' + (err && err.message ? err.message : err), 'error');
+                    })
+                    .deleteAgentFundBatch(batchId, true, currentUser ? currentUser.email : 'Owner');
+                }
+            }, { title: 'Hapus Penyaluran Modal Agen', okText: 'Ya, Hapus Penyaluran' });
+        }
         function deleteAgentTxConfirm(txId, isFromAdmin) {
             showNiceConfirm('Hapus data debitur agen ' + txId + '? Sisa modal agen akan otomatis disesuaikan ulang.', function () {
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
@@ -9737,9 +9981,15 @@
                 if (fBatches.length === 0) {
                     bListEl.innerHTML = '<p class="text-slate-400 italic col-span-full">Belum ada rincian penyaluran tahap.</p>';
                 } else {
+                    var isOwnerBatchCard = (typeof getStaffRoleTier === 'function' && getStaffRoleTier() === 'owner');
+                    var repAgentId = (res.agent && res.agent.agentId) ? res.agent.agentId : '';
                     bListEl.innerHTML = fBatches.slice().reverse().map(function (b) {
                         var rem = b.remainingOwnerDue || 0;
                         var isLunas = rem <= 0;
+                        var ownerCardBtns = isOwnerBatchCard
+                            ? '<button type="button" onclick="openEditAgentBatchModal(\'' + b.batchId + '\')" class="px-2 py-1 bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold rounded-lg text-[10px]">Edit</button>' +
+                              '<button type="button" onclick="deleteAgentBatchConfirm(\'' + b.batchId + '\', \'' + repAgentId + '\')" class="px-2 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold rounded-lg text-[10px]" title="Hapus Penyaluran">Hapus</button>'
+                            : '';
                         return '<div id="ag-rep-batch-card-' + b.batchId + '" class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-1.5">' +
                             '<div class="flex items-center justify-between gap-2"><span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 font-extrabold text-[10px]">Salurkan ke-' + (b.batchNo || 1) + ' • ' + b.batchId + '</span><span class="px-2 py-0.5 rounded text-[9px] font-bold ' + (isLunas ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800') + '">' + (isLunas ? 'Lunas ✓' : 'Aktif') + '</span></div>' +
                             '<div class="grid grid-cols-2 gap-1.5 text-[10px]">' +
@@ -9748,7 +9998,7 @@
                             '<div><span class="text-slate-400 block">Sudah Disetor</span><strong class="text-emerald-700">Rp ' + (b.repaidVerified || 0).toLocaleString('id-ID') + '</strong></div>' +
                             '<div><span class="text-slate-400 block">Sisa Kewajiban / JTP</span><strong class="text-rose-700">Rp ' + rem.toLocaleString('id-ID') + ' (' + (b.dueDate || '-') + ')</strong></div>' +
                             '</div>' +
-                            '<div class="pt-1 flex justify-end"><button type="button" onclick="selectAgentReportBatchContract(\'' + b.batchId + '\')" class="px-2.5 py-1 bg-navy-card hover:bg-navy-dark text-white font-bold rounded-lg text-[10px]"><i class="fa-solid fa-file-contract mr-1"></i>Lihat Akad Ke-' + (b.batchNo || 1) + '</button></div>' +
+                            '<div class="pt-1 flex flex-wrap justify-end gap-1.5">' + ownerCardBtns + '<button type="button" onclick="selectAgentReportBatchContract(\'' + b.batchId + '\')" class="px-2.5 py-1 bg-navy-card hover:bg-navy-dark text-white font-bold rounded-lg text-[10px]"><i class="fa-solid fa-file-contract mr-1"></i>Lihat Akad Ke-' + (b.batchNo || 1) + '</button></div>' +
                             '</div>';
                     }).join('');
                 }
