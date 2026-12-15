@@ -5169,11 +5169,25 @@
         var isPanning = false;
         var panStartX = 0;
         var panStartY = 0;
+        function normalizeClientPhotoUrl(url) {
+            var u = String(url || '').trim();
+            if (!u) return '';
+            if (u.indexOf('data:image') === 0) return u;
+            var m = u.match(/\/d\/([a-zA-Z0-9_-]{15,})/) || u.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+            if (m && m[1] && (u.indexOf('drive.google.com') > -1 || u.indexOf('docs.google.com') > -1)) {
+                return 'https://lh3.googleusercontent.com/d/' + m[1];
+            }
+            return u;
+        }
         function renderAvatarThumb(photoUrl, fullName) {
             var initials = (fullName || 'U').trim().substring(0, 2).toUpperCase();
-            if (photoUrl) {
-                var safeUrl = photoUrl.replace(/'/g, "\\'");
-                return '<img src="' + photoUrl + '" alt="Foto ' + (fullName || '') + '" onclick="previewImageModal(\'' + safeUrl + '\')" class="w-9 h-9 rounded-full object-cover border border-slate-200 cursor-pointer shrink-0 bg-slate-100" title="Klik untuk perbesar foto">';
+            var normUrl = normalizeClientPhotoUrl(photoUrl);
+            if (normUrl) {
+                var safeUrl = normUrl.replace(/'/g, "\\'");
+                return '<div class="w-9 h-9 rounded-full shrink-0 relative overflow-hidden border border-slate-200 bg-slate-100">' +
+                    '<img src="' + normUrl + '" alt="Foto ' + (fullName || '') + '" onclick="previewImageModal(\'' + safeUrl + '\')" onerror="this.style.display=\'none\'; if(this.nextElementSibling) this.nextElementSibling.classList.remove(\'hidden\');" class="w-full h-full object-cover cursor-pointer" title="Klik untuk perbesar foto">' +
+                    '<div class="hidden w-full h-full bg-slate-200 text-slate-600 font-extrabold text-[11px] flex items-center justify-center">' + initials + '</div>' +
+                    '</div>';
             }
             return '<div class="w-9 h-9 rounded-full bg-slate-200 text-slate-600 font-extrabold text-[11px] flex items-center justify-center shrink-0">' + initials + '</div>';
         }
@@ -5544,8 +5558,9 @@
             }
         }
         function previewImageModal(url) {
-            if (!url) return;
-            document.getElementById('preview-image-element').src = url;
+            var norm = normalizeClientPhotoUrl(url);
+            if (!norm) return;
+            document.getElementById('preview-image-element').src = norm;
             document.getElementById('modal-preview-image').classList.remove('hidden');
         }
         function toggleAuthModal(show) { document.getElementById('modal-auth').classList.toggle('hidden', !show); }
@@ -6905,9 +6920,9 @@
                 resetZoomFileModal();
                 if (img && activeViewFileTarget) {
                     if (tab === 'ktp') {
-                        img.src = activeViewFileTarget.ktpPeminjam || 'https://via.placeholder.com/600x380?text=Foto+KTP+Tidak+Tersedia';
+                        img.src = normalizeClientPhotoUrl(activeViewFileTarget.ktpPeminjam) || 'https://via.placeholder.com/600x380?text=Foto+KTP+Tidak+Tersedia';
                     } else if (tab === 'selfie') {
-                        img.src = activeViewFileTarget.selfiePeminjam || 'https://via.placeholder.com/600x380?text=Foto+Selfie+Tidak+Tersedia';
+                        img.src = normalizeClientPhotoUrl(activeViewFileTarget.selfiePeminjam) || 'https://via.placeholder.com/600x380?text=Foto+Selfie+Tidak+Tersedia';
                     }
                 }
             }
@@ -9076,8 +9091,11 @@
                     listEl.innerHTML = '<p class="col-span-full text-center text-slate-400 italic py-4">Belum ada riwayat penyaluran dana untuk Investor ini.</p>';
                 } else {
                     listEl.innerHTML = batches.map(function (b) {
+                        var bBerkasClick = (b.targetType === 'Agen')
+                            ? ('toggleOwnerInvestorReportModal(false); openOwnerAgentReportModal(\'' + (b.targetAgentId || b.loanId) + '\', \'' + b.loanId + '\')')
+                            : ('toggleOwnerInvestorReportModal(false); openViewFilesModal(\'' + (b.targetAppId || b.loanId) + '\', \'selfie\')');
                         var ctrl = isOwner
-                            ? '<div class="flex gap-1.5 pt-2 border-t border-slate-100 mt-2"><button type="button" onclick="toggleOwnerInvestorReportModal(false); openInvestorContractModal(\'' + b.noteId + '\')" class="px-2 py-1 bg-indigo-50 text-indigo-800 rounded font-bold text-[10px]">Akad</button><button type="button" onclick="toggleOwnerInvestorReportModal(false); editInvestorNoteItem(\'' + b.noteId + '\')" class="px-2 py-1 bg-amber-50 text-amber-800 rounded font-bold text-[10px]">Edit Tahap</button><button type="button" onclick="toggleOwnerInvestorReportModal(false); deleteInvestorNoteItem(\'' + b.noteId + '\')" class="px-2 py-1 bg-rose-50 text-rose-700 rounded font-bold text-[10px]">Hapus</button></div>'
+                            ? '<div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100 mt-2"><button type="button" onclick="' + bBerkasClick + '" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-navy-dark rounded font-bold text-[10px]"><i class="fa-solid fa-folder-open mr-0.5"></i>Berkas</button><button type="button" onclick="toggleOwnerInvestorReportModal(false); openInvestorContractModal(\'' + b.noteId + '\')" class="px-2 py-1 bg-indigo-50 text-indigo-800 rounded font-bold text-[10px]">Akad</button><button type="button" onclick="toggleOwnerInvestorReportModal(false); editInvestorNoteItem(\'' + b.noteId + '\')" class="px-2 py-1 bg-amber-50 text-amber-800 rounded font-bold text-[10px]">Edit Tahap</button><button type="button" onclick="toggleOwnerInvestorReportModal(false); deleteInvestorNoteItem(\'' + b.noteId + '\')" class="px-2 py-1 bg-rose-50 text-rose-700 rounded font-bold text-[10px]">Hapus</button></div>'
                             : '<div class="pt-2 border-t border-slate-100 mt-2"><span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[10px] font-bold">Read-Only</span></div>';
                         return '<div class="p-3.5 rounded-2xl border border-slate-200 bg-white space-y-1 shadow-xs">' +
                             '<div class="flex items-center justify-between"><span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-[10px]">Penyaluran Ke-' + (b.batchNo || 1) + '</span><span class="font-mono text-[10px] text-slate-400">' + b.noteId + '</span></div>' +
@@ -9105,12 +9123,29 @@
                 infoEl.classList.remove('hidden');
                 var avatarHtml = renderAvatarThumb(loan.photoUrl, loan.borrowerName);
                 var stColor = loan.status === 'Lunas' ? 'bg-emerald-100 text-emerald-800' : (loan.status === 'Terlambat' ? 'bg-rose-100 text-rose-800' : 'bg-sky-100 text-sky-800');
-                infoEl.innerHTML = '<div class="flex items-center gap-2.5">' + avatarHtml +
+                var ownerImgCtrl = '';
+                if (getStaffRoleTier() === 'owner') {
+                    if (loan.targetType === 'Agen') {
+                        ownerImgCtrl = '<div class="flex flex-wrap gap-1 mt-1.5">' +
+                            '<button type="button" onclick="openOwnerAgentReportModal(\'' + (loan.agentId || loan.loanId) + '\', \'' + loan.loanId + '\')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-navy-dark font-bold rounded-lg text-[10px]"><i class="fa-solid fa-folder-open mr-1"></i>Profil &amp; Foto Agen</button>' +
+                            '</div>';
+                    } else {
+                        var safeSelfie = normalizeClientPhotoUrl(loan.selfieUrl || '').replace(/'/g, "\\'");
+                        var safeKtp = normalizeClientPhotoUrl(loan.ktpUrl || '').replace(/'/g, "\\'");
+                        ownerImgCtrl = '<div class="flex flex-wrap gap-1 mt-1.5">' +
+                            '<button type="button" onclick="openViewFilesModal(\'' + (loan.appId || loan.loanId) + '\', \'selfie\')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-navy-dark font-bold rounded-lg text-[10px]"><i class="fa-solid fa-folder-open mr-1"></i>Lihat Berkas (KTP/Selfie/Akad)</button>' +
+                            (safeSelfie ? ('<button type="button" onclick="previewImageModal(\'' + safeSelfie + '\')" class="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold rounded-lg text-[10px]"><i class="fa-solid fa-image mr-0.5"></i>Selfie</button>') : '') +
+                            (safeKtp ? ('<button type="button" onclick="previewImageModal(\'' + safeKtp + '\')" class="px-2 py-1 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-bold rounded-lg text-[10px]"><i class="fa-solid fa-id-card mr-0.5"></i>KTP</button>') : '') +
+                            '</div>';
+                    }
+                }
+                infoEl.innerHTML = '<div class="flex items-start gap-2.5">' + avatarHtml +
                     '<div class="min-w-0 flex-1">' +
                         '<div class="flex items-center gap-1.5 flex-wrap"><strong class="text-navy-dark">' + loan.borrowerName + '</strong><span class="px-1.5 py-0.5 rounded text-[9px] font-bold ' + stColor + '">' + (loan.status || 'Aktif') + '</span></div>' +
                         '<div class="text-[10px] text-slate-500 font-mono">NIK: ' + (loan.nik || '-') + ' • WA: ' + (normalizeIndoPhoneDisplay(loan.phone || '') || '-') + '</div>' +
                         '<div class="text-[10px] text-slate-600">Cair: <b>' + (loan.disbursedDate || '-') + '</b> • JTP: <b class="text-amber-700">' + (loan.dueDate || '-') + '</b></div>' +
                         '<div class="text-[10px]">Pokok: <b>Rp ' + (loan.principal || 0).toLocaleString('id-ID') + '</b> • Bunga: <b>' + (loan.interestPct || 0) + '%</b> • Tagihan: <b class="text-navy-dark">Rp ' + (loan.totalLoan || 0).toLocaleString('id-ID') + '</b></div>' +
+                        ownerImgCtrl +
                     '</div></div>';
             }
             if (capInp && (!capInp.value || !document.getElementById('inv-note-edit-id').value)) {
@@ -9263,12 +9298,16 @@
                 var profitTd = isOwner
                     ? '<td class="p-2.5" data-label="Profit Real Owner"><strong class="' + pCls + ' block">' + ((n.ownerNetProfit || 0) < 0 ? '-Rp ' : 'Rp ') + Math.abs(n.ownerNetProfit || 0).toLocaleString('id-ID') + '</strong><span class="text-[10px] font-bold ' + pCls + '">' + (n.ownerNetProfitPct || 0) + '% Profit Real</span>' + (n.notes ? ('<span class="block text-[10px] text-slate-400">' + n.notes + '</span>') : '') + '</td>'
                     : '';
+                var ownerBerkasBtn = (n.targetType === 'Agen')
+                    ? '<button type="button" onclick="openOwnerAgentReportModal(\'' + (n.targetAgentId || n.loanId) + '\', \'' + n.loanId + '\')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-navy-dark rounded text-[10px] font-bold" title="Lihat Profil & Foto Agen"><i class="fa-solid fa-folder-open mr-0.5"></i>Berkas</button>'
+                    : '<button type="button" onclick="openViewFilesModal(\'' + (n.targetAppId || n.loanId) + '\', \'selfie\')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-navy-dark rounded text-[10px] font-bold" title="Lihat Foto Selfie, KTP & Akad"><i class="fa-solid fa-folder-open mr-0.5"></i>Berkas</button>';
                 var actionTd = isOwner
-                    ? '<td class="p-2.5 text-right" data-label="Aksi"><div class="flex flex-wrap justify-end gap-1"><button type="button" onclick="openInvestorContractModal(\'' + n.noteId + '\')" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded text-[10px] font-bold">Akad</button><button type="button" onclick="editInvestorNoteItem(\'' + n.noteId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded text-[10px] font-bold">Edit</button><button type="button" onclick="deleteInvestorNoteItem(\'' + n.noteId + '\')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded text-[10px] font-bold">Hapus</button></div></td>'
+                    ? '<td class="p-2.5 text-right" data-label="Aksi"><div class="flex flex-wrap justify-end gap-1">' + ownerBerkasBtn + '<button type="button" onclick="openInvestorContractModal(\'' + n.noteId + '\')" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded text-[10px] font-bold">Akad</button><button type="button" onclick="editInvestorNoteItem(\'' + n.noteId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded text-[10px] font-bold">Edit</button><button type="button" onclick="deleteInvestorNoteItem(\'' + n.noteId + '\')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded text-[10px] font-bold">Hapus</button></div></td>'
                     : '<td class="p-2.5 text-right" data-label="Status"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-[10px]">Read-Only</span></td>';
+                var invAvatarSmall = n.investorPhotoUrl ? renderAvatarThumb(n.investorPhotoUrl, n.investorName) : '';
                 return '<tr class="hover:bg-slate-50">' +
                     '<td class="p-2.5" data-label="Target &amp; Tgl"><div class="flex items-start gap-2">' + renderAvatarThumb(n.targetPhotoUrl, n.borrowerName) + '<div><div class="flex items-center flex-wrap">' + typeTag + '<strong class="font-mono text-navy-dark">' + n.loanId + '</strong></div><span class="font-bold text-slate-700 block">' + n.borrowerName + '</span><span class="text-[10px] text-slate-500 block">Pokok Rp ' + (n.loanPrincipal || 0).toLocaleString('id-ID') + ' → Rp ' + (n.loanTotalDue || 0).toLocaleString('id-ID') + '</span><span class="text-[10px] text-slate-400 block font-mono">Cair: ' + (n.targetDisbursedDate || '-') + ' • JTP: ' + (n.targetDueDate || '-') + '</span></div></div></td>' +
-                    '<td class="p-2.5" data-label="Investor"><div class="flex items-center flex-wrap"><strong class="text-indigo-900">' + n.investorName + '</strong>' + invTypeBadge + '</div><span class="text-[10px] text-slate-600 block">Modal: Rp ' + (n.investorCapital || 0).toLocaleString('id-ID') + '</span>' + (n.ownerAdditionalCapital > 0 ? ('<span class="text-[10px] text-amber-700 block">+Modal Owner: Rp ' + n.ownerAdditionalCapital.toLocaleString('id-ID') + '</span>') : '') + '</td>' +
+                    '<td class="p-2.5" data-label="Investor"><div class="flex items-start gap-2">' + invAvatarSmall + '<div><div class="flex items-center flex-wrap"><strong class="text-indigo-900">' + n.investorName + '</strong>' + invTypeBadge + '</div><span class="text-[10px] text-slate-600 block">Modal: Rp ' + (n.investorCapital || 0).toLocaleString('id-ID') + '</span>' + (n.ownerAdditionalCapital > 0 ? ('<span class="text-[10px] text-amber-700 block">+Modal Owner: Rp ' + n.ownerAdditionalCapital.toLocaleString('id-ID') + '</span>') : '') + '</div></div></td>' +
                     '<td class="p-2.5" data-label="Kembali Investor"><strong class="text-indigo-800 block">Rp ' + (n.investorReturnAmount || 0).toLocaleString('id-ID') + '</strong><span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 font-bold text-[10px] inline-block mt-0.5">' + (n.investorReturnPct || 0) + '% Return</span></td>' +
                     profitTd +
                     actionTd +
