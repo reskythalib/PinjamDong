@@ -389,23 +389,6 @@
         class="fixed inset-0 bg-slate-950/90 z-[9990] flex items-center justify-center p-3 sm:p-4 hidden backdrop-blur-sm">
         <div
             class="bg-slate-900 rounded-3xl w-full max-w-lg p-4 sm:p-5 shadow-2xl space-y-3 border border-slate-700 text-xs text-white">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5 flex-wrap"><button type="button" id="cam-btn-capture"
-                        onclick="captureLiveCameraSnapshot()"
-                        class="px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white font-extrabold rounded-xl border-2 border-emerald-400 shadow transition flex items-center gap-1.5"><i
-                            class="fa-solid fa-camera"></i><span>Ambil</span></button><button type="button"
-                        id="cam-btn-use" onclick="confirmLiveCameraSnapshot()"
-                        class="hidden px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-xl shadow transition flex items-center gap-1.5"><i
-                            class="fa-solid fa-check"></i><span>Pakai Foto</span></button><button type="button"
-                        id="cam-btn-reset" onclick="resetLiveCamera()"
-                        class="px-3.5 py-2 bg-rose-600 hover:bg-rose-500 text-white font-extrabold rounded-xl border-2 border-emerald-400 shadow transition">
-                        Reset </button><button type="button" onclick="switchLiveCameraFacing()"
-                        class="px-3 py-2 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-xl transition"
-                        title="Ganti Kamera Depan / Belakang"><i class="fa-solid fa-camera-rotate"></i></button></div>
-                <button type="button" onclick="closeLiveCamera()"
-                    class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-xl border-2 border-rose-400 shadow transition">
-                    Kembali </button>
-            </div>
             <div class="flex items-center justify-between text-[11px] text-slate-300 px-1"><strong id="cam-mode-title"
                     class="text-emerald-300">Kamera Panduan KTP</strong><span id="cam-mode-hint"
                     class="text-[10px] text-slate-400">Posisikan objek tepat di dalam garis putus-putus</span></div>
@@ -416,7 +399,7 @@
                     id="cam-canvas" class="hidden"></canvas>
                 <div id="cam-guide-ktp"
                     class="hidden pointer-events-none absolute inset-0 flex items-center justify-center p-4">
-                    <div
+                    <div id="cam-guide-ktp-frame"
                         class="relative w-full max-w-[92%] aspect-[1.58/1] border-2 border-emerald-400 rounded-2xl shadow-[0_0_0_9999px_rgba(0,0,0,0.48)]">
                         <div
                             class="absolute top-[19%] left-[5%] w-[61%] h-[13%] border-2 border-white/95 rounded-md bg-white/5 flex items-center pl-2">
@@ -431,16 +414,35 @@
                     </div>
                 </div>
                 <div id="cam-guide-selfie"
-                    class="hidden pointer-events-none absolute inset-0 flex flex-col items-center justify-between py-4 px-6 bg-black/15">
-                    <div
-                        class="w-36 h-44 sm:w-44 sm:h-52 rounded-full border-2 border-dashed border-white shadow-[0_0_0_9999px_rgba(0,0,0,0.28)] flex items-end justify-center pb-2">
-                        <span class="px-2 py-0.5 bg-black/60 text-white text-[9px] font-bold rounded-full">Posisi Wajah
-                            Jelas</span></div>
-                    <div
-                        class="w-52 h-28 sm:w-60 sm:h-32 border-2 border-dashed border-white rounded-xl flex items-end justify-center pb-1.5 relative z-10">
-                        <span class="px-2 py-0.5 bg-black/60 text-emerald-300 text-[9px] font-bold rounded-full">Pegang
-                            KTP Lurus di Sini</span></div>
+                    class="hidden pointer-events-none absolute inset-0 flex items-center justify-center py-3 px-4 bg-black/15">
+                    <div id="cam-guide-selfie-frame" class="flex flex-col items-center justify-between gap-2 w-full max-w-[270px] h-[94%]">
+                        <div
+                            class="w-36 h-44 sm:w-44 sm:h-52 rounded-full border-2 border-dashed border-white shadow-[0_0_0_9999px_rgba(0,0,0,0.28)] flex items-end justify-center pb-2">
+                            <span class="px-2 py-0.5 bg-black/60 text-white text-[9px] font-bold rounded-full">Posisi Wajah
+                                Jelas</span></div>
+                        <div
+                            class="w-52 h-28 sm:w-60 sm:h-32 border-2 border-dashed border-white rounded-xl flex items-end justify-center pb-1.5 relative z-10">
+                            <span class="px-2 py-0.5 bg-black/60 text-emerald-300 text-[9px] font-bold rounded-full">Pegang
+                                KTP Lurus di Sini</span></div>
+                    </div>
                 </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex items-center gap-1.5 flex-wrap flex-1"><button type="button" id="cam-btn-capture"
+                        onclick="captureLiveCameraSnapshot()"
+                        class="flex-1 sm:flex-initial justify-center px-4 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-extrabold rounded-xl border-2 border-emerald-400 shadow transition flex items-center gap-1.5"><i
+                            class="fa-solid fa-camera"></i><span>Ambil</span></button><button type="button"
+                        id="cam-btn-use" onclick="confirmLiveCameraSnapshot()"
+                        class="hidden flex-1 sm:flex-initial justify-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-xl shadow transition flex items-center gap-1.5"><i
+                            class="fa-solid fa-check"></i><span>Pakai Foto</span></button><button type="button"
+                        id="cam-btn-reset" onclick="resetLiveCamera()"
+                        class="px-3.5 py-2.5 bg-rose-600 hover:bg-rose-500 text-white font-extrabold rounded-xl border-2 border-emerald-400 shadow transition">
+                        Reset </button><button type="button" onclick="switchLiveCameraFacing()"
+                        class="px-3.5 py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-xl transition"
+                        title="Ganti Kamera Depan / Belakang"><i class="fa-solid fa-camera-rotate"></i></button></div>
+                <button type="button" onclick="closeLiveCamera()"
+                    class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-xl border-2 border-rose-400 shadow transition">
+                    Kembali </button>
             </div><input type="file" id="cam-native-capture-input" accept="image/*" capture="environment" class="hidden"
                 onchange="handleNativeCamCaptureChosen(event)">
         </div>
@@ -771,7 +773,7 @@
     </div>
     <div id="modal-contract"
         class="fixed inset-0 bg-slate-900/80 z-50 flex items-center justify-center p-3 hidden backdrop-blur-sm">
-        <div
+        <div id="modal-contract-scroll"
             class="bg-white rounded-xl w-full max-w-2xl p-6 text-slate-800 shadow-2xl relative max-h-[95vh] overflow-y-auto text-[11px] font-sans overflow-x-hidden">
             <div aria-hidden="true"
                 style="position:absolute;inset:-20px;display:flex;flex-direction:column;justify-content:space-evenly;pointer-events:none;z-index:0;overflow:hidden;opacity:0.085;user-select:none;">
@@ -905,9 +907,16 @@
                 </div>
             </div>
             <div class="relative z-10">
-                <div class="flex justify-end pb-1 border-b mb-3 border-slate-200"><button
-                        onclick="toggleContractModal(false)" class="text-slate-400 hover:text-rose-600 font-bold">TUTUP
-                        X</button></div>
+                <div class="sticky top-0 z-20 -mx-2 px-3 py-2 mb-3 rounded-xl bg-amber-50/95 border border-amber-300 shadow-sm flex flex-wrap items-center justify-between gap-2 backdrop-blur-xs">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0 text-[11px] font-black"><i class="fa-solid fa-bell"></i></span>
+                        <span class="text-[10px] font-bold text-amber-950 leading-tight">Pengajuan <strong>BELUM terkirim</strong>! Baca akad lalu tekan tombol hijau <strong>KIRIM PENGAJUAN</strong> di bawah.</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="scrollToContractSubmit(true)" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-extrabold text-[10px] transition shadow-xs"><i class="fa-solid fa-arrow-down mr-1"></i>Ke Tombol Kirim</button>
+                        <button type="button" onclick="requestCloseContractModal()" class="px-2 py-1 text-slate-500 hover:text-rose-600 font-bold text-[10px] border border-slate-200 rounded-lg bg-white">TUTUP X</button>
+                    </div>
+                </div>
                 <div class="flex items-center justify-center gap-3 mb-3 border-b-2 border-slate-900 pb-2.5"><svg
                         xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 40 40" class="shrink-0">
                         <rect x="0" y="0" width="40" height="40" rx="11" fill="#2d7d59" />
@@ -1049,8 +1058,8 @@
                         oleh Owner aktif otomatis setelah pengajuan disetujui oleh Owner.</span></div>
                 <div class="pt-5 border-t mt-5"><button type="button" id="btn-agree-contract"
                         onclick="executeFinalSubmitApplication()"
-                        class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded text-center transition shadow text-xs">
-                        SAYA MEMBACA, MENYETUJUI & SAHKAN PERJANJIAN </button></div>
+                        class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-center transition shadow-lg text-xs">
+                        <i class="fa-solid fa-paper-plane mr-1"></i> SETUJUI AKAD &amp; KIRIM PENGAJUAN KE ADMIN </button></div>
             </div>
         </div>
     </div>
@@ -1238,26 +1247,39 @@
     <div id="modal-agent-report"
         class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
         <div
-            class="bg-white rounded-3xl w-full max-w-3xl p-5 md:p-6 shadow-2xl space-y-4 relative border border-slate-100 text-xs max-h-[92vh] flex flex-col">
-            <div class="flex justify-between items-center border-b pb-3 shrink-0">
+            class="bg-white rounded-3xl w-full max-w-4xl p-5 md:p-6 shadow-2xl space-y-4 relative border border-slate-100 text-xs max-h-[92vh] flex flex-col">
+            <div class="flex flex-wrap justify-between items-center border-b pb-3 shrink-0 gap-2">
                 <div>
                     <h3 class="font-bold text-navy-dark text-sm flex items-center gap-2"><i
-                            class="fa-solid fa-file-contract text-emerald-600"></i> Kontrak &amp; Laporan Keuangan Agen
+                            class="fa-solid fa-id-card-clip text-emerald-600"></i> Profil Agen, Penyaluran &amp; Akad Per-Tahap
                     </h3>
                     <p class="text-[11px] text-slate-500 mt-0.5" id="ag-rep-subtitle">Memuat data agen...</p>
                 </div>
                 <div class="flex items-center gap-2"><button type="button"
                         onclick="printElementHtml('ag-rep-contract-box')"
                         class="px-3 py-1.5 bg-navy-card hover:bg-navy-dark text-white font-bold rounded-lg text-[11px] flex items-center gap-1"><i
-                            class="fa-solid fa-print"></i> Cetak Kontrak </button><button
+                            class="fa-solid fa-print"></i> Cetak Akad Aktif </button><button
                         onclick="toggleAgentReportModal(false)" class="text-slate-400 hover:text-slate-700 p-1"><i
                             class="fa-solid fa-xmark text-lg"></i></button></div>
             </div>
             <div class="overflow-y-auto space-y-4 pr-1 flex-1">
+                <div id="ag-rep-profile-card" class="p-3.5 rounded-2xl bg-gradient-to-r from-slate-900 via-navy-card to-emerald-900 text-white shadow-sm"></div>
                 <div id="ag-rep-kpis" class="grid grid-cols-2 md:grid-cols-4 gap-2.5"></div>
-                <div id="ag-rep-contract-box" class="bg-slate-50 border border-slate-200 rounded-2xl p-4"></div>
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-bold text-navy-dark text-xs flex items-center gap-1.5"><i class="fa-solid fa-layer-group text-purple-600"></i> Rincian Penyaluran Modal (Salurkan ke-1, ke-2, dst.)</h4>
+                        <span class="text-[10px] text-slate-400">Klik <b>Lihat Akad</b> di tiap tahap untuk membuka &amp; mencetak surat akad terpisah</span>
+                    </div>
+                    <div id="ag-rep-batches-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+                </div>
+                <div class="space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-bold text-navy-dark text-xs flex items-center gap-1.5"><i class="fa-solid fa-file-signature text-emerald-600"></i> <span id="ag-rep-contract-heading">Surat Perjanjian Kerja Sama (e-Materai &amp; Watermark)</span></h4>
+                    </div>
+                    <div id="ag-rep-contract-box" class="bg-slate-50 border border-slate-200 rounded-2xl p-4"></div>
+                </div>
                 <div>
-                    <h4 class="font-bold text-navy-dark mb-2">Riwayat Transaksi &amp; Penyaluran Agen</h4>
+                    <h4 class="font-bold text-navy-dark mb-2">Riwayat Transaksi Debitur &amp; Setoran Agen</h4>
                     <div id="ag-rep-tx-list" class="space-y-2"></div>
                 </div>
             </div>
@@ -1729,7 +1751,7 @@
                     class="px-2.5 py-1 bg-sky-600 text-white rounded-lg font-bold text-[10px]">Buka iDebKu OJK</a></div>
         </div>
     </div>
-    <header class="bg-white border-b border-slate-200/80 sticky top-0 z-40">
+    <header id="app-main-header" class="bg-white border-b border-slate-200/80 sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer shrink-0" onclick="navigatePublicHome()">
                 <div class="logo-p-plus">
@@ -2526,6 +2548,9 @@
                         onclick="switchStaffTab('agents')" id="st-tab-btn-agents"
                         class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-emerald-700 hover:bg-emerald-50 transition"><i
                             class="fa-solid fa-handshake w-4 text-center"></i> Kerja Sama Agen </button><button
+                        onclick="switchStaffTab('investor')" id="st-tab-btn-investor"
+                        class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-indigo-700 hover:bg-indigo-50 transition"><i
+                            class="fa-solid fa-calculator w-4 text-center"></i> Investor &amp; Kalkulator </button><button
                         onclick="switchStaffTab('settings')" id="st-tab-btn-settings"
                         class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-purple-700 hover:bg-purple-50 transition"><i
                             class="fa-solid fa-sliders w-4 text-center"></i> Kelola Sistem </button></nav>
@@ -2959,7 +2984,10 @@
                                         Agen</button><button type="button" id="st-agbtn-mutasi"
                                         onclick="switchOwnerAgentSubTab('mutasi')"
                                         class="flex-1 sm:flex-initial whitespace-nowrap px-3 py-1.5 rounded-xl text-slate-600 hover:bg-white font-bold text-[11px] transition">Mutasi
-                                        Modal &amp; Setoran</button></div><button type="button"
+                                        Modal</button><button type="button" id="st-agbtn-setor"
+                                        onclick="switchOwnerAgentSubTab('setor')"
+                                        class="flex-1 sm:flex-initial whitespace-nowrap px-3 py-1.5 rounded-xl text-slate-600 hover:bg-white font-bold text-[11px] transition">Setoran
+                                        Agen</button></div><button type="button"
                                     onclick="loadAgentsOverviewData(true)"
                                     class="self-end sm:self-auto px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-xl text-[10px] font-bold shrink-0"><i
                                         class="fa-solid fa-rotate"></i> Refresh </button>
@@ -2979,11 +3007,11 @@
                                     <table class="responsive-table w-full text-left text-xs">
                                         <thead class="bg-slate-50 text-slate-500 font-bold">
                                             <tr>
-                                                <th class="p-2.5">Agen &amp; NIK</th>
+                                                <th class="p-2.5">Profil Agen &amp; NIK</th>
                                                 <th class="p-2.5">Modal &amp; Tersalur</th>
-                                                <th class="p-2.5">Bunga Owner</th>
+                                                <th class="p-2.5">Penyaluran &amp; Bunga</th>
                                                 <th class="p-2.5">Setor Kembali</th>
-                                                <th class="p-2.5 text-right">Aksi Admin / Laporan</th>
+                                                <th class="p-2.5 text-right">Aksi Admin / Profil</th>
                                             </tr>
                                         </thead>
                                         <tbody id="ag-list-tbody" class="divide-y divide-slate-100"></tbody>
@@ -3006,7 +3034,7 @@
                                                 class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i><input
                                                 type="text" id="agdeb-search"
                                                 oninput="renderOwnerAgentDebiturTable(true)"
-                                                placeholder="Cari debitur, NIK, WA, atau Agen..."
+                                                placeholder="Cari debitur, NIK, WA, atau Nama Agen..."
                                                 class="w-full pl-7 pr-2.5 py-2 sm:py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] outline-none">
                                         </div>
                                     </div><button type="button" onclick="exportOwnerAgentSectionCsv('debitur')"
@@ -3017,8 +3045,8 @@
                                     <table class="responsive-table w-full text-left text-xs">
                                         <thead class="bg-emerald-50/70 text-emerald-900 font-bold">
                                             <tr>
-                                                <th class="p-2">ID / Tgl / JTP</th>
-                                                <th class="p-2">Debitur Agen (Selfie)</th>
+                                                <th class="p-2">ID / Batch / JTP</th>
+                                                <th class="p-2">Debitur &amp; Agen Pembina</th>
                                                 <th class="p-2">Pokok &amp; Tagihan</th>
                                                 <th class="p-2">Status</th>
                                                 <th class="p-2 text-right">Aksi</th>
@@ -3036,27 +3064,56 @@
                                     <div class="relative w-full sm:flex-1 sm:max-w-xs"><i
                                             class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i><input
                                             type="text" id="agmut-search" oninput="renderOwnerAgentMutasiTable(true)"
-                                            placeholder="Cari ID mutasi, batch, atau nama Agen..."
+                                            placeholder="Cari ID penyaluran modal atau nama Agen..."
                                             class="w-full pl-7 pr-2.5 py-2 sm:py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] outline-none">
                                     </div><button type="button" onclick="exportOwnerAgentSectionCsv('mutasi')"
                                         class="w-full sm:w-auto justify-center px-3 py-2 sm:py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-[10px] flex items-center gap-1 shrink-0"><i
-                                            class="fa-solid fa-file-csv"></i> Download CSV Mutasi </button>
+                                            class="fa-solid fa-file-csv"></i> Download CSV Mutasi Modal </button>
                                 </div>
                                 <div class="overflow-x-auto">
                                     <table class="responsive-table w-full text-left text-xs">
                                         <thead class="bg-slate-50 text-slate-500 font-bold">
                                             <tr>
-                                                <th class="p-2">ID / Jenis &amp; JTP</th>
-                                                <th class="p-2">Agen</th>
-                                                <th class="p-2">Pokok &amp; Hak Owner</th>
-                                                <th class="p-2">Status</th>
-                                                <th class="p-2 text-right">Aksi</th>
+                                                <th class="p-2">Tahap / ID &amp; JTP</th>
+                                                <th class="p-2">Agen Penerima Modal</th>
+                                                <th class="p-2">Modal &amp; Kewajiban</th>
+                                                <th class="p-2">Progres Setor</th>
+                                                <th class="p-2 text-right">Akad &amp; Status</th>
                                             </tr>
                                         </thead>
                                         <tbody id="ag-tx-tbody" class="divide-y divide-slate-100"></tbody>
                                     </table>
                                 </div>
                                 <div id="agmut-pagination-bar"
+                                    class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                                </div>
+                            </div>
+                            <div id="st-agtab-setor" class="space-y-3 hidden">
+                                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                    <div class="relative w-full sm:flex-1 sm:max-w-xs"><i
+                                            class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i><input
+                                            type="text" id="agsetor-search" oninput="renderOwnerAgentSetorTable(true)"
+                                            placeholder="Cari ID setoran, batch penyaluran, atau Agen..."
+                                            class="w-full pl-7 pr-2.5 py-2 sm:py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] outline-none">
+                                    </div><button type="button" onclick="exportOwnerAgentSectionCsv('setor')"
+                                        class="w-full sm:w-auto justify-center px-3 py-2 sm:py-1.5 bg-purple-700 hover:bg-purple-800 text-white font-bold rounded-xl text-[10px] flex items-center gap-1 shrink-0"><i
+                                            class="fa-solid fa-file-csv"></i> Download CSV Setoran </button>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="responsive-table w-full text-left text-xs">
+                                        <thead class="bg-purple-50/70 text-purple-950 font-bold">
+                                            <tr>
+                                                <th class="p-2">ID Setoran / Tanggal</th>
+                                                <th class="p-2">Agen Penyetor</th>
+                                                <th class="p-2">Untuk Penyaluran Dana</th>
+                                                <th class="p-2">Nominal Setoran</th>
+                                                <th class="p-2 text-right">Status &amp; Bukti</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="ag-setor-admin-tbody" class="divide-y divide-slate-100"></tbody>
+                                    </table>
+                                </div>
+                                <div id="agsetor-pagination-bar"
                                     class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
                                 </div>
                             </div>
@@ -3281,6 +3338,165 @@
                                 <div id="blacklist-list-container" class="space-y-2 text-xs">
                                     <p class="text-slate-400 italic text-center py-2">Tidak ada nasabah dalam daftar
                                         hitam (Semua NIK Clean).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="st-pane-investor" class="space-y-6 hidden">
+                    <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
+                            <div>
+                                <h3 class="font-extrabold text-navy-dark text-sm sm:text-base flex items-center gap-2"><i
+                                        class="fa-solid fa-calculator text-indigo-600"></i> Kalkulator Simulasi Dana Investor</h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Hitung otomatis porsi imbal hasil Investor (%) dan estimasi keuntungan bersih Owner saat dana disalurkan.</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold text-[10px]">Akses: Owner &amp; Verifikator</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Modal dari Investor (Rp)</label>
+                                <input type="text" id="inv-calc-capital" value="1.000.000"
+                                    oninput="formatRupiahInput(this); recalcInvestorSim('capital')"
+                                    class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-extrabold text-navy-dark outline-none focus:border-indigo-400">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Pengembalian ke Investor (Rp)</label>
+                                <input type="text" id="inv-calc-return" value="1.150.000"
+                                    oninput="formatRupiahInput(this); recalcInvestorSim('return')"
+                                    class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-extrabold text-indigo-800 outline-none focus:border-indigo-400">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Bunga Investor (% Otomatis)</label>
+                                <input type="number" id="inv-calc-inv-pct" value="15" step="0.1" min="0"
+                                    oninput="recalcInvestorSim('pct')"
+                                    class="w-full bg-indigo-50/70 p-2.5 rounded-xl border border-indigo-200 font-extrabold text-indigo-900 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Bunga Penyaluran Debitur (%)</label>
+                                <input type="number" id="inv-calc-loan-pct" value="30" step="0.5" min="0"
+                                    oninput="recalcInvestorSim('loanpct')"
+                                    class="w-full bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 font-extrabold text-emerald-900 outline-none">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <span class="text-[10px] text-slate-500 font-bold uppercase block">Tagihan Peminjam</span>
+                                <strong id="inv-sim-loan-due" class="text-base font-black text-navy-dark">Rp 1.300.000</strong>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200">
+                                <span class="text-[10px] text-indigo-700 font-bold uppercase block">Hak Investor (<span id="inv-sim-inv-pct-lbl">15%</span>)</span>
+                                <strong id="inv-sim-inv-return" class="text-base font-black text-indigo-900">Rp 1.150.000</strong>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                                <span class="text-[10px] text-emerald-700 font-bold uppercase block">Keuntungan Bersih Owner</span>
+                                <strong id="inv-sim-owner-profit" class="text-base font-black text-emerald-800">Rp 150.000</strong>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                                <span class="text-[10px] text-amber-800 font-bold uppercase block">Persentase Laba Owner</span>
+                                <strong id="inv-sim-owner-pct" class="text-base font-black text-amber-900">15%</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="st-investor-notes-section" class="space-y-5">
+                        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 flex flex-wrap items-center justify-between gap-2">
+                            <span><i class="fa-solid fa-lock text-amber-700 mr-1"></i> <strong>Catatan Loan Investor Khusus Owner (Terisolasi / Non-Sync):</strong> Data di bawah hanya untuk pencatatan internal Owner &amp; membaca profit real bersih, <b>tidak memengaruhi</b> saldo Loans, Plafond, Agen, ataupun laporan keuangan utama.</span>
+                            <button type="button" onclick="loadInvestorWorkspace(true)" class="px-3 py-1 bg-white border border-amber-300 rounded-xl font-bold text-[10px] hover:bg-amber-100 transition"><i class="fa-solid fa-rotate mr-1"></i>Refresh Catatan</button>
+                        </div>
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase block">Total Modal Investor</span>
+                                <strong id="inv-sum-cap" class="text-base sm:text-lg font-black text-navy-dark">Rp 0</strong>
+                                <span id="inv-sum-count" class="text-[10px] text-slate-500 block">0 Loan tercatat</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-indigo-200 shadow-xs">
+                                <span class="text-[10px] font-bold text-indigo-600 uppercase block">Pengembalian Investor</span>
+                                <strong id="inv-sum-ret" class="text-base sm:text-lg font-black text-indigo-900">Rp 0</strong>
+                                <span id="inv-sum-ret-pct" class="text-[10px] text-indigo-700 font-bold block">Rata-rata 0%</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase block">Total Tagihan Loans</span>
+                                <strong id="inv-sum-loandue" class="text-base sm:text-lg font-black text-slate-800">Rp 0</strong>
+                                <span id="inv-sum-ownadd" class="text-[10px] text-slate-500 block">Modal Tambahan Owner: Rp 0</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-xs">
+                                <span class="text-[10px] font-bold text-emerald-700 uppercase block">Keuntungan Real Bersih Owner</span>
+                                <strong id="inv-sum-profit" class="text-base sm:text-lg font-black text-emerald-700">Rp 0</strong>
+                                <span id="inv-sum-profit-pct" class="text-[10px] text-emerald-700 font-bold block">Margin Real 0%</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+                                <h4 class="font-bold text-navy-dark text-sm flex items-center gap-1.5 border-b pb-2"><i class="fa-solid fa-file-circle-plus text-indigo-600"></i> Input Loan ke Catatan Investor</h4>
+                                <form id="form-investor-note" onsubmit="handleSaveInvestorNote(event)" class="space-y-3 text-xs">
+                                    <input type="hidden" id="inv-note-edit-id">
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Pilih Pinjaman (Daftar Loans) *</label>
+                                        <select id="inv-note-loan-select" onchange="onInvestorLoanSelectChange()" required
+                                            class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none focus:border-indigo-500">
+                                            <option value="">-- Pilih Loan dari Database --</option>
+                                        </select>
+                                    </div>
+                                    <div id="inv-note-loan-info" class="hidden p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] space-y-0.5"></div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Investor *</label>
+                                        <input type="text" id="inv-note-investor-name" required placeholder="Nama Pemodal / Investor"
+                                            class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Modal Investor (Rp) *</label>
+                                            <input type="text" id="inv-note-capital" required placeholder="1.000.000"
+                                                oninput="formatRupiahInput(this); updateInvestorNoteLiveFormula()"
+                                                class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Pengembalian Investor (Rp) *</label>
+                                            <input type="text" id="inv-note-return" required placeholder="1.150.000"
+                                                oninput="formatRupiahInput(this); updateInvestorNoteLiveFormula()"
+                                                class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold text-indigo-800 outline-none">
+                                        </div>
+                                    </div>
+                                    <div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-1 text-[11px]">
+                                        <div class="flex justify-between"><span>Persen Investor (Otomatis):</span><strong id="inv-note-preview-pct" class="text-indigo-900">0%</strong></div>
+                                        <div class="flex justify-between"><span>Tambahan Modal Owner:</span><strong id="inv-note-preview-ownadd" class="text-slate-700">Rp 0</strong></div>
+                                        <div class="flex justify-between border-t border-indigo-200 pt-1"><span>Keuntungan Real Owner:</span><strong id="inv-note-preview-profit" class="text-emerald-700 font-black">Rp 0 (0%)</strong></div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Catatan Tambahan (Opsional)</label>
+                                        <input type="text" id="inv-note-remarks" placeholder="Keterangan pribadi Owner..."
+                                            class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 outline-none">
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button type="submit" id="btn-inv-note-submit" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl shadow transition">Simpan Catatan Investor</button>
+                                        <button type="button" id="btn-inv-note-cancel" onclick="resetInvestorNoteForm()" class="hidden px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl">Batal</button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="lg:col-span-2 bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3 min-w-0">
+                                <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2.5">
+                                    <h4 class="font-bold text-navy-dark text-sm">Daftar Catatan Loans Investor &amp; Profit Real Owner</h4>
+                                    <div class="relative w-full sm:w-56">
+                                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
+                                        <input type="text" id="inv-notes-search" oninput="renderInvestorNotesTable()" placeholder="Cari ID Loan, debitur, investor..."
+                                            class="w-full pl-7 pr-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] outline-none">
+                                    </div>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="responsive-table w-full text-left text-xs">
+                                        <thead class="bg-slate-50 text-slate-500 font-bold">
+                                            <tr>
+                                                <th class="p-2.5">Loan &amp; Debitur</th>
+                                                <th class="p-2.5">Investor &amp; Modal</th>
+                                                <th class="p-2.5">Kembali ke Investor</th>
+                                                <th class="p-2.5">Profit Real Owner</th>
+                                                <th class="p-2.5 text-right">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="inv-notes-tbody" class="divide-y divide-slate-100">
+                                            <tr><td colspan="5" class="p-4 text-center text-slate-400 italic">Memuat catatan investor...</td></tr>
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
                         </div>
@@ -4010,6 +4226,10 @@
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2m18 0v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75M10 10a4 4 0 100-8 4 4 0 000 8z"/></svg>
             <span>Agen</span>
         </button>
+        <button type="button" id="st-mob-btn-investor" onclick="switchStaffTab('investor')" class="flex-1 min-w-[64px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 font-bold text-[10px] transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2zm2 4h8v3H8V7zm0 6h2m4 0h2m-8 4h2m4 0h2"/></svg>
+            <span>Investor</span>
+        </button>
         <button type="button" id="st-mob-btn-settings" onclick="switchStaffTab('settings')" class="flex-1 min-w-[64px] shrink-0 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 font-bold text-[10px] transition">
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 100-6 3 3 0 000 6zm7.4-1.5l1.6-1.2-1.5-2.6-1.9.4a6.9 6.9 0 00-1.6-.9L15.7 7h-3l-.3 2.2c-.6.2-1.1.5-1.6.9l-1.9-.4-1.5 2.6 1.6 1.2a6.6 6.6 0 000 1.8l-1.6 1.2 1.5 2.6 1.9-.4c.5.4 1 .7 1.6.9l.3 2.2h3l.3-2.2c.6-.2 1.1-.5 1.6-.9l1.9.4 1.5-2.6-1.6-1.2c.1-.6.1-1.2 0-1.8z"/></svg>
             <span>Sistem</span>
@@ -4070,7 +4290,8 @@
                 'deleteAgentByAdmin', 'verifyAgentTransaction', 'getStaffUsersList', 'addNewStaffUser',
                 'deleteStaffUser', 'getBlacklistUsersList', 'searchDatabaseForBlacklist', 'manualBlacklistUser', 'whitelistBlacklistUser',
                 'getPromosList', 'savePromoCode', 'deletePromoCode', 'submitNewBanner', 'deleteBanner',
-                'updateSystemSettings', 'exportLoansAndHistoryCsv'
+                'updateSystemSettings', 'exportLoansAndHistoryCsv', 'getInvestorWorkspaceData',
+                'saveInvestorLoanNote', 'deleteInvestorLoanNote'
             ];
             function makeRunner(okCb, errCb) {
                 var runner = {
@@ -4267,6 +4488,7 @@
         var agmPageState = { page: 1, pageSize: 10, totalPages: 1, totalItems: 0 };
         var agdebPageState = { page: 1, pageSize: 10, totalPages: 1, totalItems: 0 };
         var agmutPageState = { page: 1, pageSize: 10, totalPages: 1, totalItems: 0 };
+        var agsetorPageState = { page: 1, pageSize: 10, totalPages: 1, totalItems: 0 };
         var activeBorrowerPaymentCode = '';
         var activeAgentPaymentCode = '';
         var currentHistModalNik = '';
@@ -4389,6 +4611,10 @@
                 agmutPageState.pageSize = val;
                 agmutPageState.page = 1;
                 renderOwnerAgentMutasiTable(false);
+            } else if (targetType === 'agsetor') {
+                agsetorPageState.pageSize = val;
+                agsetorPageState.page = 1;
+                renderOwnerAgentSetorTable(false);
             } else {
                 loanPageState.pageSize = val;
                 loanPageState.page = 1;
@@ -4422,6 +4648,11 @@
                 if (p > agmutPageState.totalPages) p = agmutPageState.totalPages;
                 agmutPageState.page = p;
                 renderOwnerAgentMutasiTable(false);
+            } else if (targetType === 'agsetor') {
+                if (p < 1) p = 1;
+                if (p > agsetorPageState.totalPages) p = agsetorPageState.totalPages;
+                agsetorPageState.page = p;
+                renderOwnerAgentSetorTable(false);
             } else {
                 if (p < 1) p = 1;
                 if (p > loanPageState.totalPages) p = loanPageState.totalPages;
@@ -4546,7 +4777,55 @@
             document.getElementById('modal-preview-image').classList.remove('hidden');
         }
         function toggleAuthModal(show) { document.getElementById('modal-auth').classList.toggle('hidden', !show); }
-        function toggleContractModal(show) { document.getElementById('modal-contract').classList.toggle('hidden', !show); }
+        var _contractAutoScrollTimer = null;
+        var _contractUserScrolled = false;
+        function scrollToContractSubmit(instantFlash) {
+            var sc = document.getElementById('modal-contract-scroll');
+            var btn = document.getElementById('btn-agree-contract');
+            if (sc && btn) {
+                try {
+                    sc.scrollTo({ top: sc.scrollHeight, behavior: 'smooth' });
+                } catch (e) {
+                    sc.scrollTop = sc.scrollHeight;
+                }
+                btn.classList.add('ring-4', 'ring-emerald-300', 'animate-pulse');
+                setTimeout(function () {
+                    btn.classList.remove('animate-pulse');
+                }, instantFlash ? 2200 : 3200);
+            }
+        }
+        function toggleContractModal(show) {
+            var m = document.getElementById('modal-contract');
+            if (!m) return;
+            if (_contractAutoScrollTimer) { clearTimeout(_contractAutoScrollTimer); _contractAutoScrollTimer = null; }
+            m.classList.toggle('hidden', !show);
+            if (show) {
+                _contractUserScrolled = false;
+                var sc = document.getElementById('modal-contract-scroll');
+                var btn = document.getElementById('btn-agree-contract');
+                if (btn) btn.classList.remove('ring-4', 'ring-emerald-300', 'animate-pulse');
+                if (sc) {
+                    sc.scrollTop = 0;
+                    sc.onscroll = function () {
+                        if (sc.scrollTop > 40) _contractUserScrolled = true;
+                    };
+                }
+                showToast('Wajib baca Akad lalu klik tombol hijau SETUJUI AKAD & KIRIM PENGAJUAN di paling bawah!', 'warning');
+                _contractAutoScrollTimer = setTimeout(function () {
+                    var mc = document.getElementById('modal-contract');
+                    if (mc && !mc.classList.contains('hidden') && !_contractUserScrolled) {
+                        scrollToContractSubmit(false);
+                    }
+                }, 2200);
+            }
+        }
+        function requestCloseContractModal() {
+            showNiceConfirm(
+                'Pengajuan pinjaman Anda BELUM terkirim ke antrean Admin sebelum Anda menekan tombol hijau SETUJUI AKAD & KIRIM PENGAJUAN di paling bawah. Tutup pratinjau Akad?',
+                function () { toggleContractModal(false); },
+                { title: 'Pengajuan Belum Dikirim!', tone: 'warn', okText: 'Ya, Tutup Saja', cancelText: 'Lanjut Kirim Pengajuan' }
+            );
+        }
         function toggleViewFilesModal(show) { document.getElementById('modal-view-files').classList.toggle('hidden', !show); }
         function toggleRecommendModal(show) { document.getElementById('modal-recommend-loan').classList.toggle('hidden', !show); }
         function toggleRejectModal(show) { document.getElementById('modal-reject-loan').classList.toggle('hidden', !show); }
@@ -4905,11 +5184,24 @@
             }
             var ctx = cvs.getContext('2d');
             var guideKtp = document.getElementById('cam-guide-ktp');
+            var guideKtpFrame = document.getElementById('cam-guide-ktp-frame') || guideKtp;
+            var guideSelfie = document.getElementById('cam-guide-selfie');
+            var guideSelfieFrame = document.getElementById('cam-guide-selfie-frame') || guideSelfie;
             var isKtpMode = (liveCamTargetMode === 'borrower-ktp' || liveCamTargetMode === 'agent-ktp' || liveCamTargetMode === 'agentpub-ktp');
+            var isSelfieMode = (liveCamTargetMode === 'borrower-selfie' || liveCamTargetMode === 'agent-selfie' || liveCamTargetMode === 'agentpub-selfie');
+            var targetGuideEl = null;
+            var padRatio = 0.015;
+            if (isKtpMode && guideKtp && !guideKtp.classList.contains('hidden') && guideKtpFrame) {
+                targetGuideEl = guideKtpFrame;
+                padRatio = 0.015;
+            } else if (isSelfieMode && guideSelfie && !guideSelfie.classList.contains('hidden') && guideSelfieFrame) {
+                targetGuideEl = guideSelfieFrame;
+                padRatio = 0.04;
+            }
             var croppedOk = false;
-            if (isKtpMode && guideKtp && !guideKtp.classList.contains('hidden')) {
+            if (targetGuideEl) {
                 var vRect = vid.getBoundingClientRect();
-                var gRect = guideKtp.getBoundingClientRect();
+                var gRect = targetGuideEl.getBoundingClientRect();
                 var vw = vid.videoWidth;
                 var vh = vid.videoHeight;
                 if (vRect.width > 0 && vRect.height > 0 && gRect.width > 0 && gRect.height > 0) {
@@ -4918,8 +5210,8 @@
                     var dispH = vh * scaleCover;
                     var offX = (vRect.width - dispW) / 2;
                     var offY = (vRect.height - dispH) / 2;
-                    var padX = gRect.width * 0.025;
-                    var padY = gRect.height * 0.025;
+                    var padX = gRect.width * padRatio;
+                    var padY = gRect.height * padRatio;
                     var gx = (gRect.left - vRect.left) - padX;
                     var gy = (gRect.top - vRect.top) - padY;
                     var gw = gRect.width + (padX * 2);
@@ -4928,8 +5220,8 @@
                     var sy = Math.max(0, (gy - offY) / scaleCover);
                     var sw = Math.min(vw - sx, gw / scaleCover);
                     var sh = Math.min(vh - sy, gh / scaleCover);
-                    if (sw >= 120 && sh >= 70) {
-                        var outW = 1280;
+                    if (sw >= 100 && sh >= 70) {
+                        var outW = isKtpMode ? 1280 : 960;
                         var outH = Math.max(120, Math.round(outW * (sh / sw)));
                         cvs.width = outW;
                         cvs.height = outH;
@@ -4951,7 +5243,7 @@
             if (document.getElementById('cam-btn-capture')) document.getElementById('cam-btn-capture').classList.add('hidden');
             if (document.getElementById('cam-btn-use')) document.getElementById('cam-btn-use').classList.remove('hidden');
             if (guideKtp) guideKtp.classList.add('hidden');
-            if (document.getElementById('cam-guide-selfie')) document.getElementById('cam-guide-selfie').classList.add('hidden');
+            if (guideSelfie) guideSelfie.classList.add('hidden');
         }
         function confirmLiveCameraSnapshot() {
             if (!liveCamSnapshotBase64) return;
@@ -5056,61 +5348,23 @@
                 }).then(function (result) {
                     if (laser) laser.classList.add('hidden');
                     var text = (result && result.data && result.data.text) ? result.data.text : '';
-                    var lines = text.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+                    var parsed = parseKtpOcrText(text);
                     var nikInput = document.getElementById('app-nik');
-                    var nikFound = '';
-                    var directNik = text.match(/\b\d{16}\b/);
-                    if (directNik) {
-                        nikFound = directNik[0];
-                    } else {
-                        for (var k = 0; k < lines.length; k++) {
-                            var candidate = normalizeOcrDigits(lines[k]).replace(/[^0-9]/g, '');
-                            if (candidate.length === 16) {
-                                nikFound = candidate;
-                                break;
-                            }
-                            if (lines[k].toUpperCase().indexOf('NIK') > -1 && candidate.length >= 14) {
-                                nikFound = candidate.substring(0, 16);
-                                break;
-                            }
-                        }
-                    }
-                    if (nikFound && nikInput) {
-                        nikInput.value = nikFound;
-                    }
                     var nameInput = document.getElementById('app-name');
                     var jobInput = document.getElementById('app-job');
                     var addrInput = document.getElementById('app-address');
-                    var addrParts = [];
-                    for (var i = 0; i < lines.length; i++) {
-                        var lineUpper = lines[i].toUpperCase();
-                        if (lineUpper.indexOf('NAMA') > -1 && nameInput) {
-                            var cleanName = lines[i].replace(/.*nama[:\s-]*/i, '').replace(/[^a-zA-Z\s.,']/g, '').trim();
-                            if (cleanName.length < 3 && i + 1 < lines.length) {
-                                cleanName = lines[i + 1].replace(/[^a-zA-Z\s.,']/g, '').trim();
-                            }
-                            if (cleanName.length > 2) nameInput.value = cleanName;
-                        }
-                        if ((lineUpper.indexOf('PEKERJAAN') > -1 || lineUpper.indexOf('KERJA') > -1) && jobInput) {
-                            var cleanJob = lines[i].replace(/.*pekerjaan[:\s-]*/i, '').replace(/.*kerja[:\s-]*/i, '').replace(/[^a-zA-Z\s/]/g, '').trim();
-                            if (cleanJob.length > 2) jobInput.value = cleanJob;
-                        }
-                        if (lineUpper.indexOf('ALAMAT') > -1 || lineUpper.indexOf('JL') > -1 || lineUpper.indexOf('DUSUN') > -1 || lineUpper.indexOf('DESA') > -1 || lineUpper.indexOf('RT/RW') > -1 || lineUpper.indexOf('KEC') > -1) {
-                            var cleanAddrPart = lines[i].replace(/.*alamat[:\s-]*/i, '').replace(/.*kel\/desa[:\s-]*/i, 'Desa ').replace(/.*kecamatan[:\s-]*/i, 'Kec. ').trim();
-                            if (cleanAddrPart.length > 2) addrParts.push(cleanAddrPart);
-                        }
-                    }
-                    if (addrParts.length > 0 && addrInput) {
-                        addrInput.value = addrParts.join(', ');
-                    }
+                    if (parsed.nik && nikInput) nikInput.value = parsed.nik;
+                    if (parsed.name && nameInput) nameInput.value = parsed.name;
+                    if (parsed.job && jobInput) jobInput.value = parsed.job;
+                    if (parsed.address && addrInput) addrInput.value = parsed.address;
                     saveDraftForm();
                     applyOcrFallback();
                     runKtpInputAnomalyChecks(true);
                     if (ocrBadge) {
                         ocrBadge.className = 'px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded';
-                        ocrBadge.innerText = nikFound ? 'OCR Berhasil Membaca KTP' : 'KTP Siap (Lengkapi Manual Jika Perlu)';
+                        ocrBadge.innerText = parsed.nik ? 'OCR Berhasil Membaca KTP' : 'KTP Siap (Periksa Ulang NIK & Nama)';
                     }
-                    showToast('Harap Periksa Kembali Inputan Jika Sesuai, karena jika tidak sesuai maka akan di Tolak.', nikFound ? 'warning' : 'info');
+                    showToast('Harap Periksa Kembali Inputan Jika Sesuai, karena jika tidak sesuai maka akan di Tolak.', parsed.nik ? 'warning' : 'info');
                 }).catch(function (err) {
                     if (laser) laser.classList.add('hidden');
                     applyOcrFallback();
@@ -5154,19 +5408,73 @@
             }
             return false;
         }
+        function isValidIndonesianNikStructure(nikStr) {
+            var s = String(nikStr || '').replace(/[^0-9]/g, '');
+            if (s.length !== 16) return false;
+            var prov = parseInt(s.substring(0, 2), 10);
+            var dd = parseInt(s.substring(6, 8), 10);
+            var mm = parseInt(s.substring(8, 10), 10);
+            if (isNaN(prov) || prov < 11 || prov > 94) return false;
+            var validDay = (dd >= 1 && dd <= 31) || (dd >= 41 && dd <= 71);
+            if (!validDay || mm < 1 || mm > 12) return false;
+            if (/(\d)\1{6,}/.test(s)) return false;
+            return true;
+        }
+        function cleanOcrExtractedName(raw) {
+            var s = String(raw || '');
+            s = s.replace(/\b(tempat|tgl|lahir|jenis|kelamin|gol|darah|alamat|desa|kelurahan|kecamatan|agama|status|perkawinan|pekerjaan|kewarganegaraan|berlaku|seumur|hidup|nik|provinsi|kabupaten|kota)\b.*/i, '');
+            s = s.replace(/[^a-zA-Z\s.,']/g, ' ');
+            s = s.replace(/\s*\.\s*(by|of|di|ke)\b.*$/i, '');
+            s = s.replace(/\s*\.\s*[a-z]{1,2}(\s+[a-z]{1,2})*$/i, '');
+            s = s.replace(/\s+(by|of)\s+[a-z]{1,3}$/i, '');
+            s = s.replace(/^[^a-zA-Z]+|[^a-zA-Z.]+$/g, '');
+            s = s.replace(/\s+/g, ' ').trim();
+            var tokens = s.split(/\s+/).filter(function (tok) {
+                var letters = tok.replace(/[^a-zA-Z]/g, '');
+                if (!letters) return false;
+                if (tok === tok.toLowerCase() && letters.length <= 2) return false;
+                return true;
+            });
+            var joined = tokens.join(' ').trim();
+            return joined.length >= 3 ? joined : '';
+        }
         function parseKtpOcrText(text) {
             var lines = (text || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
             var nikFound = '';
-            var directNik = (text || '').match(/\b\d{16}\b/);
-            if (directNik) {
-                nikFound = directNik[0];
-            } else {
-                for (var k = 0; k < lines.length; k++) {
-                    var candidate = normalizeOcrDigits(lines[k]).replace(/[^0-9]/g, '');
-                    if (candidate.length === 16) { nikFound = candidate; break; }
-                    if (lines[k].toUpperCase().indexOf('NIK') > -1 && candidate.length >= 14) {
-                        nikFound = candidate.substring(0, 16); break;
+            var nikZoneCandidates = [];
+            for (var k = 0; k < lines.length; k++) {
+                var up = lines[k].toUpperCase();
+                var dLine = normalizeOcrDigits(lines[k]).replace(/[^0-9]/g, '');
+                if (up.indexOf('NIK') > -1) {
+                    if (dLine.length >= 16) nikZoneCandidates.push(dLine);
+                    if (k + 1 < lines.length) {
+                        var nextD = normalizeOcrDigits(lines[k + 1]).replace(/[^0-9]/g, '');
+                        if (nextD.length >= 16) nikZoneCandidates.push(nextD);
                     }
+                }
+                if (dLine.length >= 16) nikZoneCandidates.push(dLine);
+            }
+            var rawMatch16 = (text || '').match(/\b\d{16}\b/g) || [];
+            rawMatch16.forEach(function (m16) { nikZoneCandidates.unshift(m16); });
+            for (var c = 0; c < nikZoneCandidates.length && !nikFound; c++) {
+                var cand = nikZoneCandidates[c];
+                if (cand.length === 16 && isValidIndonesianNikStructure(cand)) {
+                    nikFound = cand;
+                    break;
+                }
+                if (cand.length > 16) {
+                    for (var sIdx = 0; sIdx <= cand.length - 16; sIdx++) {
+                        var slice16 = cand.substring(sIdx, sIdx + 16);
+                        if (isValidIndonesianNikStructure(slice16)) {
+                            nikFound = slice16;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (!nikFound) {
+                for (var c2 = 0; c2 < nikZoneCandidates.length; c2++) {
+                    if (nikZoneCandidates[c2].length === 16) { nikFound = nikZoneCandidates[c2]; break; }
                 }
             }
             var nameFound = '';
@@ -5174,17 +5482,27 @@
             var addrParts = [];
             for (var i = 0; i < lines.length; i++) {
                 var lineUpper = lines[i].toUpperCase();
-                if (lineUpper.indexOf('NAMA') > -1 && !nameFound) {
-                    var cleanName = lines[i].replace(/.*nama[:\s-]*/i, '').replace(/[^a-zA-Z\s.,']/g, '').trim();
-                    if (cleanName.length < 3 && i + 1 < lines.length) cleanName = lines[i + 1].replace(/[^a-zA-Z\s.,']/g, '').trim();
-                    if (cleanName.length > 2) nameFound = cleanName;
+                if (/\bNAMA\b/.test(lineUpper) && !nameFound) {
+                    var rawAfterNama = lines[i].replace(/^.*?\bnama\b[:\s-]*/i, '');
+                    var cleanName = cleanOcrExtractedName(rawAfterNama);
+                    if (!cleanName && i + 1 < lines.length) {
+                        cleanName = cleanOcrExtractedName(lines[i + 1]);
+                    }
+                    if (cleanName) nameFound = cleanName;
                 }
-                if ((lineUpper.indexOf('PEKERJAAN') > -1 || lineUpper.indexOf('KERJA') > -1) && !jobFound) {
-                    var cleanJob = lines[i].replace(/.*pekerjaan[:\s-]*/i, '').replace(/.*kerja[:\s-]*/i, '').replace(/[^a-zA-Z\s/]/g, '').trim();
+                if ((/\bPEKERJAAN\b/.test(lineUpper) || lineUpper.indexOf('KERJA') > -1) && !jobFound) {
+                    var cleanJob = lines[i].replace(/^.*?(?:pekerjaan|kerja)[:\s-]*/i, '')
+                        .replace(/\b(kewarganegaraan|berlaku|wni|seumur|status|agama)\b.*/i, '')
+                        .replace(/[^a-zA-Z\s/]/g, ' ').replace(/\s+/g, ' ').trim();
                     if (cleanJob.length > 2) jobFound = cleanJob;
                 }
-                if (lineUpper.indexOf('ALAMAT') > -1 || lineUpper.indexOf('JL') > -1 || lineUpper.indexOf('DUSUN') > -1 || lineUpper.indexOf('DESA') > -1 || lineUpper.indexOf('RT/RW') > -1 || lineUpper.indexOf('KEC') > -1) {
-                    var cleanAddrPart = lines[i].replace(/.*alamat[:\s-]*/i, '').replace(/.*kel\/desa[:\s-]*/i, 'Desa ').replace(/.*kecamatan[:\s-]*/i, 'Kec. ').trim();
+                if (/\bALAMAT\b/.test(lineUpper) || /\bJL\.?\b/.test(lineUpper) || lineUpper.indexOf('DUSUN') > -1 || lineUpper.indexOf('KEL/DESA') > -1 || lineUpper.indexOf('RT/RW') > -1 || /\bKEC(?:AMATAN)?\b/.test(lineUpper)) {
+                    var cleanAddrPart = lines[i]
+                        .replace(/^.*?\balamat\b[:\s-]*/i, '')
+                        .replace(/^.*?kel\/desa[:\s-]*/i, 'Desa ')
+                        .replace(/^.*?kecamatan[:\s-]*/i, 'Kec. ')
+                        .replace(/\b(agama|gol\.?\s*darah|status\s*perkawinan|kewarganegaraan|berlaku\s*hingga)\b.*/i, '')
+                        .replace(/\s+/g, ' ').trim();
                     if (cleanAddrPart.length > 2) addrParts.push(cleanAddrPart);
                 }
             }
@@ -5216,8 +5534,10 @@
                     }
                 }
             }
-            if (name && (name.length < 3 || /\d/.test(name) || hasGibberishChars(name))) {
-                issues.push('Anomali Nama KTP: Terbaca karakter asal/angka atau nama terlalu pendek ("' + name + '").');
+            if (name) {
+                if (name.length < 3 || /\d/.test(name) || hasGibberishChars(name) || /\.\s*[a-z]{1,2}\b/i.test(name) || /\b(nik|alamat|agama|pekerjaan|kelamin|lahir|darah|kewarganegaraan|perkawinan)\b/i.test(name)) {
+                    issues.push('Anomali Nama KTP: Terbaca karakter/label bocor atau angka ("' + name + '"). Harap perbaiki sesuai KTP.');
+                }
             }
             if (job && (job.length < 3 || /\d/.test(job) || hasGibberishChars(job))) {
                 issues.push('Anomali Pekerjaan: Periksa penulisan pekerjaan ("' + job + '") agar tidak asal ketik.');
@@ -5234,6 +5554,19 @@
                 }
             }
             return issues;
+        }
+        function validateKtpFieldsStrictBeforeSubmit(f) {
+            var nikDigits = String(f.nik || '').replace(/[^0-9]/g, '');
+            if (nikDigits.length !== 16 || !isValidIndonesianNikStructure(nikDigits)) {
+                return 'NIK KTP (' + (f.nik || '-') + ') tidak valid dengan standar KTP Indonesia 16 digit. Mohon samakan dengan Foto KTP!';
+            }
+            var issues = collectKtpFieldAnomalies(f);
+            for (var i = 0; i < issues.length; i++) {
+                if (issues[i].indexOf('Anomali Nama KTP') > -1 || issues[i].indexOf('Anomali NIK') > -1) {
+                    return issues[i];
+                }
+            }
+            return '';
         }
         function runKtpInputAnomalyChecks(forceShowBanner) {
             var box = document.getElementById('ktp-ocr-warning-box');
@@ -5528,6 +5861,12 @@
             var tenorVal = tenorSelect ? (parseInt(tenorSelect.value) || 14) : 14;
             if (!nikVal || nikVal.length !== 16 || !/^\d{16}$/.test(nikVal)) { showToast('NIK KTP harus 16 digit yang valid!', 'warning'); return; }
             if (!nameVal) { showToast('Wajib mengisi Nama Lengkap sesuai KTP!', 'warning'); return; }
+            var strictKtpErr = validateKtpFieldsStrictBeforeSubmit({ nik: nikVal, name: nameVal, job: jobVal, parent: parentVal, address: addressVal });
+            if (strictKtpErr) {
+                runKtpInputAnomalyChecks(true);
+                showToast(strictKtpErr, 'error');
+                return;
+            }
             if (!jobVal) { showToast('Wajib mengisi Pekerjaan peminjam!', 'warning'); return; }
             if (!addressVal) { showToast('Wajib mengisi Alamat KTP Lengkap!', 'warning'); return; }
             if (!bankAcc || !bankHolder) { showToast('Wajib melengkapi nomor rekening!', 'warning'); return; }
@@ -5624,7 +5963,7 @@
                 google.script.run
                     .withSuccessHandler(function (res) {
                         btn.disabled = false;
-                        btn.innerHTML = 'SAYA MEMBACA, MENYETUJUI & SAHKAN PERJANJIAN';
+                        btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-1"></i> SETUJUI AKAD &amp; KIRIM PENGAJUAN KE ADMIN';
                         if (res && res.success) {
                             toggleContractModal(false);
                             showToast(res.message, 'success');
@@ -6110,7 +6449,23 @@
                 }).verifyOTPAndResetPassword(email, otp, newPass);
             }
         }
+        function setPublicStandaloneFormChrome(hideChrome) {
+            var hdr = document.getElementById('app-main-header');
+            var ftr = document.getElementById('app-support-footer');
+            if (hdr) hdr.classList.toggle('hidden', !!hideChrome);
+            if (ftr) ftr.classList.toggle('hidden', !!hideChrome);
+            if (hideChrome) {
+                ['b-mobile-bottom-nav', 'st-mobile-bottom-nav', 'agp-mobile-bottom-nav'].forEach(function (nid) {
+                    var el = document.getElementById(nid);
+                    if (el) el.classList.add('hidden');
+                });
+            }
+        }
         function updateMobileBottomNavVisibility() {
+            var vForm = document.getElementById('view-agent-form');
+            var isStandaloneForm = !!(vForm && !vForm.classList.contains('hidden'));
+            setPublicStandaloneFormChrome(isStandaloneForm);
+            if (isStandaloneForm) return;
             var vb = document.getElementById('view-borrower');
             var vs = document.getElementById('view-staff');
             var va = document.getElementById('view-agent');
@@ -6156,12 +6511,12 @@
         }
         function applyStaffRoleAccessUI() {
             var tier = getStaffRoleTier();
-            var allTabs = ['overview', 'applications', 'loans', 'collectors', 'payments', 'agents', 'settings'];
+            var allTabs = ['overview', 'applications', 'loans', 'collectors', 'payments', 'agents', 'investor', 'settings'];
             var allowedTabs = allTabs;
             if (tier === 'collector') {
                 allowedTabs = ['collectors'];
             } else if (tier === 'verifier') {
-                allowedTabs = ['overview', 'applications', 'loans', 'collectors', 'payments', 'agents'];
+                allowedTabs = ['overview', 'applications', 'loans', 'collectors', 'payments', 'agents', 'investor'];
             }
             allTabs.forEach(function (t) {
                 var ok = allowedTabs.indexOf(t) > -1;
@@ -6172,6 +6527,8 @@
             });
             var isOwner = (tier === 'owner');
             var isVerifier = (tier === 'verifier');
+            var invNotesSec = document.getElementById('st-investor-notes-section');
+            if (invNotesSec) invNotesSec.classList.toggle('hidden', !isOwner);
             var btnCheckNik = document.getElementById('st-btn-check-nik');
             var btnExportCsv = document.getElementById('st-btn-export-csv');
             var btnManualLoan = document.getElementById('st-btn-manual-loan');
@@ -7262,7 +7619,7 @@
             else if (tier === 'verifier' && tab === 'settings') tab = 'overview';
             currentStaffTab = tab || 'overview';
             applyStaffRoleAccessUI();
-            ['overview', 'applications', 'loans', 'collectors', 'payments', 'agents', 'settings'].forEach(function (p) {
+            ['overview', 'applications', 'loans', 'collectors', 'payments', 'agents', 'investor', 'settings'].forEach(function (p) {
                 var el = document.getElementById('st-pane-' + p);
                 var btn = document.getElementById('st-tab-btn-' + p);
                 var mBtn = document.getElementById('st-mob-btn-' + p);
@@ -7289,6 +7646,10 @@
             if (currentStaffTab === 'collectors') loadCollectorTasks(false);
             if (currentStaffTab === 'payments') loadPendingPayments(false);
             if (currentStaffTab === 'agents') loadAgentsOverviewData(false);
+            if (currentStaffTab === 'investor') {
+                recalcInvestorSim('capital');
+                if (getStaffRoleTier() === 'owner') loadInvestorWorkspace(false);
+            }
             if (currentStaffTab === 'settings') {
                 loadStaffUsersList(false);
                 loadBlacklistUsersList(false);
@@ -7302,11 +7663,220 @@
                 collectors: '/Penagih',
                 payments: '/VerifikasiTransfer',
                 agents: '/KerjaSamaAgen',
+                investor: '/Investor',
                 settings: '/KelolaSistem'
             };
             syncCleanUrlPath(stPathMap[currentStaffTab] || '/Dashboard', suppressPush);
             updateMobileBottomNavVisibility();
             savePersistentSession(currentUser, currentStaffTab);
+        }
+        var investorWorkspaceCache = null;
+        var investorLoansMap = {};
+        function recalcInvestorSim(mode) {
+            var capEl = document.getElementById('inv-calc-capital');
+            var retEl = document.getElementById('inv-calc-return');
+            var pctEl = document.getElementById('inv-calc-inv-pct');
+            var loanPctEl = document.getElementById('inv-calc-loan-pct');
+            if (!capEl || !retEl || !pctEl || !loanPctEl) return;
+            var cap = parseFloat(String(capEl.value || '').replace(/[^0-9]/g, '')) || 0;
+            var ret = parseFloat(String(retEl.value || '').replace(/[^0-9]/g, '')) || 0;
+            var invPct = parseFloat(pctEl.value) || 0;
+            var loanPct = parseFloat(loanPctEl.value) || 0;
+            if (mode === 'pct' || mode === 'capital') {
+                ret = Math.round(cap * (1 + (invPct / 100)));
+                retEl.value = ret > 0 ? ret.toLocaleString('id-ID') : '0';
+            } else if (mode === 'return') {
+                invPct = cap > 0 ? Math.round(((ret - cap) / cap) * 10000) / 100 : 0;
+                pctEl.value = invPct;
+            }
+            var loanDue = Math.round(cap * (1 + (loanPct / 100)));
+            var ownProfit = loanDue - ret;
+            var ownProfitPct = cap > 0 ? Math.round((ownProfit / cap) * 10000) / 100 : 0;
+            if (document.getElementById('inv-sim-loan-due')) document.getElementById('inv-sim-loan-due').innerText = 'Rp ' + loanDue.toLocaleString('id-ID');
+            if (document.getElementById('inv-sim-inv-pct-lbl')) document.getElementById('inv-sim-inv-pct-lbl').innerText = invPct + '%';
+            if (document.getElementById('inv-sim-inv-return')) document.getElementById('inv-sim-inv-return').innerText = 'Rp ' + ret.toLocaleString('id-ID');
+            var pEl = document.getElementById('inv-sim-owner-profit');
+            if (pEl) {
+                pEl.innerText = (ownProfit < 0 ? '-Rp ' : 'Rp ') + Math.abs(ownProfit).toLocaleString('id-ID');
+                pEl.className = 'text-base font-black ' + (ownProfit >= 0 ? 'text-emerald-800' : 'text-rose-700');
+            }
+            if (document.getElementById('inv-sim-owner-pct')) document.getElementById('inv-sim-owner-pct').innerText = ownProfitPct + '%';
+        }
+        function loadInvestorWorkspace(force) {
+            if (getStaffRoleTier() !== 'owner') return;
+            if (!force && investorWorkspaceCache) {
+                renderInvestorWorkspace(investorWorkspaceCache);
+                return;
+            }
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run.withSuccessHandler(function (res) {
+                    if (res && res.success) {
+                        investorWorkspaceCache = res;
+                        renderInvestorWorkspace(res);
+                    }
+                }).getInvestorWorkspaceData(currentUser ? currentUser.email : '');
+            }
+        }
+        function renderInvestorWorkspace(res) {
+            if (!res) return;
+            var s = res.summary || {};
+            if (document.getElementById('inv-sum-cap')) document.getElementById('inv-sum-cap').innerText = 'Rp ' + (s.totalInvestorCapital || 0).toLocaleString('id-ID');
+            if (document.getElementById('inv-sum-count')) document.getElementById('inv-sum-count').innerText = (s.totalNotes || 0) + ' Loan tercatat';
+            if (document.getElementById('inv-sum-ret')) document.getElementById('inv-sum-ret').innerText = 'Rp ' + (s.totalInvestorReturn || 0).toLocaleString('id-ID');
+            if (document.getElementById('inv-sum-ret-pct')) document.getElementById('inv-sum-ret-pct').innerText = 'Rata-rata ' + (s.avgInvestorReturnPct || 0) + '%';
+            if (document.getElementById('inv-sum-loandue')) document.getElementById('inv-sum-loandue').innerText = 'Rp ' + (s.totalLoanTotalDue || 0).toLocaleString('id-ID');
+            if (document.getElementById('inv-sum-ownadd')) document.getElementById('inv-sum-ownadd').innerText = 'Modal Tambahan Owner: Rp ' + (s.totalOwnerAdditionalCapital || 0).toLocaleString('id-ID');
+            if (document.getElementById('inv-sum-profit')) {
+                var tp = s.totalOwnerRealNetProfit || 0;
+                document.getElementById('inv-sum-profit').innerText = (tp < 0 ? '-Rp ' : 'Rp ') + Math.abs(tp).toLocaleString('id-ID');
+            }
+            if (document.getElementById('inv-sum-profit-pct')) document.getElementById('inv-sum-profit-pct').innerText = 'Margin Real ' + (s.avgOwnerRealProfitPct || 0) + '%';
+            var sel = document.getElementById('inv-note-loan-select');
+            if (sel) {
+                var prevVal = sel.value;
+                sel.innerHTML = '<option value="">-- Pilih Loan dari Database --</option>';
+                investorLoansMap = {};
+                (res.loans || []).forEach(function (l) {
+                    investorLoansMap[l.loanId] = l;
+                    var opt = document.createElement('option');
+                    opt.value = l.loanId;
+                    opt.text = l.loanId + ' • ' + l.borrowerName + ' (Pokok Rp ' + (l.principal || 0).toLocaleString('id-ID') + ' → Tagihan Rp ' + (l.totalLoan || 0).toLocaleString('id-ID') + ')';
+                    sel.appendChild(opt);
+                });
+                if (prevVal && investorLoansMap[prevVal]) sel.value = prevVal;
+            }
+            renderInvestorNotesTable();
+        }
+        function onInvestorLoanSelectChange() {
+            var sel = document.getElementById('inv-note-loan-select');
+            var infoEl = document.getElementById('inv-note-loan-info');
+            var capInp = document.getElementById('inv-note-capital');
+            var lid = sel ? sel.value : '';
+            var loan = investorLoansMap[lid];
+            if (!loan) {
+                if (infoEl) { infoEl.classList.add('hidden'); infoEl.innerHTML = ''; }
+                updateInvestorNoteLiveFormula();
+                return;
+            }
+            if (infoEl) {
+                infoEl.classList.remove('hidden');
+                infoEl.innerHTML = '<div><strong>' + loan.borrowerName + '</strong> (' + loan.status + ')</div>' +
+                    '<div>Pokok Cair: <b>Rp ' + (loan.principal || 0).toLocaleString('id-ID') + '</b> • Bunga Loan: <b>' + (loan.interestPct || 0) + '%</b> • Total Tagihan: <b class="text-navy-dark">Rp ' + (loan.totalLoan || 0).toLocaleString('id-ID') + '</b></div>';
+            }
+            if (capInp && (!capInp.value || !document.getElementById('inv-note-edit-id').value)) {
+                capInp.value = (loan.principal || 0).toLocaleString('id-ID');
+            }
+            updateInvestorNoteLiveFormula();
+        }
+        function updateInvestorNoteLiveFormula() {
+            var lid = document.getElementById('inv-note-loan-select') ? document.getElementById('inv-note-loan-select').value : '';
+            var loan = investorLoansMap[lid];
+            var iCap = parseFloat((document.getElementById('inv-note-capital') ? document.getElementById('inv-note-capital').value : '').replace(/[^0-9]/g, '')) || 0;
+            var iRet = parseFloat((document.getElementById('inv-note-return') ? document.getElementById('inv-note-return').value : '').replace(/[^0-9]/g, '')) || 0;
+            var invPct = iCap > 0 ? Math.round(((iRet - iCap) / iCap) * 10000) / 100 : 0;
+            var lPrinc = loan ? (loan.principal || 0) : iCap;
+            var lDue = loan ? (loan.totalLoan || 0) : 0;
+            var ownAdd = Math.max(0, lPrinc - iCap);
+            var ownProfit = lDue - ownAdd - iRet;
+            var ownProfitPct = lPrinc > 0 ? Math.round((ownProfit / lPrinc) * 10000) / 100 : 0;
+            if (document.getElementById('inv-note-preview-pct')) document.getElementById('inv-note-preview-pct').innerText = invPct + '%';
+            if (document.getElementById('inv-note-preview-ownadd')) document.getElementById('inv-note-preview-ownadd').innerText = 'Rp ' + ownAdd.toLocaleString('id-ID');
+            if (document.getElementById('inv-note-preview-profit')) {
+                document.getElementById('inv-note-preview-profit').innerText = (ownProfit < 0 ? '-Rp ' : 'Rp ') + Math.abs(ownProfit).toLocaleString('id-ID') + ' (' + ownProfitPct + '%)';
+            }
+        }
+        function resetInvestorNoteForm() {
+            if (document.getElementById('inv-note-edit-id')) document.getElementById('inv-note-edit-id').value = '';
+            if (document.getElementById('form-investor-note')) document.getElementById('form-investor-note').reset();
+            if (document.getElementById('inv-note-loan-info')) document.getElementById('inv-note-loan-info').classList.add('hidden');
+            if (document.getElementById('btn-inv-note-submit')) document.getElementById('btn-inv-note-submit').innerText = 'Simpan Catatan Investor';
+            if (document.getElementById('btn-inv-note-cancel')) document.getElementById('btn-inv-note-cancel').classList.add('hidden');
+            updateInvestorNoteLiveFormula();
+        }
+        function handleSaveInvestorNote(e) {
+            e.preventDefault();
+            var btn = document.getElementById('btn-inv-note-submit');
+            if (btn) { btn.disabled = true; btn.innerText = 'Menyimpan...'; }
+            var payload = {
+                noteId: document.getElementById('inv-note-edit-id') ? document.getElementById('inv-note-edit-id').value : '',
+                loanId: document.getElementById('inv-note-loan-select').value,
+                investorName: document.getElementById('inv-note-investor-name').value.trim(),
+                investorCapital: document.getElementById('inv-note-capital').value.replace(/[^0-9]/g, ''),
+                investorReturnAmount: document.getElementById('inv-note-return').value.replace(/[^0-9]/g, ''),
+                notes: document.getElementById('inv-note-remarks').value.trim()
+            };
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run
+                    .withSuccessHandler(function (res) {
+                        if (btn) { btn.disabled = false; btn.innerText = 'Simpan Catatan Investor'; }
+                        showToast((res && res.message) || 'Tersimpan.', res && res.success ? 'success' : 'error');
+                        if (res && res.success) {
+                            resetInvestorNoteForm();
+                            investorWorkspaceCache = null;
+                            loadInvestorWorkspace(true);
+                        }
+                    })
+                    .withFailureHandler(function (err) {
+                        if (btn) { btn.disabled = false; btn.innerText = 'Simpan Catatan Investor'; }
+                        showToast('Gagal menyimpan catatan investor: ' + (err && err.message ? err.message : err), 'error');
+                    })
+                    .saveInvestorLoanNote(payload, currentUser ? currentUser.email : '');
+            }
+        }
+        function editInvestorNoteItem(noteId) {
+            var notes = (investorWorkspaceCache && investorWorkspaceCache.notes) || [];
+            var item = null;
+            for (var i = 0; i < notes.length; i++) {
+                if (notes[i].noteId === noteId) { item = notes[i]; break; }
+            }
+            if (!item) return;
+            document.getElementById('inv-note-edit-id').value = item.noteId;
+            document.getElementById('inv-note-loan-select').value = item.loanId;
+            onInvestorLoanSelectChange();
+            document.getElementById('inv-note-investor-name').value = item.investorName || '';
+            document.getElementById('inv-note-capital').value = (item.investorCapital || 0).toLocaleString('id-ID');
+            document.getElementById('inv-note-return').value = (item.investorReturnAmount || 0).toLocaleString('id-ID');
+            document.getElementById('inv-note-remarks').value = item.notes || '';
+            document.getElementById('btn-inv-note-submit').innerText = 'Update Catatan Investor';
+            document.getElementById('btn-inv-note-cancel').classList.remove('hidden');
+            updateInvestorNoteLiveFormula();
+        }
+        function deleteInvestorNoteItem(noteId) {
+            showNiceConfirm('Hapus catatan investor ' + noteId + '? (Tidak memengaruhi sheet Loans)', function () {
+                if (typeof google !== 'undefined' && google.script && google.script.run) {
+                    google.script.run.withSuccessHandler(function (res) {
+                        showToast((res && res.message) || 'Terhapus.', res && res.success ? 'success' : 'error');
+                        if (res && res.success) {
+                            investorWorkspaceCache = null;
+                            loadInvestorWorkspace(true);
+                        }
+                    }).deleteInvestorLoanNote(noteId, currentUser ? currentUser.email : '');
+                }
+            }, { title: 'Hapus Catatan Investor', tone: 'danger', okText: 'Ya, Hapus' });
+        }
+        function renderInvestorNotesTable() {
+            var tb = document.getElementById('inv-notes-tbody');
+            if (!tb) return;
+            var q = (document.getElementById('inv-notes-search') ? document.getElementById('inv-notes-search').value : '').trim().toLowerCase();
+            var list = ((investorWorkspaceCache && investorWorkspaceCache.notes) || []).filter(function (n) {
+                if (!q) return true;
+                var hay = ((n.noteId || '') + ' ' + (n.loanId || '') + ' ' + (n.borrowerName || '') + ' ' + (n.investorName || '') + ' ' + (n.notes || '')).toLowerCase();
+                return hay.indexOf(q) > -1;
+            });
+            if (list.length === 0) {
+                tb.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400 italic">Belum ada catatan Loan Investor.</td></tr>';
+                return;
+            }
+            tb.innerHTML = list.map(function (n) {
+                var pCls = (n.ownerNetProfit || 0) >= 0 ? 'text-emerald-700' : 'text-rose-700';
+                return '<tr class="hover:bg-slate-50">' +
+                    '<td class="p-2.5" data-label="Loan & Debitur"><strong class="font-mono text-navy-dark block">' + n.loanId + '</strong><span class="font-bold text-slate-700 block">' + n.borrowerName + '</span><span class="text-[10px] text-slate-500">Pokok Rp ' + (n.loanPrincipal || 0).toLocaleString('id-ID') + ' → Tagihan Rp ' + (n.loanTotalDue || 0).toLocaleString('id-ID') + ' (' + (n.loanInterestPct || 0) + '%)</span></td>' +
+                    '<td class="p-2.5" data-label="Investor"><strong class="text-indigo-900 block">' + n.investorName + '</strong><span class="text-[10px] text-slate-600 block">Modal: Rp ' + (n.investorCapital || 0).toLocaleString('id-ID') + '</span>' + (n.ownerAdditionalCapital > 0 ? ('<span class="text-[10px] text-amber-700 block">+Modal Owner: Rp ' + n.ownerAdditionalCapital.toLocaleString('id-ID') + '</span>') : '') + '</td>' +
+                    '<td class="p-2.5" data-label="Kembali Investor"><strong class="text-indigo-800 block">Rp ' + (n.investorReturnAmount || 0).toLocaleString('id-ID') + '</strong><span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 font-bold text-[10px] inline-block mt-0.5">' + (n.investorReturnPct || 0) + '% Return</span></td>' +
+                    '<td class="p-2.5" data-label="Profit Real Owner"><strong class="' + pCls + ' block">' + ((n.ownerNetProfit || 0) < 0 ? '-Rp ' : 'Rp ') + Math.abs(n.ownerNetProfit || 0).toLocaleString('id-ID') + '</strong><span class="text-[10px] font-bold ' + pCls + '">' + (n.ownerNetProfitPct || 0) + '% Profit Real</span>' + (n.notes ? ('<span class="block text-[10px] text-slate-400">' + n.notes + '</span>') : '') + '</td>' +
+                    '<td class="p-2.5 text-right" data-label="Aksi"><div class="flex justify-end gap-1"><button type="button" onclick="editInvestorNoteItem(\'' + n.noteId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded text-[10px] font-bold">Edit</button><button type="button" onclick="deleteInvestorNoteItem(\'' + n.noteId + '\')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded text-[10px] font-bold">Hapus</button></div></td>' +
+                    '</tr>';
+            }).join('');
         }
         function handleExportLoansCsv() {
             if (typeof google !== 'undefined' && google.script && google.script.run) {
@@ -8410,16 +8980,51 @@
         }
         function switchOwnerAgentSubTab(tab) {
             currentOwnerAgentSubTab = tab || 'mitra';
-            ['mitra', 'debitur', 'mutasi'].forEach(function (k) {
+            ['mitra', 'debitur', 'mutasi', 'setor'].forEach(function (k) {
                 var pane = document.getElementById('st-agtab-' + k);
                 var btn = document.getElementById('st-agbtn-' + k);
                 if (pane) pane.classList.toggle('hidden', k !== currentOwnerAgentSubTab);
                 if (btn) {
                     btn.className = (k === currentOwnerAgentSubTab)
-                        ? 'px-3 py-1.5 rounded-xl bg-navy-card text-white font-bold text-[11px] transition'
-                        : 'px-3 py-1.5 rounded-xl text-slate-600 hover:bg-white font-bold text-[11px] transition';
+                        ? 'flex-1 sm:flex-initial whitespace-nowrap px-3 py-1.5 rounded-xl bg-navy-card text-white font-bold text-[11px] transition'
+                        : 'flex-1 sm:flex-initial whitespace-nowrap px-3 py-1.5 rounded-xl text-slate-600 hover:bg-white font-bold text-[11px] transition';
                 }
             });
+        }
+        function buildAgentModalBatchMap(txs) {
+            var chron = (txs || []).slice().reverse();
+            var perAgentCount = {};
+            var byTxId = {};
+            var byAgentList = {};
+            chron.forEach(function (t) {
+                if (t.txType === 'ModalMasuk' && t.status !== 'Dihapus') {
+                    var aid = t.agentId || '';
+                    perAgentCount[aid] = (perAgentCount[aid] || 0) + 1;
+                    var no = perAgentCount[aid];
+                    var info = {
+                        batchNo: no,
+                        txId: t.txId,
+                        agentId: aid,
+                        principal: t.principalAmount || 0,
+                        ownerRatePct: t.ownerRatePct || 30,
+                        ownerDueTotal: t.ownerDueTotal || Math.round((t.principalAmount || 0) * (1 + ((t.ownerRatePct || 30) / 100))),
+                        dueDate: t.dueDate || '-',
+                        tenorDays: t.tenorDays || 14,
+                        createdAt: t.createdAt || '-',
+                        repaidVerified: 0
+                    };
+                    byTxId[t.txId] = info;
+                    if (!byAgentList[aid]) byAgentList[aid] = [];
+                    byAgentList[aid].push(info);
+                }
+            });
+            chron.forEach(function (t) {
+                if (t.txType === 'SetoranKeOwner' && t.status === 'Terverifikasi') {
+                    var target = (t.fundTxId && byTxId[t.fundTxId]) ? byTxId[t.fundTxId] : ((byAgentList[t.agentId] && byAgentList[t.agentId][0]) || null);
+                    if (target) target.repaidVerified += (t.principalAmount || 0);
+                }
+            });
+            return { byTxId: byTxId, byAgentList: byAgentList };
         }
         function findCachedAgent(agentId) {
             var list = (liveAgentsCacheList && liveAgentsCacheList.length)
@@ -8469,6 +9074,7 @@
             agmPageState.totalPages = totalPages;
             var slice = agmPageState.pageSize === 'ALL' ? filtered : filtered.slice((agmPageState.page - 1) * ps, ((agmPageState.page - 1) * ps) + ps);
             var agHtml = '';
+            var batchLookup = buildAgentModalBatchMap(liveAgentTxsCacheList);
             slice.forEach(function (a) {
                 var st = (a.status || 'Aktif').trim();
                 var stCls = st === 'Blacklist' ? 'bg-rose-600 text-white' : (st === 'Nonaktif' ? 'bg-slate-200 text-slate-700' : 'bg-emerald-100 text-emerald-800');
@@ -8484,15 +9090,26 @@
                 var agPhLine = agWaNum
                     ? '<a href="https://api.whatsapp.com/send?phone=' + agWaNum + '" target="_blank" class="block text-[10px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-phone text-[9px] mr-0.5"></i> ' + agPhDisp + '</a>'
                     : '<span class="block text-[10px] text-slate-400"><i class="fa-solid fa-phone text-[9px] mr-0.5"></i> ' + agPhDisp + '</span>';
+                var agBatches = batchLookup.byAgentList[a.agentId] || [];
+                var batchLinesHtml = '';
+                if (agBatches.length > 0) {
+                    batchLinesHtml = '<span class="block text-[10px] font-bold text-purple-800 mb-0.5">' + agBatches.length + 'x Penyaluran Modal</span>' +
+                        agBatches.slice(-3).map(function (b) {
+                            var doneTag = b.repaidVerified >= b.ownerDueTotal ? ' <span class="text-emerald-700 font-bold">✓</span>' : '';
+                            return '<span class="block text-[10px] text-slate-600 font-mono">Ke-' + b.batchNo + ': Rp ' + b.principal.toLocaleString('id-ID') + ' (<b class="text-purple-700">' + b.ownerRatePct + '%</b>)' + doneTag + '</span>';
+                        }).join('');
+                } else {
+                    batchLinesHtml = '<strong class="text-purple-700">' + a.ownerRatePct + '%</strong><span class="block text-[10px] text-slate-400">1x Penyaluran</span>';
+                }
                 agHtml += '<tr class="hover:bg-slate-50">' +
-                    '<td class="p-2.5" data-label="Agen & NIK"><div class="flex items-center gap-2">' + renderAvatarThumb(a.photoUrl, a.fullName) + '<div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><strong>' + a.fullName + '</strong><span class="px-1.5 py-0.5 rounded text-[9px] font-bold ' + stCls + '">' + st + '</span></div><span class="block text-[10px] text-slate-500 break-all"><i class="fa-solid fa-envelope text-sky-600 text-[9px] mr-0.5"></i> ' + a.email + ' • ' + a.agentId + '</span>' + agPhLine + nikTag + '</div></div></td>' +
+                    '<td class="p-2.5" data-label="Profil Agen & NIK"><div class="flex items-center gap-2">' + renderAvatarThumb(a.photoUrl, a.fullName) + '<div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><strong>' + a.fullName + '</strong><span class="px-1.5 py-0.5 rounded text-[9px] font-bold ' + stCls + '">' + st + '</span></div><span class="block text-[10px] text-slate-500 break-all"><i class="fa-solid fa-envelope text-sky-600 text-[9px] mr-0.5"></i> ' + a.email + ' • ' + a.agentId + '</span>' + agPhLine + nikTag + '</div></div></td>' +
                     '<td class="p-2.5 font-bold" data-label="Modal & Tersalur">Rp ' + (a.allocatedCapital || 0).toLocaleString('id-ID') + '<span class="block text-[10px] text-amber-700">Tersalur: Rp ' + (a.disbursedPrincipal || 0).toLocaleString('id-ID') + '</span><span class="block text-[10px] text-emerald-600">Sisa: Rp ' + (a.availableAgentCapital || 0).toLocaleString('id-ID') + '</span></td>' +
-                    '<td class="p-2.5" data-label="Bunga Owner"><strong class="text-purple-700">' + a.ownerRatePct + '%</strong><span class="block text-[10px] text-slate-400">JTP di Mutasi</span></td>' +
+                    '<td class="p-2.5" data-label="Penyaluran & Bunga">' + batchLinesHtml + '</td>' +
                     '<td class="p-2.5 font-bold text-emerald-700" data-label="Setor Kembali">Rp ' + (a.totalRepaidToOwner || 0).toLocaleString('id-ID') + '</td>' +
                     '<td class="p-2.5 text-right" data-label="Aksi">' +
                     '<div class="flex flex-wrap justify-end gap-1">' +
                     (getStaffRoleTier() === 'owner' ? ('<button type="button" onclick="openTopupAgentModal(\'' + a.agentId + '\')" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded text-[10px]" title="Top-Up Dana Baru">+ Top-Up</button>') : '') +
-                    '<button type="button" onclick="openOwnerAgentReportModal(\'' + a.agentId + '\')" class="px-2 py-1 bg-navy-card hover:bg-navy-dark text-white font-bold rounded text-[10px]"><i class="fa-solid fa-file-contract"></i> Laporan</button>' +
+                    '<button type="button" onclick="openOwnerAgentReportModal(\'' + a.agentId + '\')" class="px-2 py-1 bg-navy-card hover:bg-navy-dark text-white font-bold rounded text-[10px]"><i class="fa-solid fa-id-card"></i> Profil &amp; Akad</button>' +
                     (getStaffRoleTier() === 'owner' ? ('<button type="button" onclick="openEditAgentModal(\'' + a.agentId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold rounded text-[10px]">Edit</button>' + blBtn + '<button type="button" onclick="deleteAgentAdmin(\'' + a.agentId + '\', \'' + (a.fullName || '').replace(/'/g, '') + '\')" class="px-2 py-1 bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 font-bold rounded text-[10px]" title="Hapus Agen"><i class="fa-solid fa-trash"></i></button>') : '') +
                     '</div>' +
                     '</td></tr>';
@@ -8504,12 +9121,15 @@
             if (resetPage) agdebPageState.page = 1;
             var stFilter = document.getElementById('agdeb-status') ? document.getElementById('agdeb-status').value : 'Aktif';
             var q = (document.getElementById('agdeb-search') ? document.getElementById('agdeb-search').value : '').trim().toLowerCase();
+            var batchLookup = buildAgentModalBatchMap(liveAgentTxsCacheList);
             var filtered = (liveAgentTxsCacheList || []).filter(function (t) {
                 if (t.txType !== 'Penyaluran') return false;
                 if (stFilter === 'Lunas' && t.status !== 'Lunas') return false;
                 if (stFilter === 'Aktif' && (t.status === 'Lunas' || t.status === 'Ditolak')) return false;
                 if (q) {
-                    var hay = ((t.txId || '') + ' ' + (t.borrowerName || '') + ' ' + (t.borrowerNik || '') + ' ' + (t.borrowerPhone || '') + ' ' + (t.agentId || '') + ' ' + (t.fundTxId || '')).toLowerCase();
+                    var agObj = findCachedAgent(t.agentId);
+                    var agNameStr = agObj ? (agObj.fullName || '') : '';
+                    var hay = ((t.txId || '') + ' ' + (t.borrowerName || '') + ' ' + (t.borrowerNik || '') + ' ' + (t.borrowerPhone || '') + ' ' + (t.agentId || '') + ' ' + agNameStr + ' ' + (t.fundTxId || '')).toLowerCase();
                     if (hay.indexOf(q) === -1) return false;
                 }
                 return true;
@@ -8535,6 +9155,14 @@
                 var debPhoneLine = debWaDigits
                     ? '<a href="https://api.whatsapp.com/send?phone=' + debWaDigits + '" target="_blank" class="inline-flex items-center gap-1 text-[10px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-phone text-[9px]"></i> ' + debPhoneDisp + '</a>'
                     : '<span class="text-[10px] text-slate-400"><i class="fa-solid fa-phone text-[9px] mr-0.5"></i> ' + debPhoneDisp + '</span>';
+                var agOwner = findCachedAgent(t.agentId);
+                var agNameDisplay = agOwner ? agOwner.fullName : (t.agentId || 'Agen');
+                var agBadgeBtn = '<button type="button" onclick="openOwnerAgentReportModal(\'' + (t.agentId || '') + '\')" class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 hover:bg-purple-100 text-navy-dark border border-slate-200 text-[10px] font-bold transition" title="Lihat Profil Agen Pembina">' +
+                    '<i class="fa-solid fa-user-tie text-purple-700 text-[9px]"></i> Dari Agen: <b>' + agNameDisplay + '</b> <span class="font-mono text-slate-500">(' + (t.agentId || '-') + ')</span></button>';
+                var bRefInfo = t.fundTxId && batchLookup.byTxId[t.fundTxId] ? batchLookup.byTxId[t.fundTxId] : null;
+                var batchTagLine = t.fundTxId
+                    ? ('<span class="block text-purple-700 font-bold">' + (bRefInfo ? ('Ke-' + bRefInfo.batchNo + ' • ') : '') + t.fundTxId + '</span>')
+                    : '';
                 var debJtpLine = '';
                 if (t.status === 'Lunas') {
                     debJtpLine = '<span class="block text-emerald-700 font-bold">Lunas' + (t.paidOffDate ? ' (' + t.paidOffDate + ')' : '') + '</span>';
@@ -8554,12 +9182,12 @@
                     debJtpLine = '<button type="button" onclick="openJtpCountdownByKey(\'' + debJtpKey.replace(/'/g, '') + '\')" class="mt-0.5 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[10px] cursor-pointer" title="Klik detail hitung mundur JTP"><i class="fa-solid fa-hourglass-half text-[9px]"></i> JTP: ' + (t.dueDate || '-') + '</button>';
                 }
                 debHtml += '<tr class="hover:bg-slate-50">' +
-                    '<td class="p-2 font-mono text-[10px]" data-label="ID / JTP"><div>' + t.txId + '<span class="block text-slate-400">' + (t.createdAt || '-') + '</span>' + debJtpLine + (t.fundTxId ? '<span class="block text-purple-700">Batch: ' + t.fundTxId + '</span>' : '') + '</div></td>' +
-                    '<td class="p-2" data-label="Debitur"><div class="flex items-center gap-2">' + renderAvatarThumb(t.selfieImage || '', t.borrowerName) + '<div class="min-w-0"><strong>' + t.borrowerName + '</strong><span class="block text-[10px] font-mono text-slate-400">NIK: ' + (t.borrowerNik || '-') + '</span><span class="block">' + debPhoneLine + ' <span class="text-[10px] text-slate-400">• ' + t.agentId + '</span></span></div></div></td>' +
+                    '<td class="p-2 font-mono text-[10px]" data-label="ID / Batch / JTP"><div>' + t.txId + '<span class="block text-slate-400">' + (t.createdAt || '-') + '</span>' + debJtpLine + batchTagLine + '</div></td>' +
+                    '<td class="p-2" data-label="Debitur & Agen"><div class="flex items-start gap-2">' + renderAvatarThumb(t.selfieImage || '', t.borrowerName) + '<div class="min-w-0"><strong>' + t.borrowerName + '</strong><span class="block text-[10px] font-mono text-slate-400">NIK: ' + (t.borrowerNik || '-') + '</span><span class="block">' + debPhoneLine + '</span>' + agBadgeBtn + '</div></div></td>' +
                     '<td class="p-2" data-label="Nominal"><strong>Pokok: Rp ' + (t.principalAmount || 0).toLocaleString('id-ID') + '</strong><span class="block text-[10px] text-emerald-700 font-bold">Tagihan (' + t.agentRatePct + '%): Rp ' + bDue.toLocaleString('id-ID') + '</span></td>' +
                     '<td class="p-2" data-label="Status"><span class="px-2 py-0.5 rounded font-bold text-[10px] ' + stBadge + '">' + t.status + '</span></td>' +
                     '<td class="p-2 text-right" data-label="Aksi"><div class="flex flex-wrap justify-end gap-1">' +
-                    '<button type="button" onclick="openAgentBorrowerFilesModal(\'' + t.txId + '\')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-navy-dark font-bold rounded text-[10px]">Berkas</button>' +
+                    '<button type="button" onclick="openAgentBorrowerFilesModal(\'' + t.txId + '\')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-navy-dark font-bold rounded text-[10px]">Detail &amp; Berkas</button>' +
                     (getStaffRoleTier() === 'owner' ? ('<button type="button" onclick="openEditAgentTxModal(\'' + t.txId + '\')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold rounded text-[10px]">Edit</button><button type="button" onclick="deleteAgentTxConfirm(\'' + t.txId + '\', true)" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded text-[10px]">Hapus</button>' + lunasBtn) : '') +
                     waBtn +
                     '</div></td></tr>';
@@ -8571,10 +9199,13 @@
         function renderOwnerAgentMutasiTable(resetPage) {
             if (resetPage) agmutPageState.page = 1;
             var q = (document.getElementById('agmut-search') ? document.getElementById('agmut-search').value : '').trim().toLowerCase();
+            var batchLookup = buildAgentModalBatchMap(liveAgentTxsCacheList);
             var filtered = (liveAgentTxsCacheList || []).filter(function (t) {
-                if (t.txType === 'Penyaluran') return false;
+                if (t.txType !== 'ModalMasuk') return false;
                 if (q) {
-                    var hay = ((t.txId || '') + ' ' + (t.txType || '') + ' ' + (t.borrowerName || '') + ' ' + (t.agentId || '') + ' ' + (t.fundTxId || '') + ' ' + (t.notes || '')).toLowerCase();
+                    var bInf = batchLookup.byTxId[t.txId];
+                    var tahapStr = bInf ? ('ke-' + bInf.batchNo) : '';
+                    var hay = ((t.txId || '') + ' ' + tahapStr + ' ' + (t.borrowerName || '') + ' ' + (t.agentId || '') + ' ' + (t.notes || '')).toLowerCase();
                     if (hay.indexOf(q) === -1) return false;
                 }
                 return true;
@@ -8588,25 +9219,69 @@
             var slice = agmutPageState.pageSize === 'ALL' ? filtered : filtered.slice((agmutPageState.page - 1) * ps, ((agmutPageState.page - 1) * ps) + ps);
             var mutHtml = '';
             slice.forEach(function (t) {
-                var actBtn = (t.txType === 'SetoranKeOwner' && t.status === 'Pending Verifikasi')
-                    ? '<button type="button" onclick="verifyAgentTx(\'' + t.txId + '\', true)" class="px-2 py-1 bg-emerald-600 text-white rounded text-[10px] font-bold">Verifikasi Setoran</button>'
-                    : '<span class="text-[10px] text-slate-400">-</span>';
-                var proofBtn = t.proofImage
-                    ? '<button type="button" onclick="previewImageModal(\'' + t.proofImage.replace(/'/g, "\\'") + '\')" class="ml-1 px-2 py-1 bg-sky-50 text-sky-700 border border-sky-200 rounded text-[10px] font-bold">Bukti</button>'
-                    : '';
-                var jtpNote = t.txType === 'ModalMasuk'
-                    ? '<span class="block text-amber-700 font-bold">JTP: ' + (t.dueDate || '-') + ' (' + (t.tenorDays || 14) + ' Hr • ' + (t.ownerRatePct || 30) + '%)</span>'
-                    : (t.fundTxId ? '<span class="block text-purple-700 font-semibold">Untuk Batch: ' + t.fundTxId + '</span>' : '');
-                var noteLine = (t.txType === 'SetoranKeOwner' && t.notes) ? '<span class="block text-slate-500 text-[10px]">' + t.notes + '</span>' : '';
+                var bInf = batchLookup.byTxId[t.txId] || { batchNo: 1, repaidVerified: 0 };
+                var ownerDue = t.ownerDueTotal || Math.round((t.principalAmount || 0) * (1 + ((t.ownerRatePct || 30) / 100)));
+                var paidBatch = bInf.repaidVerified || 0;
+                var remBatch = Math.max(0, ownerDue - paidBatch);
+                var isSettledBatch = remBatch <= 0;
+                var stBadge = isSettledBatch
+                    ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">Lunas ✓</span>'
+                    : '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">Aktif Berjalan</span>';
+                var agOwner = findCachedAgent(t.agentId);
                 mutHtml += '<tr class="hover:bg-slate-50">' +
-                    '<td class="p-2 font-mono text-[10px]" data-label="ID / JTP">' + t.txId + '<span class="block font-sans font-bold text-navy-dark">' + t.txType + '</span><span class="block text-slate-400">' + (t.createdAt || '') + '</span>' + jtpNote + '</td>' +
-                    '<td class="p-2" data-label="Agen"><strong>' + t.borrowerName + '</strong><span class="block text-[10px] text-slate-400">' + t.agentId + '</span>' + noteLine + '</td>' +
-                    '<td class="p-2" data-label="Nominal">Pokok: <strong>Rp ' + (t.principalAmount || 0).toLocaleString('id-ID') + '</strong><span class="block text-[10px] text-purple-700">Hak Owner: Rp ' + (t.ownerDueTotal || 0).toLocaleString('id-ID') + '</span></td>' +
-                    '<td class="p-2" data-label="Status"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold text-[10px]">' + t.status + '</span></td>' +
-                    '<td class="p-2 text-right" data-label="Aksi"><div class="flex flex-wrap justify-start md:justify-end gap-1">' + actBtn + proofBtn + '</div></td></tr>';
+                    '<td class="p-2 font-mono text-[10px]" data-label="Tahap / ID & JTP"><span class="inline-block px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 font-sans font-extrabold text-[9px] mb-0.5">Penyaluran ke-' + bInf.batchNo + '</span><strong class="block text-navy-dark">' + t.txId + '</strong><span class="block text-slate-400">' + (t.createdAt || '') + '</span><span class="block text-amber-700 font-bold">JTP: ' + (t.dueDate || '-') + ' (' + (t.tenorDays || 14) + ' Hr • ' + (t.ownerRatePct || 30) + '%)</span></td>' +
+                    '<td class="p-2" data-label="Agen"><div class="flex items-center gap-2">' + renderAvatarThumb(agOwner ? agOwner.photoUrl : '', t.borrowerName) + '<div><strong>' + t.borrowerName + '</strong><span class="block text-[10px] text-slate-400">' + t.agentId + '</span></div></div></td>' +
+                    '<td class="p-2" data-label="Modal & Kewajiban">Pokok: <strong>Rp ' + (t.principalAmount || 0).toLocaleString('id-ID') + '</strong><span class="block text-[10px] text-purple-700 font-bold">Wajib Setor (' + (t.ownerRatePct || 30) + '%): Rp ' + ownerDue.toLocaleString('id-ID') + '</span></td>' +
+                    '<td class="p-2" data-label="Progres Setor"><span class="block text-[10px] text-emerald-700 font-bold">Disetor: Rp ' + paidBatch.toLocaleString('id-ID') + '</span><span class="block text-[10px] text-rose-700 font-bold">Sisa: Rp ' + remBatch.toLocaleString('id-ID') + '</span></td>' +
+                    '<td class="p-2 text-right" data-label="Akad & Status"><div class="flex flex-wrap justify-end items-center gap-1">' + stBadge +
+                    '<button type="button" onclick="openOwnerAgentReportModal(\'' + t.agentId + '\', \'' + t.txId + '\')" class="px-2 py-1 bg-navy-card hover:bg-navy-dark text-white rounded text-[10px] font-bold">Lihat Akad</button></div></td></tr>';
             });
-            document.getElementById('ag-tx-tbody').innerHTML = mutHtml || '<tr><td colspan="5" class="p-4 text-center text-slate-400 italic">Tidak ada mutasi modal atau setoran.</td></tr>';
+            document.getElementById('ag-tx-tbody').innerHTML = mutHtml || '<tr><td colspan="5" class="p-4 text-center text-slate-400 italic">Belum ada mutasi penyaluran modal ke agen.</td></tr>';
             renderPaginationBar('agmut-pagination-bar', agmutPageState, 'agmut');
+        }
+        function renderOwnerAgentSetorTable(resetPage) {
+            if (resetPage) agsetorPageState.page = 1;
+            var q = (document.getElementById('agsetor-search') ? document.getElementById('agsetor-search').value : '').trim().toLowerCase();
+            var batchLookup = buildAgentModalBatchMap(liveAgentTxsCacheList);
+            var filtered = (liveAgentTxsCacheList || []).filter(function (t) {
+                if (t.txType !== 'SetoranKeOwner') return false;
+                if (q) {
+                    var hay = ((t.txId || '') + ' ' + (t.borrowerName || '') + ' ' + (t.agentId || '') + ' ' + (t.fundTxId || '') + ' ' + (t.notes || '')).toLowerCase();
+                    if (hay.indexOf(q) === -1) return false;
+                }
+                return true;
+            });
+            var totalItems = filtered.length;
+            var ps = agsetorPageState.pageSize === 'ALL' ? Math.max(totalItems, 1) : (parseInt(agsetorPageState.pageSize, 10) || 10);
+            var totalPages = Math.max(1, Math.ceil(totalItems / ps));
+            if (agsetorPageState.page > totalPages) agsetorPageState.page = totalPages;
+            agsetorPageState.totalItems = totalItems;
+            agsetorPageState.totalPages = totalPages;
+            var slice = agsetorPageState.pageSize === 'ALL' ? filtered : filtered.slice((agsetorPageState.page - 1) * ps, ((agsetorPageState.page - 1) * ps) + ps);
+            var setHtml = '';
+            slice.forEach(function (t) {
+                var bInf = t.fundTxId ? batchLookup.byTxId[t.fundTxId] : null;
+                var targetBatchLabel = t.fundTxId
+                    ? ('<span class="px-2 py-0.5 rounded bg-purple-100 text-purple-900 font-bold text-[10px] inline-block">' + (bInf ? ('Penyaluran ke-' + bInf.batchNo + ' • ') : '') + t.fundTxId + '</span>' + (bInf ? ('<span class="block text-[10px] text-slate-500 mt-0.5">Pokok Rp ' + bInf.principal.toLocaleString('id-ID') + ' (' + bInf.ownerRatePct + '%)</span>') : ''))
+                    : '<span class="text-[10px] text-slate-400">Setoran Umum Agen</span>';
+                var actBtn = (t.status === 'Pending Verifikasi')
+                    ? '<button type="button" onclick="verifyAgentTx(\'' + t.txId + '\', true)" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-[10px] font-bold">Verifikasi</button>'
+                    : '';
+                var proofBtn = t.proofImage
+                    ? '<button type="button" onclick="previewImageModal(\'' + t.proofImage.replace(/'/g, "\\'") + '\')" class="px-2 py-1 bg-sky-50 text-sky-700 border border-sky-200 rounded text-[10px] font-bold">Bukti</button>'
+                    : '';
+                var stCls = t.status === 'Terverifikasi' ? 'bg-emerald-100 text-emerald-800' : (t.status === 'Ditolak' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800');
+                var agOwner = findCachedAgent(t.agentId);
+                setHtml += '<tr class="hover:bg-slate-50">' +
+                    '<td class="p-2 font-mono text-[10px]" data-label="ID Setoran"><strong>' + t.txId + '</strong><span class="block text-slate-400">' + (t.createdAt || '') + '</span></td>' +
+                    '<td class="p-2" data-label="Agen"><div class="flex items-center gap-2">' + renderAvatarThumb(agOwner ? agOwner.photoUrl : '', t.borrowerName) + '<div><strong>' + t.borrowerName + '</strong><span class="block text-[10px] text-slate-400">' + t.agentId + '</span>' + (t.notes ? ('<span class="block text-[10px] text-slate-500">' + t.notes + '</span>') : '') + '</div></div></td>' +
+                    '<td class="p-2" data-label="Untuk Penyaluran">' + targetBatchLabel + '</td>' +
+                    '<td class="p-2 font-bold text-emerald-700" data-label="Nominal Setoran">Rp ' + (t.principalAmount || 0).toLocaleString('id-ID') + '</td>' +
+                    '<td class="p-2 text-right" data-label="Status & Bukti"><div class="flex flex-wrap justify-start md:justify-end items-center gap-1"><span class="px-2 py-0.5 rounded font-bold text-[10px] ' + stCls + '">' + t.status + '</span>' + actBtn + proofBtn + '</div></td></tr>';
+            });
+            var tbSet = document.getElementById('ag-setor-admin-tbody');
+            if (tbSet) tbSet.innerHTML = setHtml || '<tr><td colspan="5" class="p-4 text-center text-slate-400 italic">Belum ada setoran agen ke Owner.</td></tr>';
+            renderPaginationBar('agsetor-pagination-bar', agsetorPageState, 'agsetor');
         }
         function exportOwnerAgentSectionCsv(section) {
             var esc = function (v) { return '"' + String(v === undefined || v === null ? '' : v).replace(/"/g, '""') + '"'; };
@@ -8629,14 +9304,22 @@
                     lines.push([t.txId, t.agentId, t.fundTxId || '', t.createdAt, t.dueDate, t.borrowerName, "'" + (t.borrowerNik || ''), "'" + (t.borrowerPhone || ''), t.principalAmount || 0, t.agentRatePct || 0, bDue, t.ownerDueTotal || 0, t.status].map(esc).join(','));
                 });
                 filename = 'Data_Debitur_Agen.csv';
-            } else {
-                var listM = (liveAgentTxsCacheList || []).filter(function (t) { return t.txType !== 'Penyaluran'; });
-                if (listM.length === 0) { showToast('Data mutasi masih kosong.', 'warning'); return; }
-                lines.push('TxID,Jenis,AgentID,NamaAgen,BatchFund,Tanggal,JTP,Pokok,HakOwner,Status,Catatan');
+            } else if (section === 'mutasi') {
+                var listM = (liveAgentTxsCacheList || []).filter(function (t) { return t.txType === 'ModalMasuk'; });
+                if (listM.length === 0) { showToast('Data mutasi modal masih kosong.', 'warning'); return; }
+                lines.push('TxID,AgentID,NamaAgen,Tanggal,JTP,Tenor,Pokok,BungaOwnerPct,HakOwner,Status,Catatan');
                 listM.forEach(function (t) {
-                    lines.push([t.txId, t.txType, t.agentId, t.borrowerName, t.fundTxId || '', t.createdAt, t.dueDate || '-', t.principalAmount || 0, t.ownerDueTotal || 0, t.status, t.notes || ''].map(esc).join(','));
+                    lines.push([t.txId, t.agentId, t.borrowerName, t.createdAt, t.dueDate || '-', t.tenorDays || 14, t.principalAmount || 0, t.ownerRatePct || 30, t.ownerDueTotal || 0, t.status, t.notes || ''].map(esc).join(','));
                 });
-                filename = 'Mutasi_Modal_Setoran_Agen.csv';
+                filename = 'Mutasi_Modal_Agen.csv';
+            } else {
+                var listS = (liveAgentTxsCacheList || []).filter(function (t) { return t.txType === 'SetoranKeOwner'; });
+                if (listS.length === 0) { showToast('Data setoran agen masih kosong.', 'warning'); return; }
+                lines.push('TxID,AgentID,NamaAgen,UntukBatchPenyaluran,Tanggal,NominalSetor,Status,Catatan');
+                listS.forEach(function (t) {
+                    lines.push([t.txId, t.agentId, t.borrowerName, t.fundTxId || '', t.createdAt, t.principalAmount || 0, t.status, t.notes || ''].map(esc).join(','));
+                });
+                filename = 'Riwayat_Setoran_Agen.csv';
             }
             var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
             var url = URL.createObjectURL(blob);
@@ -8664,6 +9347,7 @@
             renderOwnerAgentMitraTable(false);
             renderOwnerAgentDebiturTable(false);
             renderOwnerAgentMutasiTable(false);
+            renderOwnerAgentSetorTable(false);
             switchOwnerAgentSubTab(currentOwnerAgentSubTab);
         }
         function loadAgentsOverviewData(force) {
@@ -8866,7 +9550,14 @@
             var t = findCachedAgentTx(txId);
             if (!t) return;
             var bDue = t.borrowerDueTotal || Math.round((t.principalAmount || 0) * (1 + ((t.agentRatePct || 0) / 100)));
-            document.getElementById('agbf-info').innerHTML =
+            var agOwner = findCachedAgent(t.agentId) || (currentAgentPortalBundle && currentAgentPortalBundle.agent && currentAgentPortalBundle.agent.agentId === t.agentId ? currentAgentPortalBundle.agent : null);
+            var agInfoHtml = '<div class="p-2.5 rounded-xl bg-purple-50 border border-purple-200 flex flex-wrap items-center justify-between gap-2 mb-2">' +
+                '<div class="flex items-center gap-2 min-w-0">' + renderAvatarThumb(agOwner ? agOwner.photoUrl : '', agOwner ? agOwner.fullName : (t.agentId || 'AG')) +
+                '<div class="min-w-0"><span class="text-[9px] font-bold uppercase text-purple-700 block">Agen Pembina Debitur</span><strong class="text-navy-dark text-[11px]">' + (agOwner ? agOwner.fullName : '-') + '</strong> <span class="font-mono text-[10px] text-slate-500">(' + (t.agentId || '-') + ')</span>' +
+                (agOwner && agOwner.phone ? ('<span class="block text-[10px] text-slate-600 font-mono">WA Agen: ' + normalizeIndoPhoneDisplay(agOwner.phone) + '</span>') : '') + '</div></div>' +
+                (t.fundTxId ? ('<span class="px-2 py-0.5 rounded-full bg-white border border-purple-200 text-purple-900 font-mono font-bold text-[10px]">Sumber Dana: ' + t.fundTxId + '</span>') : '') +
+                '</div>';
+            document.getElementById('agbf-info').innerHTML = agInfoHtml +
                 '<div class="flex justify-between"><strong>' + t.borrowerName + ' (' + t.txId + ')</strong><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">' + t.status + '</span></div>' +
                 '<p class="text-[11px] text-slate-600">NIK: <b class="font-mono">' + (t.borrowerNik || '-') + '</b> • WA: <b class="font-mono">' + (t.borrowerPhone || '-') + '</b></p>' +
                 '<p class="text-[11px] text-slate-600">Pekerjaan: <b>' + (t.borrowerJob || '-') + '</b> • Alamat: ' + (t.borrowerAddress || '-') + '</p>' +
@@ -8985,26 +9676,91 @@
         function toggleAgentReportModal(show) {
             document.getElementById('modal-agent-report').classList.toggle('hidden', !show);
         }
-        function renderAgentReportModalContent(res) {
+        var activeAgentReportModalBundle = null;
+        function selectAgentReportBatchContract(batchId) {
+            if (!activeAgentReportModalBundle) return;
+            var batches = (activeAgentReportModalBundle.report && activeAgentReportModalBundle.report.fundBatches) ? activeAgentReportModalBundle.report.fundBatches : [];
+            var chosen = null;
+            for (var i = 0; i < batches.length; i++) {
+                if (!batchId || batches[i].batchId === batchId) { chosen = batches[i]; break; }
+            }
+            var box = document.getElementById('ag-rep-contract-box');
+            var heading = document.getElementById('ag-rep-contract-heading');
+            if (box) {
+                box.innerHTML = (chosen && chosen.contractHtml) ? chosen.contractHtml : (activeAgentReportModalBundle.contractHtml || '<p class="text-slate-400">Kontrak belum tersedia.</p>');
+                hydrateQrCodesInContainer(box);
+            }
+            if (heading) {
+                heading.innerText = chosen
+                    ? ('Akad Penyaluran ke-' + (chosen.batchNo || 1) + ' (' + chosen.batchId + ' • Bunga Owner ' + chosen.ownerRatePct + '%)')
+                    : 'Surat Perjanjian Kerja Sama (e-Materai & Watermark)';
+            }
+            batches.forEach(function (b) {
+                var card = document.getElementById('ag-rep-batch-card-' + b.batchId);
+                if (!card) return;
+                var isAct = chosen && b.batchId === chosen.batchId;
+                card.className = isAct
+                    ? 'p-3 rounded-2xl border-2 border-purple-500 bg-purple-50/50 space-y-1.5 transition'
+                    : 'p-3 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-1.5 transition';
+            });
+        }
+        function renderAgentReportModalContent(res, focusBatchId) {
             if (!res || !res.success || !res.agent) return;
+            activeAgentReportModalBundle = res;
             var a = res.agent;
             var rp = res.report || {};
-            document.getElementById('ag-rep-subtitle').innerText = a.fullName + ' (' + a.agentId + ') • Bunga Owner: ' + a.ownerRatePct + '% • JTP: ' + (a.dueDate || '-');
+            var fBatches = rp.fundBatches || [];
+            document.getElementById('ag-rep-subtitle').innerText = a.fullName + ' (' + a.agentId + ') • ' + (fBatches.length || 1) + 'x Penyaluran Modal';
+            var profCard = document.getElementById('ag-rep-profile-card');
+            if (profCard) {
+                var phDisp = normalizeIndoPhoneDisplay(a.phone || '') || '-';
+                var waHref = formatWaNumberIntl(a.phone || '');
+                var stBadgeCls = a.status === 'Blacklist' ? 'bg-rose-500 text-white' : 'bg-emerald-400/20 text-emerald-200 border border-emerald-300/40';
+                profCard.innerHTML =
+                    '<div class="flex flex-wrap items-center justify-between gap-3">' +
+                    '<div class="flex items-center gap-3 min-w-0">' + renderAvatarThumb(a.photoUrl, a.fullName) +
+                    '<div class="min-w-0">' +
+                    '<div class="flex items-center gap-2 flex-wrap"><strong class="text-sm font-black text-white">' + a.fullName + '</strong><span class="px-2 py-0.5 rounded-full text-[9px] font-bold ' + stBadgeCls + '">' + (a.status || 'Aktif') + '</span></div>' +
+                    '<span class="block text-[10px] text-emerald-100 font-mono mt-0.5">ID Agen: ' + a.agentId + ' • NIK: ' + (a.nik || 'Belum Verifikasi') + '</span>' +
+                    '<span class="block text-[10px] text-slate-200 mt-0.5">' + (a.email || '-') + ' • WA: ' + phDisp + '</span>' +
+                    '</div></div>' +
+                    (waHref ? ('<a href="https://api.whatsapp.com/send?phone=' + waHref + '" target="_blank" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl font-bold text-[11px] transition shrink-0"><i class="fa-brands fa-whatsapp mr-1"></i>Hubungi Agen</a>') : '') +
+                    '</div>';
+            }
             document.getElementById('ag-rep-kpis').innerHTML =
-                '<div class="p-3 bg-slate-50 rounded-2xl border border-slate-200"><span class="text-[10px] text-slate-500 block">Modal Owner (' + (rp.modalTopupCount || 1) + 'x Alokasi)</span><strong class="text-sm text-navy-dark">Rp ' + (rp.allocatedCapital || 0).toLocaleString('id-ID') + '</strong><span class="block text-[9px] text-slate-500">Siap Salur: Rp ' + (rp.availableCapital || 0).toLocaleString('id-ID') + '</span></div>' +
-                '<div class="p-3 bg-purple-50 rounded-2xl border border-purple-200"><span class="text-[10px] text-purple-700 block">Wajib Setor Owner (' + a.ownerRatePct + '%)</span><strong class="text-sm text-purple-900">Rp ' + (rp.contractOwnerTotalDue || 0).toLocaleString('id-ID') + '</strong><span class="block text-[9px] text-purple-700">Sisa Wajib: Rp ' + (rp.remainingOwnerDue || 0).toLocaleString('id-ID') + '</span></div>' +
+                '<div class="p-3 bg-slate-50 rounded-2xl border border-slate-200"><span class="text-[10px] text-slate-500 block">Total Modal (' + (rp.modalTopupCount || fBatches.length || 1) + 'x Alokasi)</span><strong class="text-sm text-navy-dark">Rp ' + (rp.allocatedCapital || 0).toLocaleString('id-ID') + '</strong><span class="block text-[9px] text-slate-500">Siap Salur: Rp ' + (rp.availableCapital || 0).toLocaleString('id-ID') + '</span></div>' +
+                '<div class="p-3 bg-purple-50 rounded-2xl border border-purple-200"><span class="text-[10px] text-purple-700 block">Total Kewajiban Owner</span><strong class="text-sm text-purple-900">Rp ' + (rp.contractOwnerTotalDue || 0).toLocaleString('id-ID') + '</strong><span class="block text-[9px] text-purple-700">Sisa Wajib: Rp ' + (rp.remainingOwnerDue || 0).toLocaleString('id-ID') + '</span></div>' +
                 '<div class="p-3 bg-sky-50 rounded-2xl border border-sky-200"><span class="text-[10px] text-sky-700 block">Total Tagihan ke Debitur</span><strong class="text-sm text-sky-900">Rp ' + (rp.totalBorrowerTagihanAll || 0).toLocaleString('id-ID') + '</strong><span class="block text-[9px] text-sky-700">Aktif: ' + (rp.activeTxCount || 0) + ' • Lunas: ' + (rp.paidOffTxCount || 0) + '</span></div>' +
                 '<div class="p-3 bg-emerald-50 rounded-2xl border border-emerald-200"><span class="text-[10px] text-emerald-700 block">Margin Laba Penyaluran</span><strong class="text-sm text-emerald-800">Rp ' + (rp.projectedNetProfit || 0).toLocaleString('id-ID') + '</strong><span class="block text-[9px] text-emerald-700">Laba Lunas: Rp ' + (rp.realizedSpreadOnSettled || 0).toLocaleString('id-ID') + '</span></div>';
-            var agRepBox = document.getElementById('ag-rep-contract-box');
-            agRepBox.innerHTML = res.contractHtml || '<p class="text-slate-400">Kontrak belum tersedia.</p>';
-            hydrateQrCodesInContainer(agRepBox);
+            var bListEl = document.getElementById('ag-rep-batches-list');
+            if (bListEl) {
+                if (fBatches.length === 0) {
+                    bListEl.innerHTML = '<p class="text-slate-400 italic col-span-full">Belum ada rincian penyaluran tahap.</p>';
+                } else {
+                    bListEl.innerHTML = fBatches.slice().reverse().map(function (b) {
+                        var rem = b.remainingOwnerDue || 0;
+                        var isLunas = rem <= 0;
+                        return '<div id="ag-rep-batch-card-' + b.batchId + '" class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-1.5">' +
+                            '<div class="flex items-center justify-between gap-2"><span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 font-extrabold text-[10px]">Salurkan ke-' + (b.batchNo || 1) + ' • ' + b.batchId + '</span><span class="px-2 py-0.5 rounded text-[9px] font-bold ' + (isLunas ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800') + '">' + (isLunas ? 'Lunas ✓' : 'Aktif') + '</span></div>' +
+                            '<div class="grid grid-cols-2 gap-1.5 text-[10px]">' +
+                            '<div><span class="text-slate-400 block">Pokok Modal</span><strong class="text-navy-dark">Rp ' + (b.principalAllocated || 0).toLocaleString('id-ID') + '</strong></div>' +
+                            '<div><span class="text-slate-400 block">Bunga &amp; Wajib Setor</span><strong class="text-purple-800">' + (b.ownerRatePct || 30) + '% • Rp ' + (b.ownerDueTotal || 0).toLocaleString('id-ID') + '</strong></div>' +
+                            '<div><span class="text-slate-400 block">Sudah Disetor</span><strong class="text-emerald-700">Rp ' + (b.repaidVerified || 0).toLocaleString('id-ID') + '</strong></div>' +
+                            '<div><span class="text-slate-400 block">Sisa Kewajiban / JTP</span><strong class="text-rose-700">Rp ' + rem.toLocaleString('id-ID') + ' (' + (b.dueDate || '-') + ')</strong></div>' +
+                            '</div>' +
+                            '<div class="pt-1 flex justify-end"><button type="button" onclick="selectAgentReportBatchContract(\'' + b.batchId + '\')" class="px-2.5 py-1 bg-navy-card hover:bg-navy-dark text-white font-bold rounded-lg text-[10px]"><i class="fa-solid fa-file-contract mr-1"></i>Lihat Akad Ke-' + (b.batchNo || 1) + '</button></div>' +
+                            '</div>';
+                    }).join('');
+                }
+            }
+            selectAgentReportBatchContract(focusBatchId || (fBatches.length > 0 ? fBatches[0].batchId : ''));
             var txHtml = '';
             (res.transactions || []).forEach(function (t) {
                 var pb = t.proofImage ? '<button type="button" onclick="previewImageModal(\'' + t.proofImage.replace(/'/g, "\\'") + '\')" class="px-2 py-0.5 bg-sky-50 text-sky-700 border border-sky-200 rounded text-[10px] font-bold">Bukti TF</button>' : '';
                 var docBtn = t.txType === 'Penyaluran' ? '<button type="button" onclick="openAgentBorrowerFilesModal(\'' + t.txId + '\')" class="px-2 py-0.5 bg-slate-100 text-navy-dark border border-slate-200 rounded text-[10px] font-bold">KTP/Selfie</button>' : '';
                 var detailLine = t.txType === 'Penyaluran'
                     ? ('Pokok Rp ' + (t.principalAmount || 0).toLocaleString('id-ID') + ' → Tagihan Rp ' + (t.borrowerDueTotal || 0).toLocaleString('id-ID') + ' (' + (t.agentRatePct || 0) + '%)')
-                    : ('Nominal Rp ' + (t.principalAmount || 0).toLocaleString('id-ID'));
+                    : ('Nominal Rp ' + (t.principalAmount || 0).toLocaleString('id-ID') + (t.fundTxId ? (' • Batch ' + t.fundTxId) : ''));
                 txHtml += '<div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap justify-between items-center gap-2">' +
                     '<div><strong class="font-mono">' + t.txId + '</strong> (' + t.txType + ') • <strong>' + t.borrowerName + '</strong><span class="block text-[10px] text-slate-500">' + (t.createdAt || '-') + ' • JTP: ' + (t.dueDate || '-') + '</span></div>' +
                     '<div class="flex items-center gap-1.5 flex-wrap"><span class="text-[11px] font-bold">' + detailLine + '</span><span class="px-2 py-0.5 bg-white border rounded text-[10px] font-bold">' + t.status + '</span>' + docBtn + pb + '</div>' +
@@ -9012,22 +9768,24 @@
             });
             document.getElementById('ag-rep-tx-list').innerHTML = txHtml || '<p class="text-slate-400 italic">Belum ada mutasi transaksi.</p>';
         }
-        function openOwnerAgentReportModal(agentId) {
-            document.getElementById('ag-rep-subtitle').innerText = 'Memuat kontrak & laporan keuangan agen...';
+        function openOwnerAgentReportModal(agentId, focusBatchId) {
+            document.getElementById('ag-rep-subtitle').innerText = 'Memuat profil, daftar penyaluran & kontrak agen...';
+            if (document.getElementById('ag-rep-profile-card')) document.getElementById('ag-rep-profile-card').innerHTML = '';
             document.getElementById('ag-rep-kpis').innerHTML = '';
+            if (document.getElementById('ag-rep-batches-list')) document.getElementById('ag-rep-batches-list').innerHTML = '';
             document.getElementById('ag-rep-contract-box').innerHTML = '<p class="text-center py-6 text-slate-400">Mengambil dokumen kontrak...</p>';
             document.getElementById('ag-rep-tx-list').innerHTML = '';
             toggleAgentReportModal(true);
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run.withSuccessHandler(function (res) {
-                    renderAgentReportModalContent(res);
+                    renderAgentReportModalContent(res, focusBatchId || '');
                 }).getAgentFullReport(agentId);
             }
         }
-        function openOwnAgentContractModal() {
+        function openOwnAgentContractModal(focusBatchId) {
             if (!currentAgentPortalBundle) { showToast('Data kontrak belum termuat.', 'info'); return; }
             toggleAgentReportModal(true);
-            renderAgentReportModalContent(currentAgentPortalBundle);
+            renderAgentReportModalContent(currentAgentPortalBundle, focusBatchId || '');
         }
         function switchAgentTab(tab, suppressPush) {
             ['home', 'disburse', 'setor', 'report'].forEach(function (k) {
@@ -9413,7 +10171,7 @@
                     var marginCls = (b.batchMarginProfit || 0) >= 0 ? 'text-emerald-700' : 'text-rose-700';
                     batchCardsHtml += '<div class="p-4 rounded-2xl border ' + (isSettledOwner ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200 bg-slate-50/70') + ' space-y-2.5">' +
                         '<div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200/80 pb-2">' +
-                        '<div><strong class="font-mono text-navy-dark">' + b.batchId + '</strong><span class="block text-[10px] text-slate-400">Masuk: ' + (b.createdAt || '-') + '</span></div>' +
+                        '<div><span class="inline-block px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 font-extrabold text-[9px] mb-0.5">Penyaluran ke-' + (b.batchNo || 1) + '</span> <strong class="font-mono text-navy-dark">' + b.batchId + '</strong><span class="block text-[10px] text-slate-400">Masuk: ' + (b.createdAt || '-') + '</span></div>' +
                         '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ' + (isSettledOwner ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900') + '">JTP: ' + (b.dueDate || '-') + ' (' + (b.tenorDays || 14) + ' Hr)</span>' +
                         '</div>' +
                         '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">' +
@@ -9424,15 +10182,18 @@
                         '</div>' +
                         '<div class="flex flex-wrap justify-between items-center gap-2 pt-1.5 border-t border-slate-200/70 text-[10px]">' +
                         '<span>Hak Owner (' + (b.ownerRatePct || 30) + '%): <b class="text-purple-800">Rp ' + (b.ownerDueTotal || 0).toLocaleString('id-ID') + '</b> • Sisa Setor: <b class="text-rose-700">Rp ' + remDue.toLocaleString('id-ID') + '</b></span>' +
+                        '<div class="flex items-center gap-1">' +
+                        '<button type="button" onclick="openOwnAgentContractModal(\'' + b.batchId + '\')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-navy-dark font-bold rounded-lg">Akad</button>' +
                         (!isSettledOwner
                             ? '<button type="button" onclick="openAgentPayOwnerModal(\'' + b.batchId + '\')" class="px-2.5 py-1 bg-purple-700 hover:bg-purple-800 text-white font-bold rounded-lg">Bayar Batch</button>'
                             : '<span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">Setoran Lunas ✓</span>') +
+                        '</div>' +
                         '</div></div>';
                     if (fundSel) {
                         var opt = document.createElement('option');
                         opt.value = b.batchId;
                         opt.setAttribute('data-rate', String(b.ownerRatePct || a.ownerRatePct || 30));
-                        opt.text = b.batchId + ' • Sisa Rp ' + (b.availableInBatch || 0).toLocaleString('id-ID') + ' (Owner ' + (b.ownerRatePct || 30) + '% • JTP ' + (b.dueDate || '-') + ')';
+                        opt.text = 'Ke-' + (b.batchNo || 1) + ' (' + b.batchId + ') • Sisa Rp ' + (b.availableInBatch || 0).toLocaleString('id-ID') + ' (Owner ' + (b.ownerRatePct || 30) + '% • JTP ' + (b.dueDate || '-') + ')';
                         fundSel.appendChild(opt);
                     }
                 });
@@ -9553,6 +10314,18 @@
             }
             if (!agentBorrowerKtpBase64 || !agentBorrowerSelfieBase64) {
                 showToast('Wajib mengunggah Foto KTP dan Selfie Pegang KTP debitur!', 'warning');
+                return;
+            }
+            var agStrictErr = validateKtpFieldsStrictBeforeSubmit({
+                nik: document.getElementById('agp-borrower-nik').value.trim(),
+                name: document.getElementById('agp-borrower-name').value.trim(),
+                job: document.getElementById('agp-borrower-job') ? document.getElementById('agp-borrower-job').value.trim() : '',
+                parent: '',
+                address: document.getElementById('agp-borrower-address') ? document.getElementById('agp-borrower-address').value.trim() : ''
+            });
+            if (agStrictErr) {
+                runAgentKtpAnomalyChecks(true);
+                showToast(agStrictErr, 'error');
                 return;
             }
             var btn = document.getElementById('btn-agp-submit');
@@ -10747,6 +11520,18 @@
             if (nikV.length !== 16) {
                 showToast('NIK KTP wajib 16 digit angka.', 'warning'); return;
             }
+            var pubStrictErr = validateKtpFieldsStrictBeforeSubmit({
+                nik: nikV,
+                name: document.getElementById('agpub-name').value.trim(),
+                job: document.getElementById('agpub-job').value.trim(),
+                parent: '',
+                address: document.getElementById('agpub-address').value.trim()
+            });
+            if (pubStrictErr) {
+                runAgentPubKtpAnomalyChecks(true);
+                showToast(pubStrictErr, 'error');
+                return;
+            }
             var btn = document.getElementById('btn-agpub-submit');
             if (btn) { btn.disabled = true; btn.innerText = 'Mengirim Data Pengajuan...'; }
             var payload = {
@@ -10798,6 +11583,7 @@
                     '/penagih': 'collectors',
                     '/verifikasitransfer': 'payments',
                     '/kerjasamaagen': 'agents',
+                    '/investor': 'investor',
                     '/kelolasistem': 'settings'
                 };
                 if (stMap[lowPath]) return { scope: 'staff', tab: stMap[lowPath] };
