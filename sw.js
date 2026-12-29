@@ -1,9 +1,10 @@
-const CACHE_NAME = 'pinjam-dong-pwa-v3';
+const CACHE_NAME = 'pinjam-dong-pwa-v4';
 const PRECACHE_URLS = [
   '/',
+  '/?pwa=1',
   '/manifest.json',
-  '/favicon.png?v=3',
-  '/icon-512.png?v=3'
+  '/pd-icon-192.png',
+  '/pd-icon-512.png'
 ];
 
 self.addEventListener('install', function (event) {

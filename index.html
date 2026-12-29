@@ -12,18 +12,18 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Pinjam Dong">
     <link rel="manifest" href="/manifest.json">
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=3">
-    <link rel="shortcut icon" href="/favicon.png?v=3">
-    <link rel="apple-touch-icon" sizes="192x192" href="/favicon.png?v=3">
-    <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png?v=3">
+    <link rel="icon" type="image/png" sizes="192x192" href="/pd-icon-192.png">
+    <link rel="shortcut icon" href="/pd-icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/pd-icon-192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="/pd-icon-512.png">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
     <meta property="og:site_name" content="Pinjam Dong - Solusi Teknologi Pinjaman">
     <meta property="og:url" content="https://pinjam-dong.vercel.app/">
     <meta property="og:title" content="Pinjam Dong - Solusi Teknologi Pinjaman">
     <meta property="og:description" content="Portal resmi layanan pembiayaan digital, pengajuan terenkripsi, akad resmi e-Materai QR, dan kemitraan Agen Pinjam Dong - Solusi Teknologi Pinjaman.">
-    <meta property="og:image" content="https://pinjam-dong.vercel.app/og-pinjam-dong.png?v=3">
-    <meta property="og:image:secure_url" content="https://pinjam-dong.vercel.app/og-pinjam-dong.png?v=3">
+    <meta property="og:image" content="https://pinjam-dong.vercel.app/pd-og-banner.png">
+    <meta property="og:image:secure_url" content="https://pinjam-dong.vercel.app/pd-og-banner.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Pinjam Dong - Solusi Teknologi Pinjaman">
     <meta name="twitter:description" content="Portal resmi layanan pembiayaan digital &amp; kemitraan Pinjam Dong - Solusi Teknologi Pinjaman.">
-    <meta name="twitter:image" content="https://pinjam-dong.vercel.app/og-pinjam-dong.png?v=3">
+    <meta name="twitter:image" content="https://pinjam-dong.vercel.app/pd-og-banner.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -392,6 +392,78 @@
 </head>
 
 <body class="antialiased min-h-screen flex flex-col app-surface-bg">
+    <div id="pd-app-preloader"
+        style="position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#f8fafc 0%,#eef6f2 55%,#f1f5f9 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;transition:opacity 0.35s ease,visibility 0.35s ease;">
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;max-width:300px;width:100%;">
+            <div style="padding:10px;border-radius:26px;background:rgba(45,125,89,0.08);box-shadow:0 12px 32px rgba(21,34,56,0.10);margin-bottom:16px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 40 40" style="display:block;border-radius:18px;">
+                    <rect x="0" y="0" width="40" height="40" rx="11" fill="#2d7d59"/>
+                    <circle cx="20" cy="20" r="16" fill="none" stroke="#86c8a1" stroke-width="1.3" stroke-dasharray="2.8,2.2"/>
+                    <g transform="translate(21 13.5) rotate(-13)"><rect x="-10" y="-5.5" width="20" height="11" rx="2" fill="#6ee7b7" stroke="#065f46" stroke-width="1"/></g>
+                    <g transform="translate(21.5 16.5) rotate(-4)"><rect x="-10" y="-5.5" width="20" height="11" rx="2" fill="#d1fae5" stroke="#047857" stroke-width="1"/><ellipse cx="0" cy="0" rx="3" ry="2.6" fill="#10b981"/></g>
+                    <text x="11.5" y="30" text-anchor="middle" fill="#064e3b" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="18">P</text>
+                    <text x="10.8" y="29" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="18">P</text>
+                    <circle cx="26.5" cy="26.5" r="9.2" fill="#b45309"/>
+                    <circle cx="26.5" cy="25" r="9.2" fill="#fbbf24" stroke="#fef3c7" stroke-width="1.2"/>
+                    <circle cx="26.5" cy="25" r="6.8" fill="none" stroke="#b45309" stroke-width="0.9" stroke-dasharray="1.8,1.4"/>
+                    <text x="26.5" y="29" text-anchor="middle" fill="#78350f" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="11.5">D</text>
+                </svg>
+            </div>
+            <div style="font-size:21px;font-weight:900;color:#152238;letter-spacing:-0.4px;line-height:1.15;">Pinjam Dong</div>
+            <div style="font-size:11px;font-weight:800;color:#2d7d59;text-transform:uppercase;letter-spacing:1.1px;margin-top:4px;">Solusi Teknologi Pinjaman</div>
+            <div style="width:100%;max-width:240px;height:8px;background:#e2e8f0;border-radius:9999px;overflow:hidden;margin-top:20px;box-shadow:inset 0 1px 2px rgba(15,23,42,0.08);">
+                <div id="pd-preloader-bar" style="width:18%;height:100%;background:linear-gradient(90deg,#2d7d59 0%,#10b981 60%,#f59e0b 100%);border-radius:9999px;transition:width 0.25s ease;"></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;width:100%;max-width:240px;margin-top:7px;font-size:10px;font-weight:700;color:#64748b;">
+                <span id="pd-preloader-status">Memuat aplikasi...</span>
+                <span id="pd-preloader-pct" style="font-family:monospace;color:#152238;font-weight:900;">18%</span>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            window.__pdPreloaderPct = 18;
+            window.__pdSetPreloadProgress = function (pct, msg) {
+                try {
+                    var p = Math.max(0, Math.min(100, Math.round(pct)));
+                    if (p < window.__pdPreloaderPct) p = window.__pdPreloaderPct;
+                    window.__pdPreloaderPct = p;
+                    var bar = document.getElementById('pd-preloader-bar');
+                    var pctEl = document.getElementById('pd-preloader-pct');
+                    var stEl = document.getElementById('pd-preloader-status');
+                    if (bar) bar.style.width = p + '%';
+                    if (pctEl) pctEl.innerText = p + '%';
+                    if (msg && stEl) stEl.innerText = msg;
+                } catch (e) {}
+            };
+            window.__pdFinishPreloader = function () {
+                try {
+                    if (window.__pdPreloaderDone) return;
+                    window.__pdPreloaderDone = true;
+                    window.__pdSetPreloadProgress(100, 'Aplikasi siap!');
+                    if (window.__pdPreloadTimer) clearInterval(window.__pdPreloadTimer);
+                    setTimeout(function () {
+                        var el = document.getElementById('pd-app-preloader');
+                        if (!el) return;
+                        el.style.opacity = '0';
+                        el.style.visibility = 'hidden';
+                        el.style.pointerEvents = 'none';
+                        setTimeout(function () {
+                            if (el && el.parentNode) el.style.display = 'none';
+                        }, 380);
+                    }, 180);
+                } catch (e) {}
+            };
+            window.__pdPreloadTimer = setInterval(function () {
+                if (window.__pdPreloaderPct < 88) {
+                    window.__pdSetPreloadProgress(window.__pdPreloaderPct + 7, window.__pdPreloaderPct < 50 ? 'Menyiapkan antarmuka...' : 'Menghubungkan layanan aman...');
+                }
+            }, 220);
+            setTimeout(function () {
+                if (!window.__pdPreloaderDone) window.__pdFinishPreloader();
+            }, 2400);
+        })();
+    </script>
     <div id="app-bg-bubbles" aria-hidden="true">
         <div
             style="position:absolute;top:-70px;left:-60px;width:290px;height:290px;border-radius:9999px;background:radial-gradient(circle at 35% 35%, rgba(125,211,252,0.42), rgba(56,189,248,0.08));">
@@ -2423,7 +2495,10 @@
                     <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider mt-0.5">Solusi Teknologi Pinjaman</p>
                 </div>
             </div>
-            <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0 justify-end"><button type="button"
+            <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0 justify-end"><button type="button" id="btn-install-pwa"
+                    onclick="triggerPwaInstallPrompt()"
+                    class="hidden inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 font-extrabold text-xs rounded-xl border border-amber-300 transition shrink-0"
+                    title="Pasang Aplikasi PWA Tanpa Bilah Browser"><i class="fa-solid fa-download text-xs text-amber-600"></i><span class="hidden sm:inline">Pasang App</span></button><button type="button"
                     onclick="contactOwnerWhatsApp()"
                     class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-200 transition shrink-0"><i
                         class="fa-brands fa-whatsapp text-sm"></i><span class="hidden sm:inline"
@@ -15728,12 +15803,76 @@
                 google.script.run
                     .withSuccessHandler(function (data) {
                         applyPublicConfigToUI(data);
+                        if (typeof window.__pdFinishPreloader === 'function') window.__pdFinishPreloader();
+                    })
+                    .withFailureHandler(function () {
+                        if (typeof window.__pdFinishPreloader === 'function') window.__pdFinishPreloader();
                     })
                     .getPublicLandingData();
+            } else if (typeof window.__pdFinishPreloader === 'function') {
+                window.__pdFinishPreloader();
             }
+            if (typeof window.__pdSetPreloadProgress === 'function') window.__pdSetPreloadProgress(72, 'Menghubungkan server...');
             initPwaServiceWorker();
+            initPwaInstallPrompt();
             initPwaPullToRefresh();
         });
+
+        function isRunningStandalonePwa() {
+            try {
+                if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+                if (window.navigator && window.navigator.standalone === true) return true;
+            } catch (e) {}
+            return false;
+        }
+
+        function initPwaInstallPrompt() {
+            try {
+                var btnInstall = document.getElementById('btn-install-pwa');
+                if (isRunningStandalonePwa()) {
+                    if (btnInstall) btnInstall.classList.add('hidden');
+                    return;
+                }
+                window.addEventListener('beforeinstallprompt', function (e) {
+                    e.preventDefault();
+                    window.__deferredPwaPrompt = e;
+                    if (btnInstall) btnInstall.classList.remove('hidden');
+                });
+                window.addEventListener('appinstalled', function () {
+                    window.__deferredPwaPrompt = null;
+                    if (btnInstall) btnInstall.classList.add('hidden');
+                    if (typeof showToast === 'function') showToast('Aplikasi Pinjam Dong berhasil dipasang ke layar utama!', 'success');
+                });
+                var ua = (navigator.userAgent || '');
+                var isChatBrowser = /WhatsApp|FBAN|FBAV|Instagram|Line\//i.test(ua);
+                if (isChatBrowser && !document.getElementById('wa-inapp-hint')) {
+                    var hint = document.createElement('div');
+                    hint.id = 'wa-inapp-hint';
+                    hint.style.cssText = 'background:#0f172a;color:#e2e8f0;font-size:11px;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #334155;z-index:45;';
+                    hint.innerHTML = '<span><strong style="color:#fbbf24;">Info:</strong> Sedang dibuka di browser chat (ada bilah atas Google). Ketuk menu <strong>&#8942;</strong> lalu pilih <strong>Buka di Chrome</strong> agar tampil sebagai website/pasang aplikasi penuh.</span><button type="button" onclick="this.parentNode.style.display=\'none\'" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:2px 8px;font-weight:800;font-size:10px;flex-shrink:0;">Tutup</button>';
+                    var hdr = document.getElementById('app-main-header');
+                    if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(hint, hdr);
+                }
+            } catch (e) {}
+        }
+
+        function triggerPwaInstallPrompt() {
+            try {
+                if (window.__deferredPwaPrompt) {
+                    var p = window.__deferredPwaPrompt;
+                    p.prompt();
+                    if (p.userChoice && typeof p.userChoice.then === 'function') {
+                        p.userChoice.then(function () {
+                            window.__deferredPwaPrompt = null;
+                        });
+                    }
+                    return;
+                }
+                if (typeof showToast === 'function') {
+                    showToast('Ketuk ikon titik tiga (⋮) di pojok kanan atas Chrome lalu pilih "Instal aplikasi".', 'info');
+                }
+            } catch (e) {}
+        }
 
         function initPwaServiceWorker() {
             try {
