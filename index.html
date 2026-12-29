@@ -10,6 +10,7 @@
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.14/dist/face-api.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -524,6 +525,35 @@
                         class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-[11px] shadow-xs">
                         Simpan &amp; Hubungkan Backend </button>
                 </div>
+                <div id="pref-biometric-section" class="hidden p-3.5 bg-indigo-50/70 rounded-2xl border border-indigo-200 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <strong class="text-navy-dark block flex items-center gap-1.5"><i class="fa-solid fa-fingerprint text-indigo-600"></i> Keamanan Login Biometrik</strong>
+                            <span class="text-[10px] text-slate-600">Daftar untuk akun &amp; Role Anda agar login instan tanpa ketik sandi.</span>
+                        </div>
+                        <span id="pref-bio-role-badge" class="px-2 py-0.5 rounded bg-indigo-600 text-white font-bold text-[10px] shrink-0">-</span>
+                    </div>
+                    <div class="p-2.5 bg-white rounded-xl border border-indigo-100 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-slate-700"><i class="fa-solid fa-face-viewfinder text-emerald-600 mr-1"></i>Scan Wajah (Semua HP/Laptop)</span>
+                            <span id="pref-bio-face-status" class="text-[10px] font-bold text-slate-400">Belum Terdaftar</span>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="openFaceAuthModal('enroll')" class="flex-1 py-1.5 px-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-[10px] transition"><i class="fa-solid fa-camera mr-1"></i>Daftar / Update Wajah</button>
+                            <button type="button" id="btn-pref-bio-face-off" onclick="disableBiometricAuth('face')" class="hidden py-1.5 px-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold rounded-lg text-[10px]">Hapus</button>
+                        </div>
+                    </div>
+                    <div class="p-2.5 bg-white rounded-xl border border-indigo-100 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-slate-700"><i class="fa-solid fa-fingerprint text-sky-600 mr-1"></i>Sidik Jari / Sensor HP</span>
+                            <span id="pref-bio-finger-status" class="text-[10px] font-bold text-slate-400">Belum Terdaftar</span>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="enrollFingerprintWebAuthn()" class="flex-1 py-1.5 px-2.5 bg-navy-card hover:bg-navy-dark text-white font-bold rounded-lg text-[10px] transition"><i class="fa-solid fa-fingerprint mr-1"></i>Daftarkan Sidik Jari</button>
+                            <button type="button" id="btn-pref-bio-finger-off" onclick="disableBiometricAuth('webauthn')" class="hidden py-1.5 px-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold rounded-lg text-[10px]">Hapus</button>
+                        </div>
+                    </div>
+                </div>
             </div><button type="button" onclick="toggleUserPrefsModal(false)"
                 class="w-full py-2.5 bg-navy-card hover:bg-navy-dark text-white font-extrabold rounded-xl shadow transition"
                 data-i18n="close_btn">Selesai</button>
@@ -536,6 +566,31 @@
                 class="absolute -top-10 right-0 text-white font-bold text-3xl hover:text-rose-400 transition"><i
                     class="fa-solid fa-xmark"></i></button><img id="preview-image-element" src=""
                 class="w-full h-auto rounded-xl object-contain max-h-[85vh] bg-white"></div>
+    </div>
+    <div id="modal-face-auth"
+        class="fixed inset-0 bg-slate-950/85 z-[155] flex items-center justify-center p-4 hidden backdrop-blur-sm">
+        <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-3.5 relative border border-slate-200 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <div>
+                    <h4 id="face-auth-title" class="font-black text-navy-dark text-sm flex items-center gap-1.5"><i class="fa-solid fa-face-viewfinder text-emerald-600"></i> Verifikasi Scan Wajah</h4>
+                    <p id="face-auth-sub" class="text-[10px] text-slate-500 mt-0.5">Posisikan wajah di tengah bingkai oval dengan cahaya terang.</p>
+                </div>
+                <button type="button" onclick="closeFaceAuthModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden bg-slate-900 aspect-[3/4] max-h-[340px] w-full flex items-center justify-center">
+                <video id="face-auth-video" autoplay playsinline muted class="w-full h-full object-cover" style="transform:scaleX(-1);"></video>
+                <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                    <div id="face-auth-oval" class="w-44 h-56 rounded-full border-[3px] border-dashed border-emerald-400 shadow-[0_0_0_9999px_rgba(15,23,42,0.45)] transition-colors"></div>
+                </div>
+                <div id="face-auth-badge" class="absolute bottom-2.5 inset-x-3 py-1.5 px-3 rounded-xl bg-slate-900/85 text-white text-center font-bold text-[11px]">Menyiapkan kamera...</div>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" id="btn-face-auth-capture" onclick="captureAndVerifyFaceAuth()" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-face-viewfinder"></i> <span id="btn-face-auth-capture-lbl">Pindai Wajah Sekarang</span>
+                </button>
+                <button type="button" onclick="closeFaceAuthModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl">Batal</button>
+            </div>
+        </div>
     </div>
     <div id="modal-auth"
         class="fixed inset-0 bg-slate-900/65 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
@@ -587,6 +642,24 @@
                     </div><button type="submit" id="btn-login-submit"
                         class="w-full py-3 bg-navy-card hover:bg-navy-dark text-white font-extrabold rounded-full transition shadow-md tracking-wider flex items-center justify-center gap-2"><span>MASUK
                             SEKARANG</span></button>
+                    <div id="auth-bio-quick-box" class="space-y-2 pt-1">
+                        <div class="flex items-center gap-2 text-[10px] text-slate-400">
+                            <span class="h-px flex-1 bg-slate-200"></span>
+                            <span class="font-bold uppercase tracking-wider">Atau Masuk Cepat (Jika Sudah Daftar)</span>
+                            <span class="h-px flex-1 bg-slate-200"></span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="loginWithFingerprintWebAuthn()"
+                                class="py-2.5 px-2 bg-slate-50 hover:bg-sky-50 text-navy-dark border border-slate-200 hover:border-sky-300 font-extrabold rounded-xl text-[11px] flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-fingerprint text-sky-600 text-sm"></i> Sidik Jari
+                            </button>
+                            <button type="button" onclick="openFaceAuthModal('login')"
+                                class="py-2.5 px-2 bg-slate-50 hover:bg-emerald-50 text-navy-dark border border-slate-200 hover:border-emerald-300 font-extrabold rounded-xl text-[11px] flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-face-viewfinder text-emerald-600 text-sm"></i> Scan Wajah
+                            </button>
+                        </div>
+                        <p id="auth-bio-device-hint" class="hidden text-[10px] text-center text-emerald-700 font-semibold"></p>
+                    </div>
                     <div class="text-center pt-3 border-t border-slate-100">
                         <p class="text-[11px] text-slate-500">Belum punya akun? <button type="button"
                                 onclick="switchAuthTab('signup')"
@@ -719,6 +792,11 @@
                             class="px-2.5 py-1 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-lg text-[10px] inline-flex items-center gap-1 shadow-sm"><i
                                 class="fa-solid fa-map-location-dot"></i> Buka Titik GPS </a></p>
                 </div>
+            </div>
+            <div id="vf-collateral-box" class="hidden p-3 bg-amber-50 border border-amber-200 rounded-2xl space-y-1 text-[11px]">
+                <div class="font-extrabold text-amber-950 flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-amber-600"></i> Jaminan Barang Elektronik (Pinjaman &ge; Rp 1.000.000)</div>
+                <div id="vf-collateral-details" class="text-slate-700">-</div>
+                <div id="vf-collateral-photo-wrap" class="hidden pt-1"></div>
             </div>
             <div class="flex bg-slate-100 p-1 rounded-2xl font-bold text-[11px]"><button
                     onclick="switchFilePreviewTab('ktp')" id="vf-tab-btn-ktp"
@@ -1002,7 +1080,7 @@
                             id="ctr-clause-total">Rp 0</strong>.</li>
                     <li>Apabila terjadi keterlambatan pelunasan melewati tanggal jatuh tempo, <strong>PIHAK
                             KEDUA</strong> memberlakukan denda keterlambatan berjalan flat sebesar <strong
-                            id="ctr-clause-latefee">Rp 25.000 per hari keterlambatan</strong>.</li>
+                            id="ctr-clause-latefee">Rp 25.000 per hari keterlambatan</strong> dengan batas maksimal akumulasi denda setinggi pinjaman pokok (<strong id="ctr-clause-latefee-cap">Rp 0</strong>).</li>
                     <li><strong>PIHAK PERTAMA</strong> memberikan persetujuan penuh secara sadar kepada PIHAK KEDUA
                         untuk mempublikasikan, menyebarluaskan, atau menghubungi kontak darurat dan pihak terkait dari
                         data pribadi PIHAK PERTAMA, apabila terjadi penunggakan pembayaran yang melewati batas waktu
@@ -1012,6 +1090,7 @@
                         PERTAMA meninggal dunia. Segala sisa tunggakan utang piutang akan sepenuhnya menjadi tanggung
                         jawab dan wajib dilunasi oleh ahli waris, suami/istri, orang tua, atau pihak keluarga dari PIHAK
                         PERTAMA.</li>
+                    <li id="ctr-clause-collateral" class="hidden"></li>
                 </ol>
                 <div class="flex justify-between text-center mt-6">
                     <div class="w-1/2 flex flex-col items-center">
@@ -2571,7 +2650,7 @@
                                     class="font-semibold text-slate-600">Nominal Pinjaman Yang Diajukan (Rp)
                                     *</label><span id="app-amount-guard-msg"
                                     class="text-[10px] text-emerald-600 font-bold"></span></div><input type="text"
-                                id="app-amount" value="1.000.000" oninput="formatRupiahInput(this); saveDraftForm();"
+                                id="app-amount" value="1.000.000" oninput="formatRupiahInput(this); validatePlafondDynamicGuard(this); updateApplyLoanSummaryPreview(); saveDraftForm();"
                                 required
                                 class="w-full bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-bold text-slate-800 outline-none">
                         </div>
@@ -2626,6 +2705,45 @@
                             <span>Bunga (<strong id="app-calc-rate-lbl">30%</strong>): <strong
                                     id="app-calc-interest-lbl">Rp 300.000</strong></span><span>Total Pelunasan: <strong
                                     id="app-calc-total-lbl" class="text-emerald-800">Rp 1.300.000</strong></span></div>
+                    </div>
+                    <div id="app-collateral-section" class="p-4 bg-amber-50/80 border-2 border-amber-300 rounded-2xl space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h4 class="font-extrabold text-amber-950 text-xs flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-amber-600"></i> Jaminan Barang Elektronik (Wajib Pinjaman &ge; Rp 1.000.000)</h4>
+                                <p class="text-[10px] text-amber-900 mt-0.5">Nilai barang jaminan minimal setara jumlah pinjaman pokok yang diajukan dan disetujui dalam Akad.</p>
+                            </div>
+                        </div>
+                        <label class="flex items-start gap-2 p-2.5 bg-white rounded-xl border border-amber-200 cursor-pointer select-none">
+                            <input type="checkbox" id="app-collateral-agree" onchange="saveDraftForm()" class="mt-0.5 w-4 h-4 accent-amber-600 rounded shrink-0">
+                            <span class="text-[11px] font-bold text-slate-800 leading-snug">Saya menyetujui penambahan jaminan berupa barang elektronik senilai pinjaman ke dalam Akad Perjanjian, dan bersedia barang tersebut ditarik/disita apabila melewati batas jatuh tempo.</span>
+                        </label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Nama / Jenis &amp; Merk Barang Elektronik *</label>
+                                <input type="text" id="app-collateral-type" oninput="saveDraftForm()" placeholder="Contoh: HP Samsung A54 / Laptop Asus"
+                                    class="w-full bg-white p-2.5 rounded-xl border border-amber-200 font-bold text-slate-800 outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Perkiraan Nilai Barang (Rp, &ge; Pinjaman) *</label>
+                                <input type="text" id="app-collateral-value" oninput="formatRupiahInput(this); saveDraftForm();" placeholder="Minimal senilai pinjaman"
+                                    class="w-full bg-white p-2.5 rounded-xl border border-amber-200 font-extrabold text-amber-900 outline-none focus:border-amber-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Kondisi &amp; Kelengkapan Barang Elektronik *</label>
+                            <input type="text" id="app-collateral-condition" oninput="saveDraftForm()" placeholder="Contoh: Mulus normal, fungsi 100%, lengkap dus &amp; charger"
+                                class="w-full bg-white p-2.5 rounded-xl border border-amber-200 font-semibold text-slate-800 outline-none focus:border-amber-500">
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold rounded-xl cursor-pointer text-[11px] transition">
+                                <i class="fa-solid fa-camera"></i> Upload Foto Barang (Opsional)
+                                <input type="file" id="app-collateral-photo" accept="image/*" onchange="handleCollateralPhotoChosen(event)" class="hidden">
+                            </label>
+                            <div id="app-collateral-photo-preview-wrap" class="hidden flex items-center gap-2">
+                                <img id="app-collateral-photo-preview" src="" class="w-10 h-10 rounded-lg object-cover border border-amber-300 cursor-pointer" onclick="previewImageModal(this.src)">
+                                <button type="button" onclick="resetCollateralPhoto()" class="px-2 py-1 bg-rose-50 text-rose-700 rounded-lg font-bold text-[10px]">Hapus Foto</button>
+                            </div>
+                        </div>
                     </div>
                     <div class="space-y-1.5">
                         <div class="flex justify-between items-center"><label class="font-bold text-navy-dark">Tanda
@@ -5013,7 +5131,8 @@
                 'saveInvestorLoanNote', 'deleteInvestorLoanNote', 'getInvestorPortalDashboard',
                 'requestInvestorFileAccess', 'reviewInvestorFileRequest', 'getInvestorContractHtml',
                 'verifyInvestorOwnNik', 'updateInvestorProfileByOwner', 'deleteInvestorAccountByAdmin',
-                'updateAgentFundBatch', 'deleteAgentFundBatch'
+                'updateAgentFundBatch', 'deleteAgentFundBatch',
+                'registerBiometricAuth', 'loginWithBiometric', 'getUserBiometricStatus'
             ];
             function makeRunner(okCb, errCb) {
                 var runner = {
@@ -5563,7 +5682,11 @@
             document.getElementById('preview-image-element').src = norm;
             document.getElementById('modal-preview-image').classList.remove('hidden');
         }
-        function toggleAuthModal(show) { document.getElementById('modal-auth').classList.toggle('hidden', !show); }
+        function toggleAuthModal(show) {
+            var m = document.getElementById('modal-auth');
+            if (m) m.classList.toggle('hidden', !show);
+            if (show && typeof updateAuthBioDeviceHint === 'function') updateAuthBioDeviceHint();
+        }
         var _contractAutoScrollTimer = null;
         var _contractUserScrolled = false;
         function scrollToContractSubmit(instantFlash) {
@@ -5665,6 +5788,34 @@
                 el.value = '';
             }
         }
+        var collateralPhotoBase64 = '';
+        function toggleCollateralSectionByAmount() {
+            var amtEl = document.getElementById('app-amount');
+            var secEl = document.getElementById('app-collateral-section');
+            if (!amtEl || !secEl) return;
+            var amt = parseFloat((amtEl.value || '').replace(/[^0-9]/g, '')) || 0;
+            secEl.classList.toggle('hidden', amt < 1000000);
+        }
+        function handleCollateralPhotoChosen(e) {
+            var file = e && e.target && e.target.files ? e.target.files[0] : null;
+            if (!file) return;
+            compressImageFileToBase64(file, 720, 0.8, function (b64) {
+                collateralPhotoBase64 = b64;
+                var wrap = document.getElementById('app-collateral-photo-preview-wrap');
+                var img = document.getElementById('app-collateral-photo-preview');
+                if (img) img.src = b64;
+                if (wrap) wrap.classList.remove('hidden');
+            });
+        }
+        function resetCollateralPhoto() {
+            collateralPhotoBase64 = '';
+            var inp = document.getElementById('app-collateral-photo');
+            var wrap = document.getElementById('app-collateral-photo-preview-wrap');
+            var img = document.getElementById('app-collateral-photo-preview');
+            if (inp) inp.value = '';
+            if (img) img.src = '';
+            if (wrap) wrap.classList.add('hidden');
+        }
         function saveDraftForm() {
             var draft = {
                 nik: document.getElementById('app-nik').value,
@@ -5676,7 +5827,11 @@
                 bank: document.getElementById('app-bank-select').value,
                 bankNo: document.getElementById('app-bank-no').value,
                 bankHolder: document.getElementById('app-bank-holder').value,
-                tenor: document.getElementById('app-tenor') ? document.getElementById('app-tenor').value : 14
+                tenor: document.getElementById('app-tenor') ? document.getElementById('app-tenor').value : 14,
+                colAgree: !!(document.getElementById('app-collateral-agree') && document.getElementById('app-collateral-agree').checked),
+                colType: document.getElementById('app-collateral-type') ? document.getElementById('app-collateral-type').value : '',
+                colCond: document.getElementById('app-collateral-condition') ? document.getElementById('app-collateral-condition').value : '',
+                colVal: document.getElementById('app-collateral-value') ? document.getElementById('app-collateral-value').value : ''
             };
             localStorage.setItem('pinjamdong_draft_form', JSON.stringify(draft));
         }
@@ -5698,8 +5853,13 @@
                     if (draft.bankNo) document.getElementById('app-bank-no').value = draft.bankNo;
                     if (draft.bankHolder) document.getElementById('app-bank-holder').value = draft.bankHolder;
                     if (draft.tenor && document.getElementById('app-tenor')) document.getElementById('app-tenor').value = draft.tenor;
+                    if (draft.colAgree && document.getElementById('app-collateral-agree')) document.getElementById('app-collateral-agree').checked = true;
+                    if (draft.colType && document.getElementById('app-collateral-type')) document.getElementById('app-collateral-type').value = draft.colType;
+                    if (draft.colCond && document.getElementById('app-collateral-condition')) document.getElementById('app-collateral-condition').value = draft.colCond;
+                    if (draft.colVal && document.getElementById('app-collateral-value')) document.getElementById('app-collateral-value').value = draft.colVal;
                 } catch (e) { }
             }
+            toggleCollateralSectionByAmount();
         }
         function updateLandingSimulation(val) {
             var minVal = publicConfig.minLoanLimit || 500000;
@@ -5762,6 +5922,7 @@
                     msgEl.innerText = 'Tersedia: Rp ' + maxLimit.toLocaleString('id-ID');
                 }
             }
+            if (typeof toggleCollateralSectionByAmount === 'function') toggleCollateralSectionByAmount();
         }
         function triggerApplyFromLanding() {
             var inpStr = document.getElementById('landing-amount-input').value.replace(/[^0-9]/g, '');
@@ -6118,8 +6279,10 @@
                 .replace(/[OoQqDd]/g, '0')
                 .replace(/[IiLl|!]/g, '1')
                 .replace(/[Zz]/g, '2')
+                .replace(/[Aa]/g, '4')
                 .replace(/[Ss]/g, '5')
                 .replace(/[Gg]/g, '6')
+                .replace(/[Tt]/g, '7')
                 .replace(/[Bb]/g, '8');
         }
         function executeClientKtpOcr(canvas, fileName) {
@@ -6225,6 +6388,22 @@
             var joined = tokens.join(' ').trim();
             return joined.length >= 3 ? joined : '';
         }
+        function cleanOcrAddressSegment(raw) {
+            var s = String(raw || '');
+            s = s.replace(/\b(agama|gol\.?\s*darah|status\s*perkawinan|kewarganegaraan|berlaku\s*hingga|pekerjaan|seumur\s*hidup)\b.*/i, '');
+            s = s.replace(/[|~_=^*<>()\[\]{}\u2013\u2014\u2022\u00b0]+/g, ' ');
+            s = s.replace(/[^a-zA-Z0-9\s.,\/\-]/g, ' ');
+            s = s.replace(/(?:^|\s)[-\/.,]+(?:\s|$)/g, ' ');
+            s = s.replace(/-{2,}|\/{2,}|\.{2,}/g, ' ');
+            s = s.replace(/^[\s.,\-\/]+|[\s.,\-\/]+$/g, '');
+            s = s.replace(/\s+/g, ' ').trim();
+            var toks = s.split(/\s+/).filter(function (tk) {
+                if (!tk) return false;
+                if (tk.length === 1 && !/^[0-9]$/.test(tk)) return false;
+                return true;
+            });
+            return toks.join(' ').trim();
+        }
         function parseKtpOcrText(text) {
             var lines = (text || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
             var nikFound = '';
@@ -6232,7 +6411,7 @@
             for (var k = 0; k < lines.length; k++) {
                 var up = lines[k].toUpperCase();
                 var dLine = normalizeOcrDigits(lines[k]).replace(/[^0-9]/g, '');
-                if (up.indexOf('NIK') > -1) {
+                if (/N[I1L]K|NOMOR\s*INDUK/.test(up) || k <= 4) {
                     if (dLine.length >= 16) nikZoneCandidates.push(dLine);
                     if (k + 1 < lines.length) {
                         var nextD = normalizeOcrDigits(lines[k + 1]).replace(/[^0-9]/g, '');
@@ -6266,9 +6445,22 @@
             }
             var nameFound = '';
             var jobFound = '';
-            var addrParts = [];
+            var provLine = '';
+            var kabLine = '';
+            var alamatMain = '';
+            var rtrwLine = '';
+            var kelDesaLine = '';
+            var kecLine = '';
             for (var i = 0; i < lines.length; i++) {
                 var lineUpper = lines[i].toUpperCase();
+                if (/^PROVINS[I1]/i.test(lineUpper) && !provLine) {
+                    var clProv = cleanOcrAddressSegment(lines[i].replace(/^.*?provins[i1]\s*/i, ''));
+                    if (clProv.length >= 3 && !/KOTA|KABUPATEN/.test(clProv.toUpperCase())) provLine = 'Prov. ' + clProv;
+                }
+                if (/^(?:KABUPATEN|KOTA)\b/i.test(lineUpper) && !kabLine) {
+                    var clKab = cleanOcrAddressSegment(lines[i]);
+                    if (clKab.length >= 5) kabLine = clKab;
+                }
                 if (/\bNAMA\b/.test(lineUpper) && !nameFound) {
                     var rawAfterNama = lines[i].replace(/^.*?\bnama\b[:\s-]*/i, '');
                     var cleanName = cleanOcrExtractedName(rawAfterNama);
@@ -6283,17 +6475,46 @@
                         .replace(/[^a-zA-Z\s/]/g, ' ').replace(/\s+/g, ' ').trim();
                     if (cleanJob.length > 2) jobFound = cleanJob;
                 }
-                if (/\bALAMAT\b/.test(lineUpper) || /\bJL\.?\b/.test(lineUpper) || lineUpper.indexOf('DUSUN') > -1 || lineUpper.indexOf('KEL/DESA') > -1 || lineUpper.indexOf('RT/RW') > -1 || /\bKEC(?:AMATAN)?\b/.test(lineUpper)) {
-                    var cleanAddrPart = lines[i]
-                        .replace(/^.*?\balamat\b[:\s-]*/i, '')
-                        .replace(/^.*?kel\/desa[:\s-]*/i, 'Desa ')
-                        .replace(/^.*?kecamatan[:\s-]*/i, 'Kec. ')
-                        .replace(/\b(agama|gol\.?\s*darah|status\s*perkawinan|kewarganegaraan|berlaku\s*hingga)\b.*/i, '')
-                        .replace(/\s+/g, ' ').trim();
-                    if (cleanAddrPart.length > 2) addrParts.push(cleanAddrPart);
+                if (/\bALAMAT\b/.test(lineUpper) && !alamatMain) {
+                    var rawA = lines[i].replace(/^.*?\balamat\b[:\s-]*/i, '');
+                    var cA = cleanOcrAddressSegment(rawA);
+                    if (cA.length >= 3) alamatMain = cA;
+                    if (i + 1 < lines.length) {
+                        var nxtU = lines[i + 1].toUpperCase();
+                        if (!/^(?:RT|KEL|KEC|AGAMA|STATUS|PEKERJAAN|NIK|NAMA|TEMPAT|JENIS)/.test(nxtU)) {
+                            var cA2 = cleanOcrAddressSegment(lines[i + 1]);
+                            if (cA2.length >= 3 && cA2.indexOf(cA) === -1) {
+                                alamatMain = alamatMain ? (alamatMain + ' ' + cA2) : cA2;
+                            }
+                        }
+                    }
+                }
+                if (/(?:^|\b)RT\s*[\/\\]?\s*RW\b/i.test(lineUpper) && !rtrwLine) {
+                    var rawRt = normalizeOcrDigits(lines[i].replace(/^.*?rt\s*[\/\\]?\s*rw[:\s-]*/i, ''));
+                    var mRt = rawRt.match(/(\d{1,3})\s*[\/\-.,\s]\s*(\d{1,3})/);
+                    if (mRt) {
+                        rtrwLine = 'RT ' + ('000' + mRt[1]).slice(-3) + '/RW ' + ('000' + mRt[2]).slice(-3);
+                    }
+                }
+                if (/KEL\s*[\/\\.]?\s*DESA|^\s*(?:DESA|KELURAHAN)\b/i.test(lineUpper) && !kelDesaLine) {
+                    var rawKel = lines[i].replace(/^.*?(?:kel\s*[\/\\.]?\s*desa|kelurahan|desa)[:\s-]*/i, '');
+                    var clKel = cleanOcrAddressSegment(rawKel);
+                    if (clKel.length >= 3) kelDesaLine = 'Desa/Kel. ' + clKel;
+                }
+                if (/\bKEC(?:AMATAN)?\b/i.test(lineUpper) && !kecLine) {
+                    var rawKec = lines[i].replace(/^.*?\bkec(?:amatan)?\.?[:\s-]*/i, '');
+                    var clKec = cleanOcrAddressSegment(rawKec);
+                    if (clKec.length >= 3) kecLine = 'Kec. ' + clKec;
                 }
             }
-            return { nik: nikFound, name: nameFound, job: jobFound, address: addrParts.join(', ') };
+            var finalAddrParts = [];
+            if (alamatMain) finalAddrParts.push(alamatMain);
+            if (rtrwLine) finalAddrParts.push(rtrwLine);
+            if (kelDesaLine) finalAddrParts.push(kelDesaLine);
+            if (kecLine) finalAddrParts.push(kecLine);
+            if (kabLine) finalAddrParts.push(kabLine);
+            if (provLine) finalAddrParts.push(provLine);
+            return { nik: nikFound, name: nameFound, job: jobFound, address: finalAddrParts.join(', ') };
         }
         function collectKtpFieldAnomalies(f) {
             var issues = [];
@@ -6664,6 +6885,22 @@
                 document.getElementById('app-amount').value = maxLimit.toLocaleString('id-ID');
                 showToast('Nominal disesuaikan ke limit maksimal yang tersedia.', 'warning');
             }
+            var colAgreeEl = document.getElementById('app-collateral-agree');
+            var colTypeVal = document.getElementById('app-collateral-type') ? document.getElementById('app-collateral-type').value.trim() : '';
+            var colCondVal = document.getElementById('app-collateral-condition') ? document.getElementById('app-collateral-condition').value.trim() : '';
+            var colValueNum = parseFloat((document.getElementById('app-collateral-value') ? document.getElementById('app-collateral-value').value : '').replace(/[^0-9]/g, '')) || 0;
+            if (amountVal >= 1000000) {
+                if (!colAgreeEl || !colAgreeEl.checked) {
+                    showToast('Untuk pinjaman Rp 1.000.000 ke atas wajib mencentang persetujuan jaminan barang elektronik!', 'warning');
+                    return;
+                }
+                if (!colTypeVal) { showToast('Wajib mengisi nama/jenis barang elektronik jaminan!', 'warning'); return; }
+                if (!colCondVal) { showToast('Wajib mengisi kondisi barang elektronik jaminan!', 'warning'); return; }
+                if (colValueNum < amountVal) {
+                    showToast('Perkiraan nilai barang jaminan minimal harus senilai pinjaman (Rp ' + amountVal.toLocaleString('id-ID') + ')!', 'warning');
+                    return;
+                }
+            }
             signatureDataUrl = sigCanvas ? sigCanvas.toDataURL('image/png') : '';
             var currentRate = getEffectiveClientInterestRate(tenorVal, appliedPromo.discountPercent || 0);
             var interestVal = Math.round(amountVal * currentRate);
@@ -6691,6 +6928,18 @@
             if (ctTenorEl) ctTenorEl.innerText = tenorVal;
             var lateFeeDay = parseInt(('' + (publicConfig.lateFeePerDay || 25000)).replace(/[^0-9]/g, ''), 10) || 25000;
             document.getElementById('ctr-clause-latefee').innerText = 'Rp ' + lateFeeDay.toLocaleString('id-ID') + ' per hari keterlambatan';
+            var lfCapEl = document.getElementById('ctr-clause-latefee-cap');
+            if (lfCapEl) lfCapEl.innerText = 'Rp ' + amountVal.toLocaleString('id-ID');
+            var colClauseEl = document.getElementById('ctr-clause-collateral');
+            if (colClauseEl) {
+                if (amountVal >= 1000000) {
+                    colClauseEl.innerHTML = '<strong>Jaminan Barang Elektronik &amp; Hak Penyitaan:</strong> Khusus pinjaman sebesar Rp 1.000.000 ke atas, <strong>PIHAK PERTAMA</strong> menyetujui penyerahan jaminan berupa barang elektronik: <strong>' + colTypeVal + '</strong> (Kondisi: ' + colCondVal + ', Estimasi Nilai: <strong>Rp ' + colValueNum.toLocaleString('id-ID') + '</strong>). Apabila melewati batas tanggal jatuh tempo yang ditentukan, maka <strong>PIHAK KEDUA</strong> berhak menarik/menyita barang jaminan tersebut atau barang lain sesuai jumlah total pinjaman Pokok + Bunga (<strong>Rp ' + totalVal.toLocaleString('id-ID') + '</strong>).';
+                    colClauseEl.classList.remove('hidden');
+                } else {
+                    colClauseEl.innerHTML = '';
+                    colClauseEl.classList.add('hidden');
+                }
+            }
             document.getElementById('ctr-borrower-sig-preview').src = signatureDataUrl;
             document.getElementById('ctr-sig-borrower-name').innerText = nameVal;
             var cleanNikSeed = (nikVal || 'PINJAMDONG').replace(/[^A-Z0-9]/gi, '').toUpperCase();
@@ -6744,7 +6993,12 @@
                 longitude: appLongitude,
                 ktpPeminjam: ktpImageBase64,
                 selfiePeminjam: selfieImageBase64,
-                signatureData: signatureDataUrl
+                signatureData: signatureDataUrl,
+                collateralAgree: !!(document.getElementById('app-collateral-agree') && document.getElementById('app-collateral-agree').checked),
+                collateralType: document.getElementById('app-collateral-type') ? document.getElementById('app-collateral-type').value.trim() : '',
+                collateralCondition: document.getElementById('app-collateral-condition') ? document.getElementById('app-collateral-condition').value.trim() : '',
+                collateralValue: document.getElementById('app-collateral-value') ? document.getElementById('app-collateral-value').value.replace(/[^0-9]/g, '') : '',
+                collateralPhotoBase64: collateralPhotoBase64 || ''
             };
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
@@ -6755,6 +7009,7 @@
                             toggleContractModal(false);
                             showToast(res.message, 'success');
                             localStorage.removeItem('pinjamdong_draft_form');
+                            resetCollateralPhoto();
                             var currentRate = res.interestRate !== undefined ? res.interestRate : getEffectiveClientInterestRate(tenorVal, appliedPromo.discountPercent || 0);
                             var interestTotal = res.interestTotal !== undefined ? res.interestTotal : Math.round(amountVal * currentRate);
                             var totalLoan = res.totalLoan !== undefined ? res.totalLoan : (amountVal + interestTotal);
@@ -6818,6 +7073,27 @@
                             var mapsBtn = document.getElementById('vf-maps-btn');
                             if (mapsBtn) {
                                 mapsBtn.href = res.mapsUrl || ('https://maps.google.com/?q=' + (res.latitude || '0.582565') + ',' + (res.longitude || '123.030224'));
+                            }
+                            var colBox = document.getElementById('vf-collateral-box');
+                            var colDet = document.getElementById('vf-collateral-details');
+                            var colPhWrap = document.getElementById('vf-collateral-photo-wrap');
+                            if (colBox && colDet) {
+                                if (res.collateralType) {
+                                    colBox.classList.remove('hidden');
+                                    colDet.innerHTML = '<strong>Barang:</strong> ' + res.collateralType + ' &bull; <strong>Kondisi:</strong> ' + (res.collateralCondition || '-') + ' &bull; <strong>Nilai:</strong> Rp ' + (parseFloat(res.collateralValue || 0) || 0).toLocaleString('id-ID');
+                                    if (colPhWrap) {
+                                        if (res.collateralPhotoUrl) {
+                                            var safeColUrl = normalizeClientPhotoUrl(res.collateralPhotoUrl).replace(/'/g, "\\'");
+                                            colPhWrap.classList.remove('hidden');
+                                            colPhWrap.innerHTML = '<button type="button" onclick="previewImageModal(\'' + safeColUrl + '\')" class="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-image"></i> Lihat Foto Barang Jaminan</button>';
+                                        } else {
+                                            colPhWrap.classList.add('hidden');
+                                            colPhWrap.innerHTML = '';
+                                        }
+                                    }
+                                } else {
+                                    colBox.classList.add('hidden');
+                                }
                             }
                             var contractContent = document.getElementById('vf-contract-content');
                             if (contractContent) {
@@ -12926,6 +13202,13 @@
                 resetPrefApiAuthGate();
                 var apiInp = document.getElementById('pref-api-url');
                 if (apiInp && window.PINJAM_DONG_API_URL) apiInp.value = window.PINJAM_DONG_API_URL;
+                var bioSec = document.getElementById('pref-biometric-section');
+                if (bioSec) {
+                    bioSec.classList.toggle('hidden', !currentUser);
+                    if (currentUser && typeof refreshPrefBiometricStatusUI === 'function') {
+                        refreshPrefBiometricStatusUI();
+                    }
+                }
             }
         }
         function togglePrefSound() {
@@ -12965,6 +13248,9 @@
         }
         var notifPollTimer = null;
         var cachedNotificationsList = [];
+        var pendingReadNotifIds = {};
+        var notifPollSeq = 0;
+        var lastNotifMarkAt = 0;
         function stopNotificationPolling() {
             if (notifPollTimer) { clearInterval(notifPollTimer); notifPollTimer = null; }
         }
@@ -12978,10 +13264,19 @@
         }
         function fetchNotificationsSilent(isInitial) {
             if (!currentUser || typeof google === 'undefined' || !google.script || !google.script.run) return;
+            var reqSeq = notifPollSeq;
             google.script.run.withSuccessHandler(function (res) {
                 if (!res || !res.success) return;
-                cachedNotificationsList = res.notifications || [];
-                renderNotificationsUI(res.unreadCount || 0, cachedNotificationsList);
+                if (reqSeq !== notifPollSeq) return;
+                var srvList = res.notifications || [];
+                for (var ni = 0; ni < srvList.length; ni++) {
+                    if (pendingReadNotifIds['*'] || pendingReadNotifIds[srvList[ni].notifId]) {
+                        srvList[ni].isRead = true;
+                    }
+                }
+                cachedNotificationsList = srvList;
+                var finalUnread = cachedNotificationsList.filter(function (n) { return !n.isRead; }).length;
+                renderNotificationsUI(finalUnread, cachedNotificationsList);
                 var latestUnread = null;
                 for (var i = 0; i < cachedNotificationsList.length; i++) {
                     if (!cachedNotificationsList[i].isRead) { latestUnread = cachedNotificationsList[i]; break; }
@@ -13019,7 +13314,7 @@
             list.forEach(function (n) {
                 var bgCls = n.isRead ? 'bg-white' : 'bg-emerald-50/70';
                 var dot = n.isRead ? '' : '<span class="w-2 h-2 rounded-full bg-rose-600 shrink-0 mt-1"></span>';
-                html += '<div onclick="markSingleNotifRead(\'' + n.notifId + '\')" class="p-3 ' + bgCls + ' hover:bg-slate-50 cursor-pointer flex items-start gap-2 transition">' +
+                html += '<div onclick="handleNotificationClick(\'' + n.notifId + '\')" class="p-3 ' + bgCls + ' hover:bg-slate-50 cursor-pointer flex items-start gap-2 transition">' +
                     dot +
                     '<div class="min-w-0 flex-1">' +
                     '<div class="flex items-center justify-between gap-2"><strong class="text-navy-dark text-[11px]">' + n.title + '</strong><span class="text-[9px] text-slate-400 shrink-0">' + n.createdAt + '</span></div>' +
@@ -13033,25 +13328,411 @@
             if (!panel) return;
             var willOpen = panel.classList.contains('hidden');
             panel.classList.toggle('hidden', !willOpen);
-            if (willOpen) fetchNotificationsSilent(true);
+            if (willOpen && (Date.now() - lastNotifMarkAt > 3500)) fetchNotificationsSilent(true);
         }
-        function markSingleNotifRead(notifId) {
+        function navigateToNotificationTarget(n) {
+            if (!n || !currentUser) return;
+            var cat = String(n.category || '').toUpperCase();
+            var ref = String(n.refId || '').trim();
+            var role = String(currentUser.role || 'Borrower');
+            var panel = document.getElementById('nav-notif-panel');
+            if (panel) panel.classList.add('hidden');
+            if (role === 'Borrower') {
+                if (cat === 'DISETUJUI' || cat === 'PEMBAYARAN' || cat === 'LUNAS' || cat === 'JATUH_TEMPO') {
+                    switchBorrowerTab('bill');
+                    loadBorrowerDashboardData();
+                } else {
+                    switchBorrowerTab('home');
+                    loadBorrowerDashboardData();
+                }
+                return;
+            }
+            if (role === 'Agen') {
+                if (cat === 'MODAL_AGEN') {
+                    switchAgentTab('home');
+                    if (ref && typeof openOwnAgentContractModal === 'function') openOwnAgentContractModal(ref);
+                } else if (cat === 'SETORAN_AGEN') {
+                    switchAgentTab('setor');
+                } else if (cat === 'JATUH_TEMPO') {
+                    var isDeb = String(n.title || '').toLowerCase().indexOf('debitur') > -1;
+                    switchAgentTab(isDeb ? 'disburse' : 'setor');
+                } else {
+                    switchAgentTab('home');
+                }
+                return;
+            }
+            if (role === 'Investor') {
+                switchInvestorPortalTab('home');
+                loadInvestorPortalData(true);
+                return;
+            }
+            var tier = typeof getStaffRoleTier === 'function' ? getStaffRoleTier() : 'owner';
+            if (tier === 'collector') {
+                switchStaffTab('collectors');
+                return;
+            }
+            if (cat === 'PENGAJUAN') {
+                switchStaffTab('applications');
+                if (ref && ref.indexOf('APP-') === 0 && typeof openViewFilesModal === 'function') {
+                    setTimeout(function () { openViewFilesModal(ref, 'ktp'); }, 250);
+                }
+            } else if (cat === 'PEMBAYARAN') {
+                switchStaffTab('payments');
+            } else if (cat === 'SETORAN_AGEN') {
+                switchStaffTab('agents');
+                setTimeout(function () { if (typeof switchOwnerAgentSubTab === 'function') switchOwnerAgentSubTab('setor'); }, 200);
+            } else if (cat === 'INVESTOR_FILE_REQUEST') {
+                switchStaffTab('investor');
+                setTimeout(function () {
+                    var reqCard = document.getElementById('st-investor-requests-card');
+                    if (reqCard && reqCard.scrollIntoView) reqCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 250);
+            } else if (cat === 'JATUH_TEMPO') {
+                switchStaffTab('loans');
+                if (typeof filterLoansByStatus === 'function') {
+                    setTimeout(function () { filterLoansByStatus('Terlambat'); }, 200);
+                }
+            }
+        }
+        function handleNotificationClick(notifId) {
             if (!currentUser) return;
-            cachedNotificationsList.forEach(function (n) { if (n.notifId === notifId) n.isRead = true; });
+            var targetNotif = null;
+            pendingReadNotifIds[notifId] = true;
+            notifPollSeq++;
+            lastNotifMarkAt = Date.now();
+            cachedNotificationsList.forEach(function (n) {
+                if (n.notifId === notifId) {
+                    n.isRead = true;
+                    targetNotif = n;
+                }
+            });
             var remUnread = cachedNotificationsList.filter(function (n) { return !n.isRead; }).length;
             renderNotificationsUI(remUnread, cachedNotificationsList);
             if (typeof google !== 'undefined' && google.script && google.script.run) {
-                google.script.run.markNotificationsRead(currentUser.email, currentUser.role, notifId);
+                google.script.run
+                    .withSuccessHandler(function () {
+                        setTimeout(function () { delete pendingReadNotifIds[notifId]; }, 2500);
+                    })
+                    .markNotificationsRead(currentUser.email, currentUser.role, notifId);
             }
+            if (targetNotif) navigateToNotificationTarget(targetNotif);
+        }
+        function markSingleNotifRead(notifId) {
+            handleNotificationClick(notifId);
         }
         function markAllNotifsRead() {
             if (!currentUser) return;
+            pendingReadNotifIds['*'] = true;
+            notifPollSeq++;
+            lastNotifMarkAt = Date.now();
             cachedNotificationsList.forEach(function (n) { n.isRead = true; });
             renderNotificationsUI(0, cachedNotificationsList);
             if (typeof google !== 'undefined' && google.script && google.script.run) {
-                google.script.run.markNotificationsRead(currentUser.email, currentUser.role, '');
+                google.script.run
+                    .withSuccessHandler(function () {
+                        setTimeout(function () { pendingReadNotifIds = {}; }, 2500);
+                    })
+                    .markNotificationsRead(currentUser.email, currentUser.role, '');
             }
             showToast('Semua notifikasi ditandai sudah dibaca.', 'success');
+        }
+        var FACE_MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.14/model';
+        var faceApiModelsLoaded = false;
+        var faceAuthMode = 'login';
+        var faceAuthStream = null;
+        var BIO_DEVICE_KEY = 'pinjamdong_bio_accounts_v1';
+        function getDeviceBioHints() {
+            try {
+                var raw = localStorage.getItem(BIO_DEVICE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) { return []; }
+        }
+        function saveDeviceBioHint(entry) {
+            if (!entry || !entry.email) return;
+            try {
+                var arr = getDeviceBioHints().filter(function (x) { return x.email !== entry.email; });
+                arr.unshift({
+                    userId: entry.userId || '',
+                    email: entry.email,
+                    fullName: entry.fullName || entry.email,
+                    role: entry.role || 'Borrower',
+                    hasFace: !!entry.hasFace,
+                    hasWebAuthn: !!entry.hasWebAuthn,
+                    credId: entry.credId || ''
+                });
+                if (arr.length > 5) arr = arr.slice(0, 5);
+                localStorage.setItem(BIO_DEVICE_KEY, JSON.stringify(arr));
+            } catch (e) { }
+        }
+        function updateAuthBioDeviceHint() {
+            var el = document.getElementById('auth-bio-device-hint');
+            if (!el) return;
+            var arr = getDeviceBioHints();
+            if (arr.length > 0) {
+                var primary = arr[0];
+                el.innerText = 'Perangkat ini mengenali: ' + primary.fullName + ' (' + primary.role + ')';
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+        function refreshPrefBiometricStatusUI() {
+            if (!currentUser) return;
+            var roleEl = document.getElementById('pref-bio-role-badge');
+            var faceSt = document.getElementById('pref-bio-face-status');
+            var finSt = document.getElementById('pref-bio-finger-status');
+            var btnFaceOff = document.getElementById('btn-pref-bio-face-off');
+            var btnFinOff = document.getElementById('btn-pref-bio-finger-off');
+            if (roleEl) roleEl.innerText = currentUser.role || 'User';
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run.withSuccessHandler(function (res) {
+                    if (!res || !res.success) return;
+                    if (faceSt) {
+                        faceSt.innerText = res.hasFace ? ('Aktif ✓ (' + (res.faceEnrolledAt || 'Terdaftar') + ')') : 'Belum Terdaftar';
+                        faceSt.className = res.hasFace ? 'text-[10px] font-bold text-emerald-700' : 'text-[10px] font-bold text-slate-400';
+                    }
+                    if (finSt) {
+                        finSt.innerText = res.hasWebAuthn ? 'Aktif ✓ (Perangkat Terdaftar)' : 'Belum Terdaftar';
+                        finSt.className = res.hasWebAuthn ? 'text-[10px] font-bold text-emerald-700' : 'text-[10px] font-bold text-slate-400';
+                    }
+                    if (btnFaceOff) btnFaceOff.classList.toggle('hidden', !res.hasFace);
+                    if (btnFinOff) btnFinOff.classList.toggle('hidden', !res.hasWebAuthn);
+                }).getUserBiometricStatus(currentUser.email);
+            }
+        }
+        function loadFaceApiModels(cb) {
+            if (typeof faceapi === 'undefined') {
+                cb('Library deteksi wajah belum termuat. Periksa koneksi internet Anda.');
+                return;
+            }
+            if (faceApiModelsLoaded) { cb(null); return; }
+            Promise.all([
+                faceapi.nets.tinyFaceDetector.loadFromUri(FACE_MODEL_URL),
+                faceapi.nets.faceLandmark68Net.loadFromUri(FACE_MODEL_URL),
+                faceapi.nets.faceRecognitionNet.loadFromUri(FACE_MODEL_URL)
+            ]).then(function () {
+                faceApiModelsLoaded = true;
+                cb(null);
+            }).catch(function (err) {
+                cb('Gagal memuat model AI wajah: ' + (err && err.message ? err.message : err));
+            });
+        }
+        function stopFaceAuthCamera() {
+            if (faceAuthStream) {
+                try { faceAuthStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { }
+                faceAuthStream = null;
+            }
+        }
+        function closeFaceAuthModal() {
+            stopFaceAuthCamera();
+            var m = document.getElementById('modal-face-auth');
+            if (m) m.classList.add('hidden');
+        }
+        function openFaceAuthModal(mode) {
+            faceAuthMode = (mode === 'enroll') ? 'enroll' : 'login';
+            if (faceAuthMode === 'enroll' && !currentUser) {
+                showToast('Harap masuk/login ke akun Anda terlebih dahulu.', 'warning');
+                return;
+            }
+            var m = document.getElementById('modal-face-auth');
+            var title = document.getElementById('face-auth-title');
+            var sub = document.getElementById('face-auth-sub');
+            var badge = document.getElementById('face-auth-badge');
+            var btnLbl = document.getElementById('btn-face-auth-capture-lbl');
+            if (title) title.innerHTML = faceAuthMode === 'enroll' ? '<i class="fa-solid fa-face-viewfinder text-emerald-600"></i> Daftarkan Scan Wajah (' + (currentUser.role || 'User') + ')' : '<i class="fa-solid fa-face-viewfinder text-emerald-600"></i> Masuk Menggunakan Scan Wajah';
+            if (sub) sub.innerText = faceAuthMode === 'enroll' ? 'Wajah Anda akan diikat ke akun & Role ' + (currentUser.role || '') + '.' : 'Hadapkan wajah ke kamera depan untuk login otomatis ke akun Anda.';
+            if (btnLbl) btnLbl.innerText = faceAuthMode === 'enroll' ? 'Simpan Pendaftaran Wajah' : 'Pindai & Masuk Sekarang';
+            if (badge) badge.innerText = 'Menyalakan kamera depan & AI wajah...';
+            if (m) m.classList.remove('hidden');
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                if (badge) badge.innerText = 'Browser/iframe tidak mengizinkan akses kamera. Buka lewat domain Vercel HTTPS.';
+                return;
+            }
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false })
+                .then(function (stream) {
+                    faceAuthStream = stream;
+                    var vid = document.getElementById('face-auth-video');
+                    if (vid) {
+                        vid.srcObject = stream;
+                        vid.play().catch(function () { });
+                    }
+                    loadFaceApiModels(function (errMsg) {
+                        if (badge) badge.innerText = errMsg ? errMsg : 'Kamera & AI siap! Posisikan wajah di dalam oval lalu tekan Pindai.';
+                    });
+                })
+                .catch(function (err) {
+                    if (badge) badge.innerText = 'Izin kamera ditolak atau tidak tersedia (' + (err.name || 'CameraError') + ').';
+                });
+        }
+        function captureAndVerifyFaceAuth() {
+            var vid = document.getElementById('face-auth-video');
+            var badge = document.getElementById('face-auth-badge');
+            var btn = document.getElementById('btn-face-auth-capture');
+            if (!vid || !faceApiModelsLoaded) {
+                showToast('Tunggu sebentar hingga kamera & AI deteksi wajah siap.', 'warning');
+                return;
+            }
+            if (btn) btn.disabled = true;
+            if (badge) badge.innerText = 'Memindai titik biometrik wajah... jangan bergerak.';
+            faceapi.detectSingleFace(vid, new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.45 }))
+                .withFaceLandmarks()
+                .withFaceDescriptor()
+                .then(function (det) {
+                    if (!det || !det.descriptor) {
+                        if (btn) btn.disabled = false;
+                        if (badge) badge.innerText = 'Wajah tidak terdeteksi jelas! Pastikan wajah menghadap lurus dengan cahaya cukup.';
+                        showToast('Wajah belum terbaca jelas. Coba dekatkan wajah & tambah pencahayaan.', 'warning');
+                        return;
+                    }
+                    var descArr = Array.prototype.slice.call(det.descriptor);
+                    if (faceAuthMode === 'enroll') {
+                        if (badge) badge.innerText = 'Menyimpan kunci biometrik wajah ke akun...';
+                        google.script.run
+                            .withSuccessHandler(function (res) {
+                                if (btn) btn.disabled = false;
+                                showToast((res && res.message) || 'Selesai.', res && res.success ? 'success' : 'error');
+                                if (res && res.success) {
+                                    saveDeviceBioHint({ userId: currentUser.userId, email: currentUser.email, fullName: currentUser.fullName, role: currentUser.role, hasFace: true });
+                                    closeFaceAuthModal();
+                                    refreshPrefBiometricStatusUI();
+                                }
+                            })
+                            .withFailureHandler(function (err) {
+                                if (btn) btn.disabled = false;
+                                showToast('Gagal menyimpan wajah: ' + (err && err.message ? err.message : err), 'error');
+                            })
+                            .registerBiometricAuth({ mode: 'face', email: currentUser.email, descriptor: descArr });
+                    } else {
+                        var typedId = document.getElementById('login-identifier') ? document.getElementById('login-identifier').value.trim() : '';
+                        if (badge) badge.innerText = 'Mencocokkan wajah dengan database akun...';
+                        google.script.run
+                            .withSuccessHandler(function (res) {
+                                if (btn) btn.disabled = false;
+                                if (res && res.success && res.user) {
+                                    currentUser = res.user;
+                                    saveDeviceBioHint({ userId: res.user.userId, email: res.user.email, fullName: res.user.fullName, role: res.user.role, hasFace: true });
+                                    closeFaceAuthModal();
+                                    toggleAuthModal(false);
+                                    savePersistentSession(currentUser, 'home');
+                                    routeUserRole(currentUser);
+                                    showToast('Login Scan Wajah berhasil sebagai ' + currentUser.role + '!', 'success');
+                                } else {
+                                    if (badge) badge.innerText = (res && res.message) || 'Wajah tidak cocok.';
+                                    showToast((res && res.message) || 'Wajah tidak cocok dengan data terdaftar.', 'error');
+                                }
+                            })
+                            .withFailureHandler(function (err) {
+                                if (btn) btn.disabled = false;
+                                showToast('Gagal verifikasi wajah: ' + (err && err.message ? err.message : err), 'error');
+                            })
+                            .loginWithBiometric({ mode: 'face', identifier: typedId, descriptor: descArr });
+                    }
+                })
+                .catch(function (err) {
+                    if (btn) btn.disabled = false;
+                    if (badge) badge.innerText = 'Error scan wajah: ' + (err && err.message ? err.message : err);
+                });
+        }
+        function bufToBase64Url(buf) {
+            var bytes = new Uint8Array(buf);
+            var bin = '';
+            for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(new RegExp('=+$'), '');
+        }
+        function base64UrlToBuf(b64u) {
+            var b64 = String(b64u || '').replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            var bin = atob(b64);
+            var bytes = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return bytes.buffer;
+        }
+        function enrollFingerprintWebAuthn() {
+            if (!currentUser) { showToast('Harap login terlebih dahulu.', 'warning'); return; }
+            if (!window.PublicKeyCredential || !navigator.credentials) {
+                showToast('Browser / perangkat ini belum mendukung sensor Sidik Jari WebAuthn. Gunakan Scan Wajah sebagai gantinya.', 'warning');
+                return;
+            }
+            var ch = new Uint8Array(32);
+            crypto.getRandomValues(ch);
+            var uidBytes = new TextEncoder().encode(String(currentUser.userId || currentUser.email));
+            navigator.credentials.create({
+                publicKey: {
+                    challenge: ch,
+                    rp: { name: 'Pinjam Dong Digital', id: window.location.hostname },
+                    user: { id: uidBytes, name: currentUser.email, displayName: currentUser.fullName || currentUser.email },
+                    pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }],
+                    authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'preferred' },
+                    timeout: 60000
+                }
+            }).then(function (cred) {
+                var credId = bufToBase64Url(cred.rawId);
+                google.script.run
+                    .withSuccessHandler(function (res) {
+                        showToast((res && res.message) || 'Selesai.', res && res.success ? 'success' : 'error');
+                        if (res && res.success) {
+                            saveDeviceBioHint({ userId: currentUser.userId, email: currentUser.email, fullName: currentUser.fullName, role: currentUser.role, hasWebAuthn: true, credId: credId });
+                            refreshPrefBiometricStatusUI();
+                        }
+                    })
+                    .withFailureHandler(function (err) {
+                        showToast('Gagal menyimpan Sidik Jari: ' + (err && err.message ? err.message : err), 'error');
+                    })
+                    .registerBiometricAuth({ mode: 'webauthn', email: currentUser.email, credId: credId });
+            }).catch(function (err) {
+                showToast('Sensor sidik jari perangkat tidak tersedia atau dibatalkan (' + (err.name || err) + '). Gunakan Scan Wajah.', 'warning');
+            });
+        }
+        function loginWithFingerprintWebAuthn() {
+            if (!window.PublicKeyCredential || !navigator.credentials) {
+                showToast('Perangkat/browser ini tidak mendukung sensor Sidik Jari WebAuthn. Gunakan Login Scan Wajah atau Kata Sandi.', 'warning');
+                return;
+            }
+            var typedId = document.getElementById('login-identifier') ? document.getElementById('login-identifier').value.trim() : '';
+            var localHints = getDeviceBioHints().filter(function (x) { return x.credId; });
+            var ch = new Uint8Array(32);
+            crypto.getRandomValues(ch);
+            var getOpts = {
+                challenge: ch,
+                rpId: window.location.hostname,
+                userVerification: 'preferred',
+                timeout: 60000
+            };
+            if (localHints.length > 0) {
+                getOpts.allowCredentials = localHints.map(function (h) {
+                    return { id: base64UrlToBuf(h.credId), type: 'public-key', transports: ['internal'] };
+                });
+            }
+            navigator.credentials.get({ publicKey: getOpts }).then(function (assertion) {
+                var credId = bufToBase64Url(assertion.rawId);
+                google.script.run
+                    .withSuccessHandler(function (res) {
+                        if (res && res.success && res.user) {
+                            currentUser = res.user;
+                            saveDeviceBioHint({ userId: res.user.userId, email: res.user.email, fullName: res.user.fullName, role: res.user.role, hasWebAuthn: true, credId: credId });
+                            toggleAuthModal(false);
+                            savePersistentSession(currentUser, 'home');
+                            routeUserRole(currentUser);
+                            showToast('Login Sidik Jari berhasil sebagai ' + currentUser.role + '!', 'success');
+                        } else {
+                            showToast((res && res.message) || 'Sidik jari tidak dikenali. Pastikan sudah mendaftar di menu Pengaturan.', 'error');
+                        }
+                    })
+                    .withFailureHandler(function (err) {
+                        showToast('Gagal verifikasi sidik jari: ' + (err && err.message ? err.message : err), 'error');
+                    })
+                    .loginWithBiometric({ mode: 'webauthn', identifier: typedId, credId: credId });
+            }).catch(function (err) {
+                showToast('Autentikasi sidik jari dibatalkan atau belum terdaftar di perangkat ini (' + (err.name || err) + ').', 'warning');
+            });
+        }
+        function disableBiometricAuth(target) {
+            if (!currentUser) return;
+            var mode = (target === 'face') ? 'disable_face' : 'disable_webauthn';
+            google.script.run.withSuccessHandler(function (res) {
+                showToast((res && res.message) || 'Selesai.', res && res.success ? 'success' : 'error');
+                if (res && res.success) refreshPrefBiometricStatusUI();
+            }).registerBiometricAuth({ mode: mode, email: currentUser.email });
         }
         function saveExternalGasApiUrl() {
             if (!verifyBackendAccessPin(getPrefApiOtpValue())) return;
