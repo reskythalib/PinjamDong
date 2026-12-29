@@ -586,7 +586,7 @@
             </div>
             <div class="flex gap-2">
                 <button type="button" id="btn-face-auth-capture" onclick="captureAndVerifyFaceAuth()" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow transition flex items-center justify-center gap-1.5">
-                    <i class="fa-solid fa-face-viewfinder"></i> <span id="btn-face-auth-capture-lbl">Pindai Wajah Sekarang</span>
+                    <i class="fa-solid fa-face-viewfinder"></i> <span id="btn-face-auth-capture-lbl">Pindai Otomatis Aktif</span>
                 </button>
                 <button type="button" onclick="closeFaceAuthModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl">Batal</button>
             </div>
@@ -794,18 +794,19 @@
                 </div>
             </div>
             <div id="vf-collateral-box" class="hidden p-3 bg-amber-50 border border-amber-200 rounded-2xl space-y-1 text-[11px]">
-                <div class="font-extrabold text-amber-950 flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-amber-600"></i> Jaminan Barang Elektronik (Pinjaman &ge; Rp 1.000.000)</div>
+                <div class="font-extrabold text-amber-950 flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-amber-600"></i> Jaminan Barang (Pinjaman &ge; Rp 1.000.000)</div>
                 <div id="vf-collateral-details" class="text-slate-700">-</div>
                 <div id="vf-collateral-photo-wrap" class="hidden pt-1"></div>
             </div>
-            <div class="flex bg-slate-100 p-1 rounded-2xl font-bold text-[11px]"><button
+            <div class="flex bg-slate-100 p-1 rounded-2xl font-bold text-[11px] flex-wrap gap-0.5"><button
                     onclick="switchFilePreviewTab('ktp')" id="vf-tab-btn-ktp"
-                    class="flex-1 py-1.5 rounded-xl bg-white text-navy-dark shadow-sm">Foto KTP Peminjam</button><button
+                    class="flex-1 py-1.5 rounded-xl bg-white text-navy-dark shadow-sm">Foto KTP</button><button
                     onclick="switchFilePreviewTab('selfie')" id="vf-tab-btn-selfie"
-                    class="flex-1 py-1.5 rounded-xl text-slate-500 hover:text-navy-dark">Foto Selfie Pegang
-                    KTP</button><button onclick="switchFilePreviewTab('contract')" id="vf-tab-btn-contract"
-                    class="flex-1 py-1.5 rounded-xl text-slate-500 hover:text-navy-dark">File Perjanjian
-                    Pinjaman</button></div>
+                    class="flex-1 py-1.5 rounded-xl text-slate-500 hover:text-navy-dark">Selfie KTP</button><button
+                    onclick="switchFilePreviewTab('collateral')" id="vf-tab-btn-collateral"
+                    class="flex-1 py-1.5 rounded-xl text-slate-500 hover:text-navy-dark">Foto Jaminan</button><button
+                    onclick="switchFilePreviewTab('contract')" id="vf-tab-btn-contract"
+                    class="flex-1 py-1.5 rounded-xl text-slate-500 hover:text-navy-dark">Akad</button></div>
             <div id="vf-zoom-controls" class="flex items-center justify-between px-1 text-[11px] text-slate-500">
                 <span>Gunakan tombol untuk memperbesar/geser foto:</span>
                 <div class="flex gap-1.5"><button onclick="zoomFileModal(1.25)"
@@ -2472,7 +2473,7 @@
                         <p id="b-skl-ready-desc" class="text-[11px] text-emerald-800">Anda memiliki riwayat pinjaman
                             Lunas terakumulasi. Cetak bukti resmi ber-KOP &amp; QR.</p>
                     </div>
-                </div><button type="button" onclick="openMySuratKeteranganLunas()"
+                </div><button type="button" id="btn-home-cetak-skl" onclick="handleBorrowerSklAction()"
                     class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-xs inline-flex items-center gap-1.5 shrink-0"><i
                         class="fa-solid fa-print"></i> Cetak Surat Lunas </button>
             </div>
@@ -2507,7 +2508,7 @@
                     pengajuan pinjaman aktif atau pinjaman berjalan. </p>
                 <div class="flex justify-center gap-2 pt-2"><button type="button" onclick="switchBorrowerTab('home')"
                         class="px-4 py-2 bg-navy-card text-white font-bold rounded-xl text-xs">Lihat Status di
-                        Beranda</button><button type="button" onclick="contactOwnerWhatsApp()"
+                        Beranda</button><button type="button" id="btn-apply-locked-owner-wa" onclick="contactOwnerWhatsApp()"
                         class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center gap-1.5"><i
                             class="fa-brands fa-whatsapp"></i> Tanya Owner</button></div>
             </div>
@@ -2709,19 +2710,47 @@
                     <div id="app-collateral-section" class="p-4 bg-amber-50/80 border-2 border-amber-300 rounded-2xl space-y-3">
                         <div class="flex items-start justify-between gap-2">
                             <div>
-                                <h4 class="font-extrabold text-amber-950 text-xs flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-amber-600"></i> Jaminan Barang Elektronik (Wajib Pinjaman &ge; Rp 1.000.000)</h4>
+                                <h4 class="font-extrabold text-amber-950 text-xs flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-amber-600"></i> Jaminan Barang Elektronik / Furniture (Wajib Pinjaman &ge; Rp 1.000.000)</h4>
                                 <p class="text-[10px] text-amber-900 mt-0.5">Nilai barang jaminan minimal setara jumlah pinjaman pokok yang diajukan dan disetujui dalam Akad.</p>
                             </div>
                         </div>
                         <label class="flex items-start gap-2 p-2.5 bg-white rounded-xl border border-amber-200 cursor-pointer select-none">
                             <input type="checkbox" id="app-collateral-agree" onchange="saveDraftForm()" class="mt-0.5 w-4 h-4 accent-amber-600 rounded shrink-0">
-                            <span class="text-[11px] font-bold text-slate-800 leading-snug">Saya menyetujui penambahan jaminan berupa barang elektronik senilai pinjaman ke dalam Akad Perjanjian, dan bersedia barang tersebut ditarik/disita apabila melewati batas jatuh tempo.</span>
+                            <span class="text-[11px] font-bold text-slate-800 leading-snug">Saya menyetujui penambahan jaminan berupa barang elektronik / furniture senilai pinjaman ke dalam Akad Perjanjian, dan bersedia barang tersebut ditarik/disita apabila melewati batas jatuh tempo.</span>
                         </label>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                             <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Nama / Jenis &amp; Merk Barang Elektronik *</label>
-                                <input type="text" id="app-collateral-type" oninput="saveDraftForm()" placeholder="Contoh: HP Samsung A54 / Laptop Asus"
+                                <label class="block font-semibold text-slate-700 mb-1">Jenis Barang Jaminan *</label>
+                                <select id="app-collateral-category" onchange="handleCollateralCategoryChange(); saveDraftForm();"
                                     class="w-full bg-white p-2.5 rounded-xl border border-amber-200 font-bold text-slate-800 outline-none focus:border-amber-500">
+                                    <option value="">-- Pilih Jenis Barang Elektronik / Furniture --</option>
+                                    <optgroup label="Barang Elektronik">
+                                        <option value="Smartphone / HP">Smartphone / HP</option>
+                                        <option value="Laptop / Notebook">Laptop / Notebook</option>
+                                        <option value="Tablet / iPad">Tablet / iPad</option>
+                                        <option value="TV LED / Smart TV">TV LED / Smart TV</option>
+                                        <option value="Kulkas / Lemari Es">Kulkas / Lemari Es</option>
+                                        <option value="Mesin Cuci">Mesin Cuci</option>
+                                        <option value="AC / Pendingin Ruangan">AC / Pendingin Ruangan</option>
+                                        <option value="Speaker / Audio System">Speaker / Audio System</option>
+                                        <option value="Kamera / Lensa">Kamera / Lensa</option>
+                                        <option value="Konsol Game (PS4/PS5/Xbox)">Konsol Game (PS4/PS5/Xbox)</option>
+                                        <option value="Monitor / Printer">Monitor / Printer</option>
+                                    </optgroup>
+                                    <optgroup label="Furniture Rumah Tangga">
+                                        <option value="Sofa / Kursi Tamu">Sofa / Kursi Tamu</option>
+                                        <option value="Lemari Pakaian / Kayu">Lemari Pakaian / Kayu</option>
+                                        <option value="Kasur / Springbed">Kasur / Springbed</option>
+                                        <option value="Meja Makan / Meja Kerja">Meja Makan / Meja Kerja</option>
+                                        <option value="Rak TV / Buffet">Rak TV / Buffet</option>
+                                    </optgroup>
+                                    <option value="__MANUAL__">Lainnya (Ketik Jenis Barang)</option>
+                                </select>
+                                <input type="text" id="app-collateral-category-manual" oninput="syncCombinedCollateralType(); saveDraftForm();" placeholder="Ketik jenis barang jaminan lainnya..."
+                                    class="hidden w-full mt-1.5 bg-white p-2 rounded-xl border border-amber-200 font-bold text-slate-800 outline-none focus:border-amber-500">
+                                <input type="text" id="app-collateral-brand" oninput="syncCombinedCollateralType(); saveDraftForm();" placeholder="Merk / Tipe / Seri (Opsional, mis: Samsung A54)"
+                                    class="w-full mt-1.5 bg-white p-2 rounded-xl border border-amber-200 font-semibold text-slate-700 outline-none focus:border-amber-500">
+                                <input type="hidden" id="app-collateral-type" value="">
                             </div>
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">Perkiraan Nilai Barang (Rp, &ge; Pinjaman) *</label>
@@ -2730,17 +2759,23 @@
                             </div>
                         </div>
                         <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Kondisi &amp; Kelengkapan Barang Elektronik *</label>
+                            <label class="block font-semibold text-slate-700 mb-1">Kondisi &amp; Kelengkapan Barang *</label>
                             <input type="text" id="app-collateral-condition" oninput="saveDraftForm()" placeholder="Contoh: Mulus normal, fungsi 100%, lengkap dus &amp; charger"
                                 class="w-full bg-white p-2.5 rounded-xl border border-amber-200 font-semibold text-slate-800 outline-none focus:border-amber-500">
                         </div>
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold rounded-xl cursor-pointer text-[11px] transition">
-                                <i class="fa-solid fa-camera"></i> Upload Foto Barang (Opsional)
-                                <input type="file" id="app-collateral-photo" accept="image/*" onchange="handleCollateralPhotoChosen(event)" class="hidden">
-                            </label>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="openLiveCamera('borrower-collateral')"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl text-[11px] shadow-xs transition">
+                                    <i class="fa-solid fa-camera"></i> Kamera HP (Foto Barang)
+                                </button>
+                                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold rounded-xl cursor-pointer text-[11px] transition">
+                                    <i class="fa-solid fa-folder-open"></i> Pilih Berkas / Galeri (Opsional)
+                                    <input type="file" id="app-collateral-photo" accept="image/*" onclick="this.removeAttribute('capture'); this.value='';" onchange="handleCollateralPhotoChosen(event)" class="hidden">
+                                </label>
+                            </div>
                             <div id="app-collateral-photo-preview-wrap" class="hidden flex items-center gap-2">
-                                <img id="app-collateral-photo-preview" src="" class="w-10 h-10 rounded-lg object-cover border border-amber-300 cursor-pointer" onclick="previewImageModal(this.src)">
+                                <img id="app-collateral-photo-preview" src="" class="w-12 h-12 rounded-lg object-cover border border-amber-300 cursor-pointer" onclick="previewImageModal(this.src)">
                                 <button type="button" onclick="resetCollateralPhoto()" class="px-2 py-1 bg-rose-50 text-rose-700 rounded-lg font-bold text-[10px]">Hapus Foto</button>
                             </div>
                         </div>
@@ -2957,7 +2992,7 @@
                     <h4 class="font-black text-navy-dark text-xs uppercase tracking-wider">Ringkasan Portofolio
                         Pinjaman:</h4>
                     <div class="flex flex-wrap items-center gap-2"><button type="button" id="btn-acc-cetak-skl"
-                            onclick="openMySuratKeteranganLunas()"
+                            onclick="handleBorrowerSklAction()"
                             class="hidden px-2.5 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-extrabold inline-flex items-center gap-1 shadow-xs"><i
                                 class="fa-solid fa-award"></i> Cetak Surat Lunas (NIK) </button><span
                             class="px-2.5 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-800 text-[10px] font-bold"><i
@@ -3327,6 +3362,16 @@
                         <div id="app-pagination-bar"
                             class="p-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
                         </div>
+                    </div>
+                    <div id="st-skl-requests-card" class="bg-white p-4 sm:p-5 rounded-2xl border border-emerald-200 shadow-sm space-y-3 text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                            <div>
+                                <h4 class="font-bold text-navy-dark text-sm flex items-center gap-1.5"><i class="fa-solid fa-award text-emerald-600"></i> Permohonan Izin Cetak Surat Lunas (Borrower Masih Berjalan)</h4>
+                                <p class="text-[11px] text-slate-500">Nasabah yang masih memiliki pinjaman aktif membutuhkan persetujuan Owner untuk mencetak SKL pinjaman sebelumnya.</p>
+                            </div>
+                            <button type="button" onclick="loadSklRequestsList(true)" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold rounded-xl text-[11px]"><i class="fa-solid fa-rotate mr-1"></i> Muat Ulang SKL</button>
+                        </div>
+                        <div id="st-skl-requests-list" class="space-y-2"><p class="text-slate-400 italic text-center py-3">Belum ada permohonan izin cetak SKL.</p></div>
                     </div>
                 </div>
                 <div id="st-pane-loans" class="space-y-4 hidden">
@@ -5132,7 +5177,8 @@
                 'requestInvestorFileAccess', 'reviewInvestorFileRequest', 'getInvestorContractHtml',
                 'verifyInvestorOwnNik', 'updateInvestorProfileByOwner', 'deleteInvestorAccountByAdmin',
                 'updateAgentFundBatch', 'deleteAgentFundBatch',
-                'registerBiometricAuth', 'loginWithBiometric', 'getUserBiometricStatus'
+                'registerBiometricAuth', 'loginWithBiometric', 'getUserBiometricStatus',
+                'lookupWebAuthnCredIds', 'requestSklPrintAccess', 'reviewSklPrintRequest', 'getSklRequestsList'
             ];
             function makeRunner(okCb, errCb) {
                 var runner = {
@@ -5789,6 +5835,29 @@
             }
         }
         var collateralPhotoBase64 = '';
+        function handleCollateralCategoryChange() {
+            var sel = document.getElementById('app-collateral-category');
+            var man = document.getElementById('app-collateral-category-manual');
+            if (sel && man) {
+                var isManual = sel.value === '__MANUAL__';
+                man.classList.toggle('hidden', !isManual);
+            }
+            syncCombinedCollateralType();
+        }
+        function syncCombinedCollateralType() {
+            var sel = document.getElementById('app-collateral-category');
+            var man = document.getElementById('app-collateral-category-manual');
+            var brand = document.getElementById('app-collateral-brand');
+            var hidden = document.getElementById('app-collateral-type');
+            if (!hidden) return;
+            var catVal = sel ? sel.value : '';
+            if (catVal === '__MANUAL__') catVal = man ? man.value.trim() : '';
+            var brandVal = brand ? brand.value.trim() : '';
+            var combined = catVal;
+            if (catVal && brandVal) combined = catVal + ' - ' + brandVal;
+            else if (!catVal && brandVal) combined = brandVal;
+            hidden.value = combined;
+        }
         function toggleCollateralSectionByAmount() {
             var amtEl = document.getElementById('app-amount');
             var secEl = document.getElementById('app-collateral-section');
@@ -5817,6 +5886,7 @@
             if (wrap) wrap.classList.add('hidden');
         }
         function saveDraftForm() {
+            syncCombinedCollateralType();
             var draft = {
                 nik: document.getElementById('app-nik').value,
                 name: document.getElementById('app-name').value,
@@ -5829,6 +5899,9 @@
                 bankHolder: document.getElementById('app-bank-holder').value,
                 tenor: document.getElementById('app-tenor') ? document.getElementById('app-tenor').value : 14,
                 colAgree: !!(document.getElementById('app-collateral-agree') && document.getElementById('app-collateral-agree').checked),
+                colCat: document.getElementById('app-collateral-category') ? document.getElementById('app-collateral-category').value : '',
+                colCatManual: document.getElementById('app-collateral-category-manual') ? document.getElementById('app-collateral-category-manual').value : '',
+                colBrand: document.getElementById('app-collateral-brand') ? document.getElementById('app-collateral-brand').value : '',
                 colType: document.getElementById('app-collateral-type') ? document.getElementById('app-collateral-type').value : '',
                 colCond: document.getElementById('app-collateral-condition') ? document.getElementById('app-collateral-condition').value : '',
                 colVal: document.getElementById('app-collateral-value') ? document.getElementById('app-collateral-value').value : ''
@@ -5854,7 +5927,13 @@
                     if (draft.bankHolder) document.getElementById('app-bank-holder').value = draft.bankHolder;
                     if (draft.tenor && document.getElementById('app-tenor')) document.getElementById('app-tenor').value = draft.tenor;
                     if (draft.colAgree && document.getElementById('app-collateral-agree')) document.getElementById('app-collateral-agree').checked = true;
-                    if (draft.colType && document.getElementById('app-collateral-type')) document.getElementById('app-collateral-type').value = draft.colType;
+                    if (draft.colCat && document.getElementById('app-collateral-category')) document.getElementById('app-collateral-category').value = draft.colCat;
+                    if (draft.colCatManual && document.getElementById('app-collateral-category-manual')) document.getElementById('app-collateral-category-manual').value = draft.colCatManual;
+                    if (draft.colBrand && document.getElementById('app-collateral-brand')) document.getElementById('app-collateral-brand').value = draft.colBrand;
+                    handleCollateralCategoryChange();
+                    if (draft.colType && document.getElementById('app-collateral-type') && !document.getElementById('app-collateral-type').value) {
+                        document.getElementById('app-collateral-type').value = draft.colType;
+                    }
                     if (draft.colCond && document.getElementById('app-collateral-condition')) document.getElementById('app-collateral-condition').value = draft.colCond;
                     if (draft.colVal && document.getElementById('app-collateral-value')) document.getElementById('app-collateral-value').value = draft.colVal;
                 } catch (e) { }
@@ -6040,6 +6119,8 @@
                 handleKtpFileChosen(e);
             } else if (mode === 'borrower-selfie') {
                 handleSelfieFileChosen(e);
+            } else if (mode === 'borrower-collateral') {
+                handleCollateralPhotoChosen(e);
             } else if (mode === 'agent-ktp') {
                 handleAgentKtpChosen(e);
             } else if (mode === 'agent-selfie') {
@@ -6086,6 +6167,7 @@
         function openLiveCamera(mode) {
             liveCamTargetMode = mode || 'borrower-ktp';
             var isSelfie = liveCamTargetMode.indexOf('selfie') > -1;
+            var isCollateralCam = liveCamTargetMode === 'borrower-collateral';
             liveCamFacing = isSelfie ? 'user' : 'environment';
             liveCamSnapshotBase64 = '';
             var modal = document.getElementById('modal-live-camera');
@@ -6097,9 +6179,9 @@
             var vidEl = document.getElementById('cam-video');
             var capBtn = document.getElementById('cam-btn-capture');
             var useBtn = document.getElementById('cam-btn-use');
-            if (titleEl) titleEl.innerText = isSelfie ? 'Kamera Selfie Pegang KTP' : 'Kamera KTP Lanskap (Auto OCR)';
-            if (hintEl) hintEl.innerText = isSelfie ? 'Posisikan wajah di oval & kartu KTP di kotak bawah' : 'Posisikan KTP lurus di kotak lanskap agar terbaca jelas';
-            if (guideKtp) guideKtp.classList.toggle('hidden', isSelfie);
+            if (titleEl) titleEl.innerText = isCollateralCam ? 'Kamera Barang Jaminan' : (isSelfie ? 'Kamera Selfie Pegang KTP' : 'Kamera KTP Lanskap (Auto OCR)');
+            if (hintEl) hintEl.innerText = isCollateralCam ? 'Foto barang elektronik / furniture jaminan dengan jelas dan terang' : (isSelfie ? 'Posisikan wajah di oval & kartu KTP di kotak bawah' : 'Posisikan KTP lurus di kotak lanskap agar terbaca jelas');
+            if (guideKtp) guideKtp.classList.toggle('hidden', isSelfie || isCollateralCam);
             if (guideSelfie) guideSelfie.classList.toggle('hidden', !isSelfie);
             if (prevEl) prevEl.classList.add('hidden');
             if (vidEl) vidEl.classList.remove('hidden');
@@ -6111,11 +6193,12 @@
         function resetLiveCamera() {
             liveCamSnapshotBase64 = '';
             var isSelfie = liveCamTargetMode.indexOf('selfie') > -1;
+            var isCollateralCam = liveCamTargetMode === 'borrower-collateral';
             if (document.getElementById('cam-snapshot-preview')) document.getElementById('cam-snapshot-preview').classList.add('hidden');
             if (document.getElementById('cam-video')) document.getElementById('cam-video').classList.remove('hidden');
             if (document.getElementById('cam-btn-capture')) document.getElementById('cam-btn-capture').classList.remove('hidden');
             if (document.getElementById('cam-btn-use')) document.getElementById('cam-btn-use').classList.add('hidden');
-            if (document.getElementById('cam-guide-ktp')) document.getElementById('cam-guide-ktp').classList.toggle('hidden', isSelfie);
+            if (document.getElementById('cam-guide-ktp')) document.getElementById('cam-guide-ktp').classList.toggle('hidden', isSelfie || isCollateralCam);
             if (document.getElementById('cam-guide-selfie')) document.getElementById('cam-guide-selfie').classList.toggle('hidden', !isSelfie);
         }
         function switchLiveCameraFacing() {
@@ -6215,6 +6298,13 @@
                 if (se) se.classList.add('hidden');
                 if (sr) sr.classList.remove('hidden');
                 showToast('Foto Selfie pegang KTP siap!', 'success');
+            } else if (mode === 'borrower-collateral') {
+                collateralPhotoBase64 = snap;
+                var cWrap = document.getElementById('app-collateral-photo-preview-wrap');
+                var cImg = document.getElementById('app-collateral-photo-preview');
+                if (cImg) cImg.src = snap;
+                if (cWrap) cWrap.classList.remove('hidden');
+                showToast('Foto barang jaminan siap!', 'success');
             } else if (mode === 'agent-ktp') {
                 var imgA = new Image();
                 imgA.onload = function () {
@@ -6885,17 +6975,18 @@
                 document.getElementById('app-amount').value = maxLimit.toLocaleString('id-ID');
                 showToast('Nominal disesuaikan ke limit maksimal yang tersedia.', 'warning');
             }
+            syncCombinedCollateralType();
             var colAgreeEl = document.getElementById('app-collateral-agree');
             var colTypeVal = document.getElementById('app-collateral-type') ? document.getElementById('app-collateral-type').value.trim() : '';
             var colCondVal = document.getElementById('app-collateral-condition') ? document.getElementById('app-collateral-condition').value.trim() : '';
             var colValueNum = parseFloat((document.getElementById('app-collateral-value') ? document.getElementById('app-collateral-value').value : '').replace(/[^0-9]/g, '')) || 0;
             if (amountVal >= 1000000) {
                 if (!colAgreeEl || !colAgreeEl.checked) {
-                    showToast('Untuk pinjaman Rp 1.000.000 ke atas wajib mencentang persetujuan jaminan barang elektronik!', 'warning');
+                    showToast('Untuk pinjaman Rp 1.000.000 ke atas wajib mencentang persetujuan jaminan barang!', 'warning');
                     return;
                 }
-                if (!colTypeVal) { showToast('Wajib mengisi nama/jenis barang elektronik jaminan!', 'warning'); return; }
-                if (!colCondVal) { showToast('Wajib mengisi kondisi barang elektronik jaminan!', 'warning'); return; }
+                if (!colTypeVal) { showToast('Wajib memilih jenis barang jaminan!', 'warning'); return; }
+                if (!colCondVal) { showToast('Wajib mengisi kondisi & kelengkapan barang jaminan!', 'warning'); return; }
                 if (colValueNum < amountVal) {
                     showToast('Perkiraan nilai barang jaminan minimal harus senilai pinjaman (Rp ' + amountVal.toLocaleString('id-ID') + ')!', 'warning');
                     return;
@@ -7177,7 +7268,7 @@
             openAndPrintHtml('Surat Perjanjian Pinjam Dong', document.getElementById('vf-contract-content'));
         }
         function switchFilePreviewTab(tab) {
-            ['ktp', 'selfie', 'contract'].forEach(function (t) {
+            ['ktp', 'selfie', 'collateral', 'contract'].forEach(function (t) {
                 var btn = document.getElementById('vf-tab-btn-' + t);
                 if (btn) btn.className = t === tab ? 'flex-1 py-1.5 rounded-xl bg-white text-navy-dark shadow-sm font-bold' : 'flex-1 py-1.5 rounded-xl text-slate-500 hover:text-navy-dark font-bold';
             });
@@ -7199,6 +7290,8 @@
                         img.src = normalizeClientPhotoUrl(activeViewFileTarget.ktpPeminjam) || 'https://via.placeholder.com/600x380?text=Foto+KTP+Tidak+Tersedia';
                     } else if (tab === 'selfie') {
                         img.src = normalizeClientPhotoUrl(activeViewFileTarget.selfiePeminjam) || 'https://via.placeholder.com/600x380?text=Foto+Selfie+Tidak+Tersedia';
+                    } else if (tab === 'collateral') {
+                        img.src = normalizeClientPhotoUrl(activeViewFileTarget.collateralPhotoUrl) || 'https://via.placeholder.com/600x380?text=Foto+Barang+Jaminan+Tidak+Tersedia';
                     }
                 }
             }
@@ -7399,6 +7492,18 @@
                         btn.innerHTML = '<span>MASUK SEKARANG</span>';
                         if (res && res.success) {
                             currentUser = res.user;
+                            if (res.user && (res.user.hasFace || res.user.hasWebAuthn)) {
+                                saveDeviceBioHint({
+                                    userId: res.user.userId,
+                                    email: res.user.email,
+                                    fullName: res.user.fullName,
+                                    role: res.user.role,
+                                    hasFace: !!res.user.hasFace,
+                                    hasWebAuthn: !!res.user.hasWebAuthn,
+                                    credIds: res.user.webAuthnCredIds || [],
+                                    credId: (res.user.webAuthnCredIds && res.user.webAuthnCredIds[0]) ? res.user.webAuthnCredIds[0] : ''
+                                });
+                            }
                             toggleAuthModal(false);
                             savePersistentSession(currentUser, 'home');
                             routeUserRole(currentUser);
@@ -7456,6 +7561,11 @@
                             showToast((res && res.message) || 'Gagal daftar.', 'error');
                         }
                     })
+                    .withFailureHandler(function (err) {
+                        btn.disabled = false;
+                        btn.innerHTML = '<span>DAFTAR SEKARANG</span>';
+                        showToast('Gagal mendaftar: ' + (err && err.message ? err.message : err), 'error');
+                    })
                     .registerBorrower(reqPayload);
             }
         }
@@ -7488,7 +7598,13 @@
                     } else {
                         showToast(res.message, 'error');
                     }
-                }).requestPasswordResetOTP(email);
+                })
+                .withFailureHandler(function (err) {
+                    btn.disabled = false;
+                    btn.innerText = 'Kirim Kode OTP';
+                    showToast('Gagal mengirim OTP: ' + (err && err.message ? err.message : err), 'error');
+                })
+                .requestPasswordResetOTP(email);
             }
         }
         function handleOTPVerify(e) {
@@ -7509,7 +7625,13 @@
                     } else {
                         showToast(res.message, 'error');
                     }
-                }).verifyOTPAndResetPassword(email, otp, newPass);
+                })
+                .withFailureHandler(function (err) {
+                    btn.disabled = false;
+                    btn.innerText = 'Reset Password';
+                    showToast('Gagal verifikasi OTP: ' + (err && err.message ? err.message : err), 'error');
+                })
+                .verifyOTPAndResetPassword(email, otp, newPass);
             }
         }
         function setPublicStandaloneFormChrome(hideChrome) {
@@ -7935,8 +8057,8 @@
             }
         }
         function renderBorrowerDashboardState(res) {
+            if (!res || !currentUser || currentUser.role !== 'Borrower') return;
             currentBorrowerData = res;
-            if (!res) return;
             var isLock = res.isBlacklisted || res.isLockApply || (res.pendingApp !== null) || (res.activeLoan !== null);
             var applyLockedBox = document.getElementById('b-apply-locked-container');
             var applyFormBox = document.getElementById('b-apply-form-container');
@@ -7946,9 +8068,11 @@
                     applyFormBox.classList.add('hidden');
                     var titleEl = document.getElementById('b-apply-locked-title');
                     var msgEl = document.getElementById('b-apply-locked-msg');
+                    var waOwnerBtn = document.getElementById('btn-apply-locked-owner-wa');
+                    if (waOwnerBtn) waOwnerBtn.classList.toggle('hidden', !!res.isBlacklisted);
                     if (res.isBlacklisted) {
-                        if (titleEl) titleEl.innerText = 'Pengajuan Ditolak — NIK Masuk Daftar Hitam (Blacklist)';
-                        if (msgEl) msgEl.innerText = 'NIK KTP / Akun Anda terdaftar dalam Daftar Hitam (Blacklist)' + (res.blacklistReason ? (': ' + res.blacklistReason) : '') + '. Pengajuan pinjaman baru tidak diizinkan sampai blokir dibuka oleh Owner.';
+                        if (titleEl) titleEl.innerText = 'Pengajuan Tidak Dapat Diproses';
+                        if (msgEl) msgEl.innerText = 'Tidak dapat pengajuan karena Kredit Score Buruk.';
                     } else if (res.activeLoan) {
                         if (titleEl) titleEl.innerText = 'Pinjaman Aktif Sedang Berjalan (Terkunci)';
                         if (msgEl) msgEl.innerText = 'Anda memiliki pinjaman aktif (' + res.activeLoan.loanId + ') sebesar Rp ' + (res.activeLoan.totalWithLateFee || res.activeLoan.totalNormal).toLocaleString('id-ID') + '. Sesuai kebijakan, silakan lakukan pelunasan di menu Tagihan untuk membuka kembali hak pengajuan pinjaman baru.';
@@ -8174,15 +8298,48 @@
             var elAmountActive = document.getElementById('acc-amount-active');
             if (elAmountActive) elAmountActive.innerText = 'Rp ' + (pSummary.totalActiveAmount || 0).toLocaleString('id-ID');
             var paidOffNum = pSummary.countPaidOff || 0;
+            var hasActiveDebt = !!(res.activeLoan || (pSummary.countActive || 0) > 0);
+            var sklAccessStatus = res.sklAccessStatus || (hasActiveDebt ? 'Belum' : 'Bebas');
             var sklHomeCard = document.getElementById('b-skl-ready-card');
             var sklHomeDesc = document.getElementById('b-skl-ready-desc');
+            var sklHomeBtn = document.getElementById('btn-home-cetak-skl');
             var sklAccBtn = document.getElementById('btn-acc-cetak-skl');
             if (sklHomeCard) sklHomeCard.classList.toggle('hidden', paidOffNum <= 0);
             if (sklHomeDesc && paidOffNum > 0) {
-                sklHomeDesc.innerText = 'Tercatat ' + paidOffNum + ' pinjaman Lunas (akumulasi Rp ' + (pSummary.totalPaidOffAmount || 0).toLocaleString('id-ID') + '). Siap cetak resmi ber-KOP & QR.';
+                if (!hasActiveDebt || sklAccessStatus === 'Disetujui') {
+                    sklHomeDesc.innerText = 'Tercatat ' + paidOffNum + ' pinjaman Lunas (akumulasi Rp ' + (pSummary.totalPaidOffAmount || 0).toLocaleString('id-ID') + '). Siap cetak resmi ber-KOP & QR.';
+                } else if (sklAccessStatus === 'Menunggu') {
+                    sklHomeDesc.innerText = 'Anda masih memiliki pinjaman aktif. Permohonan izin cetak SKL sedang menunggu persetujuan Owner.';
+                } else if (sklAccessStatus === 'Ditolak') {
+                    sklHomeDesc.innerText = 'Permohonan SKL sebelumnya ditolak karena masih ada pinjaman berjalan. Ajukan ulang izin ke Owner atau lunasi pinjaman aktif.';
+                } else {
+                    sklHomeDesc.innerText = 'Karena Anda masih memiliki pinjaman aktif berjalan, cetak SKL membutuhkan persetujuan (approval) Owner terlebih dahulu.';
+                }
+            }
+            if (sklHomeBtn) {
+                if (!hasActiveDebt || sklAccessStatus === 'Disetujui') {
+                    sklHomeBtn.innerHTML = '<i class="fa-solid fa-print"></i> Cetak Surat Lunas';
+                    sklHomeBtn.className = 'px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-xs inline-flex items-center gap-1.5 shrink-0';
+                } else if (sklAccessStatus === 'Menunggu') {
+                    sklHomeBtn.innerHTML = '<i class="fa-solid fa-hourglass-half"></i> Menunggu Approval Owner';
+                    sklHomeBtn.className = 'px-4 py-2 bg-amber-500 text-white font-extrabold text-xs rounded-xl shadow-xs inline-flex items-center gap-1.5 shrink-0 cursor-default';
+                } else {
+                    sklHomeBtn.innerHTML = '<i class="fa-solid fa-lock"></i> Ajukan Izin Cetak SKL';
+                    sklHomeBtn.className = 'px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs rounded-xl shadow-xs inline-flex items-center gap-1.5 shrink-0';
+                }
             }
             if (sklAccBtn) {
                 sklAccBtn.classList.toggle('hidden', paidOffNum <= 0);
+                if (!hasActiveDebt || sklAccessStatus === 'Disetujui') {
+                    sklAccBtn.innerHTML = '<i class="fa-solid fa-award"></i> Cetak Surat Lunas (NIK)';
+                    sklAccBtn.className = 'px-2.5 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-extrabold inline-flex items-center gap-1 shadow-xs';
+                } else if (sklAccessStatus === 'Menunggu') {
+                    sklAccBtn.innerHTML = '<i class="fa-solid fa-hourglass-half"></i> SKL Menunggu Approval';
+                    sklAccBtn.className = 'px-2.5 py-1 rounded-full bg-amber-500 text-white text-[10px] font-extrabold inline-flex items-center gap-1 shadow-xs';
+                } else {
+                    sklAccBtn.innerHTML = '<i class="fa-solid fa-lock"></i> Ajukan Izin Cetak SKL';
+                    sklAccBtn.className = 'px-2.5 py-1 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-extrabold inline-flex items-center gap-1 shadow-xs';
+                }
             }
             if (res.interestRate14Days) publicConfig.interestRate14Days = res.interestRate14Days;
             if (res.interestRate30Days) publicConfig.interestRate30Days = res.interestRate30Days;
@@ -8570,6 +8727,10 @@
                             showToast(res.message, 'success');
                             document.getElementById('pay-amount-input').value = '';
                             fileInput.value = '';
+                            activeBorrowerPaymentCode = '';
+                            if (document.getElementById('bill-paycode-result')) document.getElementById('bill-paycode-result').classList.add('hidden');
+                            switchPayMethod('');
+                            updateBorrowerPaySubmitLock();
                             loadBorrowerDashboardData();
                         } else {
                             showToast(res.message, 'error');
@@ -8686,6 +8847,10 @@
                         }
                     }
                     if (bundle.blacklistList) staffCache.blacklist = bundle.blacklistList;
+                    if (bundle.sklRequests) {
+                        staffCache.sklRequests = bundle.sklRequests;
+                        renderSklRequestsList(staffCache.sklRequests);
+                    }
                     if (staffCache.overview) renderStaffMetrics(staffCache.overview);
                     renderReminderTasks(staffCache.reminderTasks);
                     if (currentAppSubTab === 'PENDING' && staffCache.apps['PENDING__1_25']) {
@@ -8733,7 +8898,10 @@
                 }
             });
             if (currentStaffTab === 'overview') loadStaffOverviewData(false);
-            if (currentStaffTab === 'applications') refreshLiveApplications(false);
+            if (currentStaffTab === 'applications') {
+                refreshLiveApplications(false);
+                if (typeof loadSklRequestsList === 'function') loadSklRequestsList(false);
+            }
             if (currentStaffTab === 'loans') {
                 updateLoanFilterButtonsVisual(currentLoanStatusFilter);
                 loadLoansTable(false);
@@ -10106,12 +10274,15 @@
                 var invNotesPill = ((tierRoleLoan === 'owner' || tierRoleLoan === 'verifier') && item.investorNames && item.investorNames.length > 0)
                     ? ('<span class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold text-[9px]" title="Catatan internal non-sync"><i class="fa-solid fa-landmark text-[8px] mr-0.5"></i>Inv: ' + item.investorNames.join(', ') + '</span>')
                     : '';
+                var histLatePill = (item.historicalLateDays > 0)
+                    ? ('<span class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200 font-bold text-[9px]" title="Total riwayat keterlambatan dari JTP">' + (item.status === 'Lunas' ? 'Pernah Telat ' : 'Telat ') + item.historicalLateDays + ' Hr</span>')
+                    : '';
                 html += '<tr class="hover:bg-slate-50 transition">' +
                     '<td class="p-3 font-mono font-bold text-navy-dark" data-label="ID Kontrak">' + item.loanId + invNotesPill + '</td>' +
                     '<td class="p-3" data-label="Nasabah"><div class="flex items-center gap-2.5">' + renderAvatarThumb(item.photoUrl, item.fullName) + '<div class="min-w-0"><strong class="break-words">' + item.fullName + '</strong>' + blBadge + '<span class="text-[10px] text-slate-400 block font-mono">NIK: ' + item.nik + '</span>' + loanPhoneHtml + '</div></div></td>' +
                     '<td class="p-3" data-label="Pokok & Bunga"><strong>Rp ' + (item.principal || 0).toLocaleString('id-ID') + '</strong><span class="text-[10px] text-slate-400 block">Bunga: Rp ' + (item.interestTotal || 0).toLocaleString('id-ID') + '</span></td>' +
                     '<td class="p-3" data-label="Sisa Tagihan"><strong class="text-mustard-dark">Rp ' + (item.remainingBalance || 0).toLocaleString('id-ID') + '</strong>' + ((item.verifiedPaidTotal > 0 && item.status !== 'Lunas') ? ('<span class="block text-[10px] text-emerald-700 font-bold">Terbayar: Rp ' + item.verifiedPaidTotal.toLocaleString('id-ID') + '</span>') : '') + '</td>' +
-                    '<td class="p-3" data-label="Tgl Cair / JTP"><div class="inline-block text-right sm:text-left"><span class="text-slate-800 font-bold block">' + (item.disbursedDate || '-') + '</span>' + jtpHtml + paidLine + '</div></td>' +
+                    '<td class="p-3" data-label="Tgl Cair / JTP"><div class="inline-block text-right sm:text-left"><span class="text-slate-800 font-bold block">' + (item.disbursedDate || '-') + '</span>' + jtpHtml + paidLine + histLatePill + '</div></td>' +
                     '<td class="p-3" data-label="Status"><span class="px-2 py-0.5 rounded text-[10px] font-bold ' + badgeColor + '">' + item.status + '</span></td>' +
                     '<td class="p-3 text-right" data-label="Tindakan">' +
                     '<div class="flex items-center justify-end gap-1 flex-wrap">' +
@@ -10152,11 +10323,16 @@
                     if (sklBtnTop) sklBtnTop.classList.toggle('hidden', (sm.paidOffCount || 0) <= 0);
                     if (subEl) subEl.innerText = (res.fullName || '-') + ' • NIK: ' + (res.nik || '-') + ' • WA: ' + (res.phone || '-') + ' • Pertama Ajuan: ' + (res.firstAppliedDate || '-');
                     if (sumEl) {
+                        var totLateAll = sm.totalHistoricalLateDays || 0;
+                        var evLateCnt = sm.everOverdueCount || 0;
+                        var lateBannerCls = totLateAll > 0 ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-emerald-50 border-emerald-200 text-emerald-800';
                         sumEl.innerHTML =
                             '<div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-center"><span class="text-[10px] text-slate-500 block">Total Pinjaman</span><strong class="text-sm text-navy-dark">' + (sm.totalLoans || 0) + ' Kali</strong></div>' +
                             '<div class="p-2.5 bg-emerald-50 rounded-xl border border-emerald-200 text-center"><span class="text-[10px] text-emerald-700 block">Sudah Lunas</span><strong class="text-sm text-emerald-800">' + (sm.paidOffCount || 0) + ' Kali</strong></div>' +
                             '<div class="p-2.5 bg-sky-50 rounded-xl border border-sky-200 text-center"><span class="text-[10px] text-sky-700 block">Aktif / Berjalan</span><strong class="text-sm text-sky-800">' + (sm.activeCount || 0) + ' Kali</strong></div>' +
-                            '<div class="p-2.5 bg-amber-50 rounded-xl border border-amber-200 text-center"><span class="text-[10px] text-amber-800 block">Akumulasi Pokok</span><strong class="text-sm text-amber-900">Rp ' + (sm.totalPrincipalAll || 0).toLocaleString('id-ID') + '</strong></div>';
+                            '<div class="p-2.5 bg-amber-50 rounded-xl border border-amber-200 text-center"><span class="text-[10px] text-amber-800 block">Akumulasi Pokok</span><strong class="text-sm text-amber-900">Rp ' + (sm.totalPrincipalAll || 0).toLocaleString('id-ID') + '</strong></div>' +
+                            '<div class="col-span-2 sm:col-span-4 p-2 rounded-xl border text-center text-[11px] font-bold ' + lateBannerCls + '">' +
+                            '<i class="fa-solid fa-clock-rotate-left mr-1"></i> Riwayat Ketepatan Bayar: <strong>' + (totLateAll > 0 ? ('Pernah Menunggak ' + evLateCnt + 'x • Total Terlambat ' + totLateAll + ' Hari') : 'Selalu Tepat Waktu (0 Hari Terlambat)') + '</strong></div>';
                     }
                     var loans = res.loans || [];
                     if (loans.length === 0) {
@@ -10166,6 +10342,10 @@
                     var out = '';
                     loans.forEach(function (ln) {
                         var stCls = ln.status === 'Lunas' ? 'bg-emerald-100 text-emerald-800' : (ln.status === 'Terlambat' ? 'bg-rose-100 text-rose-800' : 'bg-sky-100 text-sky-800');
+                        var lnHistLate = parseInt(ln.historicalLateDays || 0, 10) || 0;
+                        var lnLatePill = lnHistLate > 0
+                            ? '<span class="px-2 py-0.5 rounded-full font-bold text-[10px] bg-rose-50 text-rose-700 border border-rose-200">Pernah Telat ' + lnHistLate + ' Hr</span>'
+                            : '<span class="px-2 py-0.5 rounded-full font-bold text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200">Tepat Waktu (0 Hr)</span>';
                         var paysHtml = '';
                         (ln.payments || []).forEach(function (p) {
                             var proofBtn = p.proofImage
@@ -10179,10 +10359,11 @@
                         if (!paysHtml) paysHtml = '<p class="text-[10px] text-slate-400 italic">Belum ada slip pembayaran tercatat.</p>';
                         out += '<div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">' +
                             '<div class="flex flex-wrap justify-between items-center gap-2">' +
-                            '<div class="flex items-center gap-2">' +
+                            '<div class="flex items-center gap-2 flex-wrap">' +
                             '<span class="px-2 py-0.5 bg-navy-dark text-white font-extrabold rounded text-[10px]">Pinjaman ke-' + ln.loanNumber + '</span>' +
                             '<strong class="font-mono text-navy-dark">' + ln.loanId + '</strong>' +
                             '<span class="px-2 py-0.5 rounded-full font-bold text-[10px] ' + stCls + '">' + ln.status + '</span>' +
+                            lnLatePill +
                             '</div>' +
                             '<span class="font-black text-navy-dark">Total: Rp ' + (ln.totalNormal || 0).toLocaleString('id-ID') + '</span>' +
                             '</div>' +
@@ -10232,7 +10413,90 @@
                         holder.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">' + currentSklHtmlCache + '</div>';
                         hydrateQrCodesInContainer(holder);
                     }
-                }).getSuratKeteranganLunasData(nik, userEmail);
+                }).getSuratKeteranganLunasData(nik, userEmail, currentUser ? currentUser.email : '');
+            }
+        }
+        function handleBorrowerSklAction() {
+            if (!currentUser || !currentBorrowerData) return;
+            var pSummary = currentBorrowerData.portfolioSummary || {};
+            var hasActiveDebt = !!(currentBorrowerData.activeLoan || (pSummary.countActive || 0) > 0);
+            var sklSt = currentBorrowerData.sklAccessStatus || (hasActiveDebt ? 'Belum' : 'Bebas');
+            if (!hasActiveDebt || sklSt === 'Disetujui') {
+                openMySuratKeteranganLunas();
+            } else if (sklSt === 'Menunggu') {
+                showToast('Permohonan izin cetak SKL Anda sedang menunggu persetujuan Owner.', 'info');
+            } else {
+                requestBorrowerSklApproval();
+            }
+        }
+        function requestBorrowerSklApproval() {
+            if (!currentUser) return;
+            showNicePrompt(
+                'Anda masih memiliki pinjaman aktif berjalan. Tuliskan alasan singkat permohonan izin cetak SKL untuk ditinjau Owner:',
+                'Untuk keperluan administrasi pribadi',
+                function (reasonTxt) {
+                    if (reasonTxt === null) return;
+                    if (typeof google !== 'undefined' && google.script && google.script.run) {
+                        google.script.run
+                            .withSuccessHandler(function (res) {
+                                showToast((res && res.message) || 'Selesai.', res && res.success ? 'success' : 'error');
+                                if (res && res.success) loadBorrowerDashboardData();
+                            })
+                            .withFailureHandler(function (err) {
+                                showToast('Gagal mengirim permohonan SKL: ' + (err && err.message ? err.message : err), 'error');
+                            })
+                            .requestSklPrintAccess({ nik: currentUser.nik || '', email: currentUser.email, fullName: currentUser.fullName || '', reason: reasonTxt });
+                    }
+                },
+                { title: 'Ajukan Izin Cetak SKL', tone: 'info', okText: 'Kirim Permohonan' }
+            );
+        }
+        function loadSklRequestsList(force) {
+            var box = document.getElementById('st-skl-requests-list');
+            if (!box) return;
+            if (!force && staffCache.sklRequests) {
+                renderSklRequestsList(staffCache.sklRequests);
+                return;
+            }
+            box.innerHTML = '<p class="text-slate-400 italic text-center py-2"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Memuat permohonan SKL...</p>';
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run.withSuccessHandler(function (list) {
+                    staffCache.sklRequests = list || [];
+                    renderSklRequestsList(staffCache.sklRequests);
+                }).getSklRequestsList();
+            }
+        }
+        function renderSklRequestsList(list) {
+            var box = document.getElementById('st-skl-requests-list');
+            if (!box) return;
+            var arr = list || [];
+            if (arr.length === 0) {
+                box.innerHTML = '<p class="text-slate-400 italic text-center py-3">Belum ada permohonan izin cetak SKL.</p>';
+                return;
+            }
+            var canApprove = (getStaffRoleTier() === 'owner');
+            var h = '';
+            arr.forEach(function (r) {
+                var stCls = r.status === 'Disetujui' ? 'bg-emerald-100 text-emerald-800' : (r.status === 'Ditolak' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800');
+                var safeReqId = String(r.reqId || '').replace(/'/g, '');
+                var actBtns = (canApprove && r.status === 'Menunggu')
+                    ? ('<div class="flex items-center gap-1.5"><button type="button" onclick="handleReviewSklRequest(\'' + safeReqId + '\', \'APPROVE\')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-[10px]">Setujui</button><button type="button" onclick="handleReviewSklRequest(\'' + safeReqId + '\', \'REJECT\')" class="px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-[10px]">Tolak</button></div>')
+                    : '';
+                h += '<div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2">' +
+                    '<div class="min-w-0">' +
+                    '<div class="flex items-center gap-2 flex-wrap"><strong class="text-navy-dark">' + (r.fullName || r.userEmail) + '</strong><span class="font-mono text-[10px] text-slate-500">NIK: ' + (r.nik || '-') + '</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ' + stCls + '">' + r.status + '</span></div>' +
+                    '<p class="text-[10px] text-slate-500 mt-0.5">Alasan: ' + (r.reason || '-') + ' • Diminta: ' + (r.requestedAt || '-') + (r.reviewedBy ? (' • Oleh: ' + r.reviewedBy) : '') + '</p>' +
+                    '</div>' + actBtns + '</div>';
+            });
+            box.innerHTML = h;
+        }
+        function handleReviewSklRequest(reqId, decision) {
+            if (!currentUser) return;
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run.withSuccessHandler(function (res) {
+                    showToast((res && res.message) || 'Selesai.', res && res.success ? 'success' : 'error');
+                    if (res && res.success) loadSklRequestsList(true);
+                }).reviewSklPrintRequest(reqId, decision, currentUser.email, '');
             }
         }
         function printSuratKeteranganLunas() {
@@ -10436,9 +10700,15 @@
                 renderPaginationBar('collector-pagination-bar', collectorPageState, 'collector');
                 return;
             }
-            var h = '';
+            h = '';
             slice.forEach(function (t) {
-                var msg = encodeURIComponent('Peringatan Tunggakan Pinjam Dong\nHalo ' + t.borrowerName + ',\nTagihan Anda (' + t.loanId + ') sebesar Rp ' + (t.totalWithLateFee || 0).toLocaleString('id-ID') + ' telah TERLAMBAT ' + t.daysLate + ' Hari.\nMohon lunasi segera.');
+                var paidAmt = parseFloat(t.verifiedPaidTotal || 0) || 0;
+                var remAmt = (t.remainingDue !== undefined) ? parseFloat(t.remainingDue || 0) : parseFloat(t.totalWithLateFee || 0);
+                var grossAmt = t.totalGrossWithLateFee !== undefined ? parseFloat(t.totalGrossWithLateFee || 0) : ((parseFloat(t.totalNormal || 0) || 0) + (parseFloat(t.lateFee || 0) || 0));
+                var waPaidPart = paidAmt > 0
+                    ? ('Total Tagihan (+Denda): Rp ' + grossAmt.toLocaleString('id-ID') + '\nSudah Dibayar: Rp ' + paidAmt.toLocaleString('id-ID') + '\nSisa Tunggakan: Rp ' + remAmt.toLocaleString('id-ID'))
+                    : ('Sisa Tunggakan: Rp ' + remAmt.toLocaleString('id-ID'));
+                var msg = encodeURIComponent('Peringatan Tunggakan Pinjam Dong\nHalo ' + t.borrowerName + ',\nTagihan Anda (' + t.loanId + ') telah TERLAMBAT ' + t.daysLate + ' Hari.\n' + waPaidPart + '\nMohon lunasi segera.');
                 var waDigits = formatWaNumberIntl(t.phone || t.rawPhone || '');
                 var phoneDisp = normalizeIndoPhoneDisplay(t.rawPhone || t.phone || '') || '-';
                 var waUrl = waDigits ? ('https://api.whatsapp.com/send?phone=' + waDigits + '&text=' + msg) : '#';
@@ -10449,6 +10719,9 @@
                 var locBtn = safeMaps
                     ? '<a href="' + safeMaps + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-xl font-bold text-[11px] transition inline-flex items-center gap-1"><i class="fa-solid fa-location-dot"></i> Lokasi GPS</a>'
                     : '';
+                var paidDetailHtml = paidAmt > 0
+                    ? ('<span class="block text-[10px] text-rose-700 font-bold">Lewat ' + t.daysLate + ' Hari • Sudah Bayar Rp ' + paidAmt.toLocaleString('id-ID') + ' • Sisa Tunggakan Rp ' + remAmt.toLocaleString('id-ID') + '</span>')
+                    : ('<span class="block text-[10px] text-rose-700 font-bold">Lewat ' + t.daysLate + ' Hari • Tagihan Rp ' + remAmt.toLocaleString('id-ID') + '</span>');
                 window._jtpModalCache[colKey] = {
                     refId: t.loanId || '-',
                     name: t.borrowerName || '-',
@@ -10456,13 +10729,13 @@
                     disbursedDate: t.disbursedDate || '-',
                     dueDate: t.dueDate || '-',
                     dueTimestampIso: t.dueTimestampIso || '',
-                    amount: t.totalWithLateFee || t.totalNormal || 0
+                    amount: remAmt || 0
                 };
                 h += '<div class="p-3.5 bg-white border border-rose-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">' +
                     '<div class="flex items-start gap-2.5 min-w-0">' + renderAvatarThumb(t.photoUrl, t.borrowerName) +
                     '<div class="min-w-0"><strong class="text-navy-dark break-words">' + t.borrowerName + '</strong> <span class="font-mono text-[10px] text-slate-400">(' + t.loanId + ')</span>' +
                     '<span class="block text-[10px] text-slate-600 font-mono"><i class="fa-solid fa-phone text-emerald-600 text-[9px] mr-1"></i>' + phoneDisp + '</span>' +
-                    '<span class="block text-[10px] text-rose-700 font-bold">Lewat ' + t.daysLate + ' Hari • Tagihan Rp ' + (t.totalWithLateFee || 0).toLocaleString('id-ID') + '</span>' +
+                    paidDetailHtml +
                     '<span class="block text-[10px] text-slate-400 font-mono">Tgl Pengajuan: ' + (t.appliedDate || '-') + '</span>' +
                     addrLine +
                     '<button type="button" onclick="openJtpCountdownByKey(\'' + colKey.replace(/'/g, '') + '\')" class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-mono text-[10px] font-bold"><i class="fa-solid fa-hourglass-half text-[9px]"></i> JTP: ' + (t.dueDate || '-') + '</button>' +
@@ -12014,7 +12287,7 @@
             return DEFAULT_PUBLIC_FRONTEND_URL;
         }
         function renderAgentPortalData(res) {
-            if (!res || !res.agent) return;
+            if (!res || !res.agent || !currentUser || currentUser.role !== 'Agen') return;
             currentAgentPortalBundle = res;
             var a = res.agent;
             var rp = res.report || {};
@@ -12654,7 +12927,7 @@
                     resBox.innerHTML =
                         '<div class="flex justify-between items-center"><strong class="font-mono">' + res.nik + '</strong><span class="px-2 py-0.5 rounded font-black text-[10px] bg-white border">' + res.riskStatus + '</span></div>' +
                         (res.fullName ? '<p class="font-bold">Nama: ' + res.fullName + '</p>' : '') +
-                        '<p class="text-[11px]">Total Kontrak: <strong>' + res.totalLoans + '</strong> • Lunas: <strong>' + res.paidOffCount + 'x</strong> • Aktif: <strong>' + res.activeCount + '</strong> • Menunggak: <strong>' + res.overdueCount + '</strong></p>' +
+                        '<p class="text-[11px]">Total Kontrak: <strong>' + res.totalLoans + '</strong> • Lunas: <strong>' + res.paidOffCount + 'x</strong> • Aktif: <strong>' + res.activeCount + '</strong> • Menunggak Sekarang: <strong>' + res.overdueCount + '</strong> • Riwayat Pernah Telat: <strong class="' + ((res.totalHistoricalLateDays || 0) > 0 ? 'text-rose-700' : 'text-emerald-700') + '">' + (res.everOverdueCount || 0) + 'x (Total ' + (res.totalHistoricalLateDays || 0) + ' Hari)</strong></p>' +
                         (res.blacklistReason ? '<p class="text-[11px] font-bold">Catatan BL: ' + res.blacklistReason + '</p>' : '') +
                         '<p class="text-[11px] bg-white/80 p-2 rounded-xl border">' + res.recommendation + '</p>';
                 })
@@ -12697,7 +12970,7 @@
                     btn.disabled = false; btn.innerText = 'Tambah';
                     showToast('Gagal menambah banner: ' + (err && err.message ? err.message : err), 'error');
                 })
-                .submitNewBanner('Banner Baru', bannerUploadBase64);
+                .submitNewBanner('Banner Baru', bannerUploadBase64, currentUser ? currentUser.email : '');
             }
         }
         function loadBannerList(force) {
@@ -12737,10 +13010,18 @@
             showNiceConfirm('Hapus banner ini?', function () {
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     google.script.run.withSuccessHandler(function (res) {
-                        showToast('Banner dihapus', 'success');
-                        currentBanners = [];
-                        loadBannerList(true);
-                    }).deleteBanner(bannerId);
+                        if (res && res.success) {
+                            showToast(res.message || 'Banner dihapus', 'success');
+                            currentBanners = [];
+                            loadBannerList(true);
+                        } else {
+                            showToast((res && res.message) || 'Gagal menghapus banner.', 'error');
+                        }
+                    })
+                    .withFailureHandler(function (err) {
+                        showToast('Gagal menghapus banner: ' + (err && err.message ? err.message : err), 'error');
+                    })
+                    .deleteBanner(bannerId, currentUser ? currentUser.email : '');
                 }
             }, { title: 'Hapus Banner', okText: 'Ya, Hapus' });
         }
@@ -13353,6 +13634,8 @@
                     if (ref && typeof openOwnAgentContractModal === 'function') openOwnAgentContractModal(ref);
                 } else if (cat === 'SETORAN_AGEN') {
                     switchAgentTab('setor');
+                } else if (cat === 'DEBITUR_BARU' || cat === 'PENGAJUAN_AGEN') {
+                    switchAgentTab('disburse');
                 } else if (cat === 'JATUH_TEMPO') {
                     var isDeb = String(n.title || '').toLowerCase().indexOf('debitur') > -1;
                     switchAgentTab(isDeb ? 'disburse' : 'setor');
@@ -13376,6 +13659,13 @@
                 if (ref && ref.indexOf('APP-') === 0 && typeof openViewFilesModal === 'function') {
                     setTimeout(function () { openViewFilesModal(ref, 'ktp'); }, 250);
                 }
+            } else if (cat === 'SKL_REQUEST') {
+                switchStaffTab('applications');
+                if (typeof loadSklRequestsList === 'function') loadSklRequestsList(true);
+                setTimeout(function () {
+                    var sklCard = document.getElementById('st-skl-requests-card');
+                    if (sklCard && sklCard.scrollIntoView) sklCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 250);
             } else if (cat === 'PEMBAYARAN') {
                 switchStaffTab('payments');
             } else if (cat === 'SETORAN_AGEN') {
@@ -13440,6 +13730,9 @@
         var faceApiModelsLoaded = false;
         var faceAuthMode = 'login';
         var faceAuthStream = null;
+        var faceAutoScanTimer = null;
+        var faceAutoScanBusy = false;
+        var faceAutoScanConsecutive = 0;
         var BIO_DEVICE_KEY = 'pinjamdong_bio_accounts_v1';
         function getDeviceBioHints() {
             try {
@@ -13450,18 +13743,42 @@
         function saveDeviceBioHint(entry) {
             if (!entry || !entry.email) return;
             try {
-                var arr = getDeviceBioHints().filter(function (x) { return x.email !== entry.email; });
-                arr.unshift({
-                    userId: entry.userId || '',
-                    email: entry.email,
-                    fullName: entry.fullName || entry.email,
-                    role: entry.role || 'Borrower',
-                    hasFace: !!entry.hasFace,
-                    hasWebAuthn: !!entry.hasWebAuthn,
-                    credId: entry.credId || ''
+                var all = getDeviceBioHints();
+                var prev = null;
+                var rest = [];
+                all.forEach(function (x) {
+                    if (String(x.email || '').toLowerCase() === String(entry.email || '').toLowerCase()) {
+                        prev = x;
+                    } else {
+                        rest.push(x);
+                    }
                 });
-                if (arr.length > 5) arr = arr.slice(0, 5);
-                localStorage.setItem(BIO_DEVICE_KEY, JSON.stringify(arr));
+                var mergedCreds = [];
+                if (!entry.clearCredIds) {
+                    if (prev && Array.isArray(prev.credIds)) {
+                        prev.credIds.forEach(function (cid) { if (cid && mergedCreds.indexOf(cid) === -1) mergedCreds.push(cid); });
+                    }
+                    if (prev && prev.credId && mergedCreds.indexOf(prev.credId) === -1) mergedCreds.push(prev.credId);
+                    if (Array.isArray(entry.credIds)) {
+                        entry.credIds.forEach(function (cid) { if (cid && mergedCreds.indexOf(cid) === -1) mergedCreds.push(cid); });
+                    }
+                    if (entry.credId && mergedCreds.indexOf(entry.credId) === -1) mergedCreds.push(entry.credId);
+                }
+                var mergedFace = (entry.hasFace !== undefined) ? !!entry.hasFace : !!(prev && prev.hasFace);
+                var mergedWebAuthn = entry.clearCredIds ? false : ((entry.hasWebAuthn !== undefined) ? !!entry.hasWebAuthn : !!(prev && prev.hasWebAuthn));
+                rest.unshift({
+                    userId: entry.userId || (prev ? prev.userId : '') || '',
+                    email: entry.email,
+                    fullName: entry.fullName || (prev ? prev.fullName : '') || entry.email,
+                    role: entry.role || (prev ? prev.role : '') || 'Borrower',
+                    hasFace: mergedFace,
+                    hasWebAuthn: mergedWebAuthn,
+                    credId: mergedCreds.length > 0 ? mergedCreds[0] : '',
+                    credIds: mergedCreds
+                });
+                if (rest.length > 5) rest = rest.slice(0, 5);
+                localStorage.setItem(BIO_DEVICE_KEY, JSON.stringify(rest));
+                updateAuthBioDeviceHint();
             } catch (e) { }
         }
         function updateAuthBioDeviceHint() {
@@ -13470,7 +13787,11 @@
             var arr = getDeviceBioHints();
             if (arr.length > 0) {
                 var primary = arr[0];
-                el.innerText = 'Perangkat ini mengenali: ' + primary.fullName + ' (' + primary.role + ')';
+                var methods = [];
+                if (primary.hasWebAuthn || primary.credId) methods.push('Sidik Jari');
+                if (primary.hasFace) methods.push('Scan Wajah');
+                var methodSuffix = methods.length > 0 ? (' [' + methods.join(' & ') + ']') : '';
+                el.innerText = 'Perangkat ini mengenali: ' + primary.fullName + ' (' + primary.role + ')' + methodSuffix;
                 el.classList.remove('hidden');
             } else {
                 el.classList.add('hidden');
@@ -13517,7 +13838,16 @@
                 cb('Gagal memuat model AI wajah: ' + (err && err.message ? err.message : err));
             });
         }
+        function stopFaceAutoScanLoop() {
+            if (faceAutoScanTimer) {
+                clearInterval(faceAutoScanTimer);
+                faceAutoScanTimer = null;
+            }
+            faceAutoScanConsecutive = 0;
+        }
         function stopFaceAuthCamera() {
+            stopFaceAutoScanLoop();
+            faceAutoScanBusy = false;
             if (faceAuthStream) {
                 try { faceAuthStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { }
                 faceAuthStream = null;
@@ -13527,6 +13857,50 @@
             stopFaceAuthCamera();
             var m = document.getElementById('modal-face-auth');
             if (m) m.classList.add('hidden');
+        }
+        function startFaceAutoScanLoop() {
+            stopFaceAutoScanLoop();
+            var m = document.getElementById('modal-face-auth');
+            if (!m || m.classList.contains('hidden')) return;
+            faceAutoScanTimer = setInterval(function () {
+                var modalEl = document.getElementById('modal-face-auth');
+                if (!modalEl || modalEl.classList.contains('hidden')) {
+                    stopFaceAutoScanLoop();
+                    return;
+                }
+                if (faceAutoScanBusy || !faceApiModelsLoaded) return;
+                var vid = document.getElementById('face-auth-video');
+                if (!vid || vid.readyState < 2 || !vid.videoWidth) return;
+                var badge = document.getElementById('face-auth-badge');
+                var oval = document.getElementById('face-auth-oval');
+                faceAutoScanBusy = true;
+                faceapi.detectSingleFace(vid, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.5 }))
+                    .then(function (det) {
+                        faceAutoScanBusy = false;
+                        if (det && det.score >= 0.55) {
+                            faceAutoScanConsecutive++;
+                            if (oval) {
+                                oval.classList.remove('border-dashed', 'border-emerald-400');
+                                oval.classList.add('border-solid', 'border-emerald-300');
+                            }
+                            if (faceAutoScanConsecutive === 1) {
+                                if (badge) badge.innerText = 'Wajah terdeteksi! Tahan posisi sebentar...';
+                            } else if (faceAutoScanConsecutive >= 2) {
+                                stopFaceAutoScanLoop();
+                                captureAndVerifyFaceAuth(true);
+                            }
+                        } else {
+                            faceAutoScanConsecutive = 0;
+                            if (oval) {
+                                oval.classList.add('border-dashed', 'border-emerald-400');
+                                oval.classList.remove('border-solid', 'border-emerald-300');
+                            }
+                        }
+                    })
+                    .catch(function () {
+                        faceAutoScanBusy = false;
+                    });
+            }, 380);
         }
         function openFaceAuthModal(mode) {
             faceAuthMode = (mode === 'enroll') ? 'enroll' : 'login';
@@ -13539,10 +13913,15 @@
             var sub = document.getElementById('face-auth-sub');
             var badge = document.getElementById('face-auth-badge');
             var btnLbl = document.getElementById('btn-face-auth-capture-lbl');
+            var oval = document.getElementById('face-auth-oval');
+            if (oval) {
+                oval.classList.add('border-dashed', 'border-emerald-400');
+                oval.classList.remove('border-solid', 'border-emerald-300');
+            }
             if (title) title.innerHTML = faceAuthMode === 'enroll' ? '<i class="fa-solid fa-face-viewfinder text-emerald-600"></i> Daftarkan Scan Wajah (' + (currentUser.role || 'User') + ')' : '<i class="fa-solid fa-face-viewfinder text-emerald-600"></i> Masuk Menggunakan Scan Wajah';
-            if (sub) sub.innerText = faceAuthMode === 'enroll' ? 'Wajah Anda akan diikat ke akun & Role ' + (currentUser.role || '') + '.' : 'Hadapkan wajah ke kamera depan untuk login otomatis ke akun Anda.';
-            if (btnLbl) btnLbl.innerText = faceAuthMode === 'enroll' ? 'Simpan Pendaftaran Wajah' : 'Pindai & Masuk Sekarang';
-            if (badge) badge.innerText = 'Menyalakan kamera depan & AI wajah...';
+            if (sub) sub.innerText = faceAuthMode === 'enroll' ? 'Hadapkan wajah ke kamera — sistem akan memindai & mendaftarkan otomatis.' : 'Hadapkan wajah ke kamera depan untuk login otomatis ke akun Anda.';
+            if (btnLbl) btnLbl.innerText = faceAuthMode === 'enroll' ? 'Auto-Scan Wajah Aktif (Klik Jika Manual)' : 'Auto-Scan Login Aktif (Klik Jika Manual)';
+            if (badge) badge.innerText = 'Menyalakan kamera depan & memuat AI wajah...';
             if (m) m.classList.remove('hidden');
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
                 if (badge) badge.innerText = 'Browser/iframe tidak mengizinkan akses kamera. Buka lewat domain Vercel HTTPS.';
@@ -13557,31 +13936,40 @@
                         vid.play().catch(function () { });
                     }
                     loadFaceApiModels(function (errMsg) {
-                        if (badge) badge.innerText = errMsg ? errMsg : 'Kamera & AI siap! Posisikan wajah di dalam oval lalu tekan Pindai.';
+                        if (errMsg) {
+                            if (badge) badge.innerText = errMsg;
+                            return;
+                        }
+                        if (badge) badge.innerText = 'Kamera siap! Memindai wajah secara otomatis...';
+                        startFaceAutoScanLoop();
                     });
                 })
                 .catch(function (err) {
                     if (badge) badge.innerText = 'Izin kamera ditolak atau tidak tersedia (' + (err.name || 'CameraError') + ').';
                 });
         }
-        function captureAndVerifyFaceAuth() {
+        function captureAndVerifyFaceAuth(isAutoTrigger) {
             var vid = document.getElementById('face-auth-video');
             var badge = document.getElementById('face-auth-badge');
             var btn = document.getElementById('btn-face-auth-capture');
             if (!vid || !faceApiModelsLoaded) {
-                showToast('Tunggu sebentar hingga kamera & AI deteksi wajah siap.', 'warning');
+                if (!isAutoTrigger) showToast('Tunggu sebentar hingga kamera & AI deteksi wajah siap.', 'warning');
                 return;
             }
+            stopFaceAutoScanLoop();
+            faceAutoScanBusy = true;
             if (btn) btn.disabled = true;
-            if (badge) badge.innerText = 'Memindai titik biometrik wajah... jangan bergerak.';
+            if (badge) badge.innerText = 'Memindai titik biometrik wajah... tahan posisi sebentar.';
             faceapi.detectSingleFace(vid, new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.45 }))
                 .withFaceLandmarks()
                 .withFaceDescriptor()
                 .then(function (det) {
                     if (!det || !det.descriptor) {
+                        faceAutoScanBusy = false;
                         if (btn) btn.disabled = false;
-                        if (badge) badge.innerText = 'Wajah tidak terdeteksi jelas! Pastikan wajah menghadap lurus dengan cahaya cukup.';
-                        showToast('Wajah belum terbaca jelas. Coba dekatkan wajah & tambah pencahayaan.', 'warning');
+                        if (badge) badge.innerText = 'Wajah kurang jelas — posisikan wajah di dalam oval.';
+                        if (!isAutoTrigger) showToast('Wajah belum terbaca jelas. Coba dekatkan wajah & tambah pencahayaan.', 'warning');
+                        setTimeout(startFaceAutoScanLoop, 700);
                         return;
                     }
                     var descArr = Array.prototype.slice.call(det.descriptor);
@@ -13589,17 +13977,22 @@
                         if (badge) badge.innerText = 'Menyimpan kunci biometrik wajah ke akun...';
                         google.script.run
                             .withSuccessHandler(function (res) {
+                                faceAutoScanBusy = false;
                                 if (btn) btn.disabled = false;
                                 showToast((res && res.message) || 'Selesai.', res && res.success ? 'success' : 'error');
                                 if (res && res.success) {
                                     saveDeviceBioHint({ userId: currentUser.userId, email: currentUser.email, fullName: currentUser.fullName, role: currentUser.role, hasFace: true });
                                     closeFaceAuthModal();
                                     refreshPrefBiometricStatusUI();
+                                } else {
+                                    setTimeout(startFaceAutoScanLoop, 1200);
                                 }
                             })
                             .withFailureHandler(function (err) {
+                                faceAutoScanBusy = false;
                                 if (btn) btn.disabled = false;
                                 showToast('Gagal menyimpan wajah: ' + (err && err.message ? err.message : err), 'error');
+                                setTimeout(startFaceAutoScanLoop, 1200);
                             })
                             .registerBiometricAuth({ mode: 'face', email: currentUser.email, descriptor: descArr });
                     } else {
@@ -13607,30 +14000,44 @@
                         if (badge) badge.innerText = 'Mencocokkan wajah dengan database akun...';
                         google.script.run
                             .withSuccessHandler(function (res) {
+                                faceAutoScanBusy = false;
                                 if (btn) btn.disabled = false;
                                 if (res && res.success && res.user) {
                                     currentUser = res.user;
-                                    saveDeviceBioHint({ userId: res.user.userId, email: res.user.email, fullName: res.user.fullName, role: res.user.role, hasFace: true });
+                                    saveDeviceBioHint({
+                                        userId: res.user.userId,
+                                        email: res.user.email,
+                                        fullName: res.user.fullName,
+                                        role: res.user.role,
+                                        hasFace: true,
+                                        hasWebAuthn: res.user.hasWebAuthn,
+                                        credIds: res.user.webAuthnCredIds || []
+                                    });
                                     closeFaceAuthModal();
                                     toggleAuthModal(false);
                                     savePersistentSession(currentUser, 'home');
                                     routeUserRole(currentUser);
                                     showToast('Login Scan Wajah berhasil sebagai ' + currentUser.role + '!', 'success');
                                 } else {
-                                    if (badge) badge.innerText = (res && res.message) || 'Wajah tidak cocok.';
-                                    showToast((res && res.message) || 'Wajah tidak cocok dengan data terdaftar.', 'error');
+                                    if (badge) badge.innerText = ((res && res.message) || 'Wajah belum cocok.') + ' Memindai ulang...';
+                                    if (!isAutoTrigger) showToast((res && res.message) || 'Wajah tidak cocok dengan data terdaftar.', 'error');
+                                    setTimeout(startFaceAutoScanLoop, 1500);
                                 }
                             })
                             .withFailureHandler(function (err) {
+                                faceAutoScanBusy = false;
                                 if (btn) btn.disabled = false;
                                 showToast('Gagal verifikasi wajah: ' + (err && err.message ? err.message : err), 'error');
+                                setTimeout(startFaceAutoScanLoop, 1500);
                             })
                             .loginWithBiometric({ mode: 'face', identifier: typedId, descriptor: descArr });
                     }
                 })
                 .catch(function (err) {
+                    faceAutoScanBusy = false;
                     if (btn) btn.disabled = false;
                     if (badge) badge.innerText = 'Error scan wajah: ' + (err && err.message ? err.message : err);
+                    setTimeout(startFaceAutoScanLoop, 1200);
                 });
         }
         function bufToBase64Url(buf) {
@@ -13662,7 +14069,7 @@
                     rp: { name: 'Pinjam Dong Digital', id: window.location.hostname },
                     user: { id: uidBytes, name: currentUser.email, displayName: currentUser.fullName || currentUser.email },
                     pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }],
-                    authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'preferred' },
+                    authenticatorSelection: { authenticatorAttachment: 'platform', residentKey: 'preferred', userVerification: 'preferred' },
                     timeout: 60000
                 }
             }).then(function (cred) {
@@ -13683,13 +14090,7 @@
                 showToast('Sensor sidik jari perangkat tidak tersedia atau dibatalkan (' + (err.name || err) + '). Gunakan Scan Wajah.', 'warning');
             });
         }
-        function loginWithFingerprintWebAuthn() {
-            if (!window.PublicKeyCredential || !navigator.credentials) {
-                showToast('Perangkat/browser ini tidak mendukung sensor Sidik Jari WebAuthn. Gunakan Login Scan Wajah atau Kata Sandi.', 'warning');
-                return;
-            }
-            var typedId = document.getElementById('login-identifier') ? document.getElementById('login-identifier').value.trim() : '';
-            var localHints = getDeviceBioHints().filter(function (x) { return x.credId; });
+        function runWebAuthnAssertionFlow(credIdList, typedId) {
             var ch = new Uint8Array(32);
             crypto.getRandomValues(ch);
             var getOpts = {
@@ -13698,9 +14099,9 @@
                 userVerification: 'preferred',
                 timeout: 60000
             };
-            if (localHints.length > 0) {
-                getOpts.allowCredentials = localHints.map(function (h) {
-                    return { id: base64UrlToBuf(h.credId), type: 'public-key', transports: ['internal'] };
+            if (Array.isArray(credIdList) && credIdList.length > 0) {
+                getOpts.allowCredentials = credIdList.map(function (cid) {
+                    return { id: base64UrlToBuf(cid), type: 'public-key', transports: ['internal'] };
                 });
             }
             navigator.credentials.get({ publicKey: getOpts }).then(function (assertion) {
@@ -13709,7 +14110,16 @@
                     .withSuccessHandler(function (res) {
                         if (res && res.success && res.user) {
                             currentUser = res.user;
-                            saveDeviceBioHint({ userId: res.user.userId, email: res.user.email, fullName: res.user.fullName, role: res.user.role, hasWebAuthn: true, credId: credId });
+                            saveDeviceBioHint({
+                                userId: res.user.userId,
+                                email: res.user.email,
+                                fullName: res.user.fullName,
+                                role: res.user.role,
+                                hasFace: res.user.hasFace,
+                                hasWebAuthn: true,
+                                credId: credId,
+                                credIds: res.user.webAuthnCredIds || [credId]
+                            });
                             toggleAuthModal(false);
                             savePersistentSession(currentUser, 'home');
                             routeUserRole(currentUser);
@@ -13723,15 +14133,54 @@
                     })
                     .loginWithBiometric({ mode: 'webauthn', identifier: typedId, credId: credId });
             }).catch(function (err) {
-                showToast('Autentikasi sidik jari dibatalkan atau belum terdaftar di perangkat ini (' + (err.name || err) + ').', 'warning');
+                showToast('Autentikasi sidik jari dibatalkan atau belum terdaftar di perangkat ini (' + (err.name || err) + '). Silakan daftar ulang Sidik Jari di Pengaturan atau gunakan Scan Wajah.', 'warning');
             });
+        }
+        function loginWithFingerprintWebAuthn() {
+            if (!window.PublicKeyCredential || !navigator.credentials) {
+                showToast('Perangkat/browser ini tidak mendukung sensor Sidik Jari WebAuthn. Gunakan Login Scan Wajah atau Kata Sandi.', 'warning');
+                return;
+            }
+            var typedId = document.getElementById('login-identifier') ? document.getElementById('login-identifier').value.trim() : '';
+            var localCredIds = [];
+            getDeviceBioHints().forEach(function (x) {
+                if (Array.isArray(x.credIds)) {
+                    x.credIds.forEach(function (c) { if (c && localCredIds.indexOf(c) === -1) localCredIds.push(c); });
+                }
+                if (x.credId && localCredIds.indexOf(x.credId) === -1) localCredIds.push(x.credId);
+            });
+            if (localCredIds.length > 0) {
+                runWebAuthnAssertionFlow(localCredIds, typedId);
+                return;
+            }
+            if (typedId && typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run
+                    .withSuccessHandler(function (srvRes) {
+                        var srvCreds = (srvRes && Array.isArray(srvRes.credIds)) ? srvRes.credIds : [];
+                        if (srvCreds.length === 0) {
+                            showToast('Belum ada Sidik Jari terdaftar untuk akun ini. Silakan login kata sandi lalu daftarkan Sidik Jari di Pengaturan.', 'warning');
+                            return;
+                        }
+                        runWebAuthnAssertionFlow(srvCreds, typedId);
+                    })
+                    .withFailureHandler(function () {
+                        runWebAuthnAssertionFlow([], typedId);
+                    })
+                    .lookupWebAuthnCredIds(typedId);
+            } else {
+                showToast('Isi Email / No. Telpon / NIK KTP akun Anda dulu (atau login 1x dengan kata sandi) agar sensor sidik jari mengenali kunci perangkat ini.', 'info');
+            }
         }
         function disableBiometricAuth(target) {
             if (!currentUser) return;
             var mode = (target === 'face') ? 'disable_face' : 'disable_webauthn';
             google.script.run.withSuccessHandler(function (res) {
                 showToast((res && res.message) || 'Selesai.', res && res.success ? 'success' : 'error');
-                if (res && res.success) refreshPrefBiometricStatusUI();
+                if (res && res.success) {
+                    if (target === 'face') saveDeviceBioHint({ email: currentUser.email, hasFace: false });
+                    else saveDeviceBioHint({ email: currentUser.email, hasWebAuthn: false, clearCredIds: true });
+                    refreshPrefBiometricStatusUI();
+                }
             }).registerBiometricAuth({ mode: mode, email: currentUser.email });
         }
         function saveExternalGasApiUrl() {
@@ -13986,8 +14435,8 @@
                         : 'flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 font-bold text-[10px] transition';
                 }
             });
-            var pathMap = { home: '/Investor', report: '/Investor/Laporan', contract: '/Investor/Akad' };
-            syncCleanUrlPath(pathMap[currentInvestorPortalTab] || '/Investor', suppressPush);
+            var pathMap = { home: '/Investor/Penyaluran', report: '/Investor/Laporan', contract: '/Investor/Akad' };
+            syncCleanUrlPath(pathMap[currentInvestorPortalTab] || '/Investor/Penyaluran', suppressPush);
             updateMobileBottomNavVisibility();
             if (currentUser) savePersistentSession(currentUser, currentInvestorPortalTab);
         }
@@ -14013,7 +14462,7 @@
             }
         }
         function renderInvestorPortalData(res) {
-            if (!res) return;
+            if (!res || !currentUser || currentUser.role !== 'Investor') return;
             if (res.profile && currentUser) {
                 if (res.profile.fullName) currentUser.fullName = res.profile.fullName;
                 if (res.profile.phone) currentUser.phone = res.profile.phone;
@@ -14500,7 +14949,7 @@
         });
         function initAgentPublicBorrowerView(agentIdParam) {
             agentPubActiveAgentId = (agentIdParam || '').trim();
-            ['view-landing', 'view-borrower', 'view-staff', 'view-agent'].forEach(function (vid) {
+            ['view-landing', 'view-borrower', 'view-staff', 'view-agent', 'view-investor'].forEach(function (vid) {
                 var el = document.getElementById(vid);
                 if (el) el.classList.add('hidden');
             });
