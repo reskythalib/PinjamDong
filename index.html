@@ -11,6 +11,7 @@
     <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.14/dist/face-api.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script>
         tailwind.config = {
             theme: {
@@ -592,6 +593,46 @@
             </div>
         </div>
     </div>
+    <div id="modal-nik-sync"
+        class="fixed inset-0 bg-slate-900/75 z-[160] flex items-center justify-center p-4 hidden backdrop-blur-sm">
+        <div class="bg-white rounded-3xl w-full max-w-md p-5 shadow-2xl space-y-3.5 relative border border-amber-200 text-xs">
+            <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-2.5">
+                <div>
+                    <h4 class="font-black text-navy-dark text-sm flex items-center gap-1.5"><i class="fa-solid fa-link text-amber-600"></i> NIK Terdaftar di Akun Lain</h4>
+                    <p id="niksync-desc" class="text-[11px] text-slate-600 mt-1">NIK KTP ini sudah terdaftar di database. Verifikasi kepemilikan untuk memindahkan akun lama ke email Anda sekarang (tanpa membuat akun ganda).</p>
+                </div>
+                <button type="button" onclick="toggleNikEmailSyncModal(false)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div>
+                <label class="block font-semibold text-slate-700 mb-1">Verifikasi Kata Sandi Akun Lama:</label>
+                <div class="flex gap-1.5">
+                    <input type="password" id="niksync-old-password" placeholder="Kata sandi akun lama"
+                        class="flex-1 bg-slate-50 px-3 py-2 rounded-xl border border-amber-300 outline-none text-xs">
+                    <button type="button" onclick="executeNikEmailSyncStep('VERIFY_PASSWORD')" id="btn-niksync-pass"
+                        class="px-3.5 py-2 bg-navy-card hover:bg-navy-dark text-white font-bold rounded-xl text-[11px] transition">
+                        Sinkronkan
+                    </button>
+                </div>
+            </div>
+            <div class="border-t border-slate-100 pt-2.5 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-semibold text-slate-600">Atau kirim kode OTP ke email lama:</span>
+                    <button type="button" onclick="executeNikEmailSyncStep('REQUEST_OTP')" id="btn-niksync-req-otp"
+                        class="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg text-[10px]">
+                        Kirim OTP Email Lama
+                    </button>
+                </div>
+                <div id="niksync-otp-row" class="hidden flex gap-1.5">
+                    <input type="text" id="niksync-otp-code" maxlength="6" placeholder="Kode OTP 6 Digit"
+                        class="flex-1 bg-slate-50 px-3 py-2 rounded-xl border border-amber-300 outline-none font-mono font-bold text-center">
+                    <button type="button" onclick="executeNikEmailSyncStep('VERIFY_OTP')" id="btn-niksync-otp"
+                        class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-[11px]">
+                        Verifikasi OTP
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
     <div id="modal-auth"
         class="fixed inset-0 bg-slate-900/65 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
         <div
@@ -645,8 +686,16 @@
                     <div id="auth-bio-quick-box" class="space-y-2 pt-1">
                         <div class="flex items-center gap-2 text-[10px] text-slate-400">
                             <span class="h-px flex-1 bg-slate-200"></span>
-                            <span class="font-bold uppercase tracking-wider">Atau Masuk Cepat (Jika Sudah Daftar)</span>
+                            <span class="font-bold uppercase tracking-wider">Atau Masuk Cepat (Akun Google / Biometrik)</span>
                             <span class="h-px flex-1 bg-slate-200"></span>
+                        </div>
+                        <div id="auth-google-signin-section" class="space-y-1.5">
+                            <div id="google-signin-rendered-btn" class="w-full flex justify-center"></div>
+                            <button type="button" id="btn-google-signin-fallback" onclick="triggerManualGoogleSignIn()"
+                                class="w-full py-2.5 px-3 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-xs transition">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.6 2.8C6.1 7.2 8.8 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.2 14.8c-.2-.8-.4-1.6-.4-2.5s.1-1.7.4-2.5L1.6 7C.6 8.9 0 11 0 13.3s.6 4.4 1.6 6.3l3.6-2.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.2 0-5.9-2.2-6.8-5.1l-3.6 2.8C3.5 21 7.4 24 12 24z"/></svg>
+                                <span>Masuk dengan Google (Akun HP)</span>
+                            </button>
                         </div>
                         <div class="grid grid-cols-2 gap-2">
                             <button type="button" onclick="loginWithFingerprintWebAuthn()"
@@ -666,6 +715,69 @@
                                 class="text-mustard-dark font-black hover:underline">Daftar sekarang</button></p>
                     </div>
                 </form>
+                <div id="form-google-complete" class="space-y-3.5 text-xs hidden">
+                    <div class="p-4 bg-emerald-50/70 rounded-2xl border border-emerald-200 space-y-3">
+                        <div class="flex items-center justify-between border-b border-emerald-200/80 pb-2">
+                            <div>
+                                <h4 class="font-extrabold text-emerald-950 text-xs flex items-center gap-1.5"><i class="fa-brands fa-google text-emerald-700"></i> Lengkapi Data Akun Google</h4>
+                                <p id="gcomp-email-lbl" class="text-[10px] font-mono font-bold text-emerald-800 mt-0.5">-</p>
+                            </div>
+                            <button type="button" onclick="switchAuthTab('login')" class="text-[10px] font-bold text-slate-500 hover:text-navy-dark"><i class="fa-solid fa-arrow-left"></i> Batal</button>
+                        </div>
+                        <p class="text-[11px] text-slate-600 leading-snug">Masukkan <strong>No. Telepon / WhatsApp aktif</strong> Anda. Jika Nomor HP atau NIK sudah terdaftar di database sebelumnya, sistem akan memindahkan akun lama Anda ke email Google ini (tidak membuat akun baru).</p>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Nomor Telepon / WhatsApp Aktif *</label>
+                            <input type="tel" id="gcomp-phone" placeholder="0812xxxxxxxx"
+                                class="w-full bg-white px-3.5 py-2.5 rounded-xl border border-emerald-300 outline-none text-slate-800 font-mono font-bold focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">NIK KTP 16 Digit (Opsional — isi bila sudah pernah punya akun)</label>
+                            <input type="text" id="gcomp-nik" maxlength="16" placeholder="16 digit NIK KTP"
+                                class="w-full bg-white px-3.5 py-2.5 rounded-xl border border-slate-300 outline-none text-slate-800 font-mono focus:border-emerald-500">
+                        </div>
+                        <button type="button" id="btn-google-complete-submit" onclick="submitGoogleCompleteProfile()"
+                            class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-full transition shadow">
+                            Lanjutkan &amp; Hubungkan Akun
+                        </button>
+                    </div>
+                    <div id="google-sync-box" class="hidden p-4 bg-amber-50 rounded-2xl border border-amber-300 space-y-3">
+                        <div class="flex items-start gap-2">
+                            <i class="fa-solid fa-link text-amber-600 text-base mt-0.5"></i>
+                            <div>
+                                <h5 class="font-extrabold text-amber-950 text-xs">Akun Lama Terdeteksi!</h5>
+                                <p class="text-[11px] text-amber-800 mt-0.5" id="google-sync-desc">Nomor HP atau NIK ini sudah terdaftar. Verifikasi kepemilikan untuk memindahkan akun lama ke email Google ini.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Verifikasi Pakai Kata Sandi Akun Lama:</label>
+                            <div class="flex gap-1.5">
+                                <input type="password" id="gsync-old-password" placeholder="Kata sandi akun lama"
+                                    class="flex-1 bg-white px-3 py-2 rounded-xl border border-amber-300 outline-none text-xs">
+                                <button type="button" onclick="submitGoogleEmailSyncByPassword()" id="btn-gsync-pass"
+                                    class="px-3 py-2 bg-navy-card hover:bg-navy-dark text-white font-bold rounded-xl text-[11px] transition">
+                                    Pindah Email
+                                </button>
+                            </div>
+                        </div>
+                        <div class="border-t border-amber-200 pt-2 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-semibold text-amber-900">Atau kirim OTP ke email lama:</span>
+                                <button type="button" onclick="requestGoogleEmailSyncOTP()" id="btn-gsync-req-otp"
+                                    class="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg text-[10px]">
+                                    Kirim OTP Email Lama
+                                </button>
+                            </div>
+                            <div id="gsync-otp-verify-row" class="hidden flex gap-1.5">
+                                <input type="text" id="gsync-otp-code" maxlength="6" placeholder="Kode OTP 6 Digit"
+                                    class="flex-1 bg-white px-3 py-2 rounded-xl border border-amber-300 outline-none font-mono font-bold text-center">
+                                <button type="button" onclick="submitGoogleEmailSyncByOTP()" id="btn-gsync-otp"
+                                    class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-[11px]">
+                                    Verifikasi OTP
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <form id="form-signup" onsubmit="handleRegisterSubmit(event)" class="space-y-3.5 text-xs hidden">
                     <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
                         <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
@@ -3770,6 +3882,10 @@
                                         class="w-full bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-200 font-mono text-[11px] outline-none">
                                     <p class="text-[10px] text-slate-400 mt-0.5">Dipakai untuk link formulir publik Agen agar kamera HP tidak terblokir frame.</p>
                                 </div>
+                                <div><label class="block font-semibold text-indigo-800 mb-1">Google OAuth Client ID (Login Akun Google Mobile/Web)</label><input type="text" id="sett-google-client-id" value="" placeholder="xxxxxxxxxxxx-xxxxxxxxxxxxxxxx.apps.googleusercontent.com"
+                                        class="w-full bg-indigo-50/50 p-2.5 rounded-xl border border-indigo-200 font-mono text-[11px] outline-none">
+                                    <p class="text-[10px] text-slate-400 mt-0.5">Tempel Web Client ID dari Google Cloud Console (Authorized origin: https://pinjam-dong.vercel.app) agar tombol Masuk dengan Google aktif.</p>
+                                </div>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1 border-t border-slate-100">
                                     <div><label class="block font-semibold text-sky-800 mb-1">Email Support Aplikasi
                                             (Footer)</label><input type="email" id="sett-support-email"
@@ -5178,7 +5294,8 @@
                 'verifyInvestorOwnNik', 'updateInvestorProfileByOwner', 'deleteInvestorAccountByAdmin',
                 'updateAgentFundBatch', 'deleteAgentFundBatch',
                 'registerBiometricAuth', 'loginWithBiometric', 'getUserBiometricStatus',
-                'lookupWebAuthnCredIds', 'requestSklPrintAccess', 'reviewSklPrintRequest', 'getSklRequestsList'
+                'lookupWebAuthnCredIds', 'requestSklPrintAccess', 'reviewSklPrintRequest', 'getSklRequestsList',
+                'loginWithGoogleAuth', 'syncExistingAccountByNik'
             ];
             function makeRunner(okCb, errCb) {
                 var runner = {
@@ -5732,6 +5849,7 @@
             var m = document.getElementById('modal-auth');
             if (m) m.classList.toggle('hidden', !show);
             if (show && typeof updateAuthBioDeviceHint === 'function') updateAuthBioDeviceHint();
+            if (show && typeof initGoogleSignInButton === 'function') initGoogleSignInButton();
         }
         var _contractAutoScrollTimer = null;
         var _contractUserScrolled = false;
@@ -5790,7 +5908,8 @@
             var formS = document.getElementById('form-signup');
             var formF = document.getElementById('form-forgot');
             var formO = document.getElementById('form-otp');
-            [formL, formS, formF, formO].forEach(function (f) { if (f) f.classList.add('hidden'); });
+            var formG = document.getElementById('form-google-complete');
+            [formL, formS, formF, formO, formG].forEach(function (f) { if (f) f.classList.add('hidden'); });
             if (tab === 'login') {
                 if (formL) formL.classList.remove('hidden');
             } else if (tab === 'signup') {
@@ -5799,6 +5918,8 @@
                 if (formF) formF.classList.remove('hidden');
             } else if (tab === 'otp') {
                 if (formO) formO.classList.remove('hidden');
+            } else if (tab === 'google_complete') {
+                if (formG) formG.classList.remove('hidden');
             }
         }
         function togglePasswordVisibility(inputId, iconId) {
@@ -7130,6 +7251,9 @@
                             }, 500);
                             switchBorrowerTab('home');
                             loadBorrowerDashboardData();
+                        } else if (res && res.requireNikEmailSync) {
+                            toggleContractModal(false);
+                            openNikEmailSyncModal(res);
                         } else {
                             showToast(res.message || 'Gagal mengirim pengajuan.', 'error');
                         }
@@ -7632,6 +7756,254 @@
                     showToast('Gagal verifikasi OTP: ' + (err && err.message ? err.message : err), 'error');
                 })
                 .verifyOTPAndResetPassword(email, otp, newPass);
+            }
+        }
+        var pendingGoogleIdToken = '';
+        var pendingGoogleEmail = '';
+        var pendingNikSyncVal = '';
+        var initializedGoogleCid = '';
+        function initGoogleSignInButton(forceReinit) {
+            var wrap = document.getElementById('google-signin-rendered-btn');
+            var fallbackBtn = document.getElementById('btn-google-signin-fallback');
+            if (!wrap) return;
+            var cid = (publicConfig && publicConfig.googleClientId) ? String(publicConfig.googleClientId).trim() : '';
+            if (!cid || !canUseCleanPathRouting() || typeof window.google === 'undefined' || !window.google.accounts || !window.google.accounts.id) {
+                wrap.innerHTML = '';
+                if (fallbackBtn) fallbackBtn.classList.remove('hidden');
+                return;
+            }
+            try {
+                if (forceReinit || initializedGoogleCid !== cid || !wrap.hasChildNodes()) {
+                    window.google.accounts.id.initialize({
+                        client_id: cid,
+                        callback: handleGoogleCredentialResponse,
+                        auto_select: false
+                    });
+                    wrap.innerHTML = '';
+                    window.google.accounts.id.renderButton(wrap, {
+                        type: 'standard',
+                        theme: 'outline',
+                        size: 'large',
+                        text: 'continue_with',
+                        shape: 'pill',
+                        width: 310,
+                        locale: 'id'
+                    });
+                    initializedGoogleCid = cid;
+                }
+                if (fallbackBtn) fallbackBtn.classList.add('hidden');
+            } catch (ge) {
+                wrap.innerHTML = '';
+                if (fallbackBtn) fallbackBtn.classList.remove('hidden');
+            }
+        }
+        function triggerManualGoogleSignIn() {
+            var cid = (publicConfig && publicConfig.googleClientId) ? String(publicConfig.googleClientId).trim() : '';
+            if (!canUseCleanPathRouting()) {
+                showToast('Login Google berjalan otomatis melalui domain HTTPS Vercel (https://pinjam-dong.vercel.app/).', 'warning');
+                return;
+            }
+            if (!cid) {
+                showToast('Login Google belum diaktifkan: Owner perlu menempel Google OAuth Client ID di menu Kelola Sistem.', 'info');
+                return;
+            }
+            if (typeof window.google !== 'undefined' && window.google.accounts && window.google.accounts.id) {
+                initGoogleSignInButton(true);
+                try { window.google.accounts.id.prompt(); } catch (e) { }
+            } else {
+                showToast('Memuat layanan Login Google... coba klik kembali sebentar lagi.', 'info');
+            }
+        }
+        function finalizeGoogleAuthenticatedUser(res) {
+            if (!res || !res.success || !res.user) return;
+            currentUser = res.user;
+            if (res.user.hasFace || res.user.hasWebAuthn) {
+                saveDeviceBioHint({
+                    userId: res.user.userId,
+                    email: res.user.email,
+                    fullName: res.user.fullName,
+                    role: res.user.role,
+                    hasFace: !!res.user.hasFace,
+                    hasWebAuthn: !!res.user.hasWebAuthn,
+                    credIds: res.user.webAuthnCredIds || [],
+                    credId: (res.user.webAuthnCredIds && res.user.webAuthnCredIds[0]) ? res.user.webAuthnCredIds[0] : ''
+                });
+            }
+            pendingGoogleIdToken = '';
+            pendingGoogleEmail = '';
+            toggleAuthModal(false);
+            savePersistentSession(currentUser, 'home');
+            routeUserRole(currentUser);
+            showToast(res.message || ('Masuk berhasil sebagai ' + currentUser.role), 'success');
+        }
+        function handleGoogleCredentialResponse(response) {
+            if (!response || !response.credential) {
+                showToast('Gagal menerima token akun Google.', 'error');
+                return;
+            }
+            pendingGoogleIdToken = response.credential;
+            showToast('Memverifikasi akun Google...', 'info');
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run
+                    .withSuccessHandler(function (res) {
+                        if (res && res.success && res.user) {
+                            finalizeGoogleAuthenticatedUser(res);
+                        } else if (res && res.requireGoogleComplete) {
+                            pendingGoogleEmail = res.googleEmail || '';
+                            var lbl = document.getElementById('gcomp-email-lbl');
+                            var pInp = document.getElementById('gcomp-phone');
+                            var nInp = document.getElementById('gcomp-nik');
+                            var syncBox = document.getElementById('google-sync-box');
+                            var otpRow = document.getElementById('gsync-otp-verify-row');
+                            if (lbl) lbl.innerText = (res.googleName ? (res.googleName + ' • ') : '') + (res.googleEmail || '');
+                            if (pInp) pInp.value = '';
+                            if (nInp) nInp.value = '';
+                            if (syncBox) syncBox.classList.add('hidden');
+                            if (otpRow) otpRow.classList.add('hidden');
+                            switchAuthTab('google_complete');
+                            showToast(res.message || 'Lengkapi No. WhatsApp aktif Anda.', 'info');
+                        } else {
+                            showToast((res && res.message) || 'Gagal masuk menggunakan Google.', 'error');
+                        }
+                    })
+                    .withFailureHandler(function (err) {
+                        showToast('Gagal verifikasi Google ke server: ' + (err && err.message ? err.message : err), 'error');
+                    })
+                    .loginWithGoogleAuth({
+                        idToken: pendingGoogleIdToken,
+                        latitude: appLatitude,
+                        longitude: appLongitude
+                    });
+            }
+        }
+        function submitGoogleCompleteProfile(extraSync) {
+            if (!pendingGoogleIdToken) {
+                showToast('Sesi token Google berakhir. Klik Masuk dengan Google ulang.', 'warning');
+                switchAuthTab('login');
+                return;
+            }
+            var phone = document.getElementById('gcomp-phone') ? document.getElementById('gcomp-phone').value.trim() : '';
+            var nik = document.getElementById('gcomp-nik') ? document.getElementById('gcomp-nik').value.replace(/[^0-9]/g, '') : '';
+            if (!phone || phone.replace(/[^0-9]/g, '').length < 9) {
+                showToast('Masukkan Nomor Telepon / WhatsApp aktif terlebih dahulu.', 'warning');
+                return;
+            }
+            if (nik && nik.length !== 16) {
+                showToast('NIK KTP harus tepat 16 digit angka (atau kosongkan jika pengguna baru).', 'warning');
+                return;
+            }
+            var btn = document.getElementById('btn-google-complete-submit');
+            var syncBox = document.getElementById('google-sync-box');
+            if (btn) { btn.disabled = true; btn.innerText = 'Memeriksa database...'; }
+            var reqPayload = {
+                idToken: pendingGoogleIdToken,
+                phone: phone,
+                nik: nik,
+                latitude: appLatitude,
+                longitude: appLongitude
+            };
+            if (extraSync) {
+                if (extraSync.syncMode) reqPayload.syncMode = extraSync.syncMode;
+                if (extraSync.oldPassword) reqPayload.oldPassword = extraSync.oldPassword;
+                if (extraSync.otpCode) reqPayload.otpCode = extraSync.otpCode;
+            }
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run
+                    .withSuccessHandler(function (res) {
+                        if (btn) { btn.disabled = false; btn.innerText = 'Lanjutkan & Hubungkan Akun'; }
+                        if (res && res.success && res.user) {
+                            if (syncBox) syncBox.classList.add('hidden');
+                            finalizeGoogleAuthenticatedUser(res);
+                        } else if (res && res.requireEmailSync) {
+                            if (syncBox) syncBox.classList.remove('hidden');
+                            var descEl = document.getElementById('google-sync-desc');
+                            if (descEl) descEl.innerText = res.message;
+                            if (res.otpSent) {
+                                var otpRow = document.getElementById('gsync-otp-verify-row');
+                                if (otpRow) otpRow.classList.remove('hidden');
+                            }
+                            showToast(res.message, 'warning');
+                        } else {
+                            if (syncBox) syncBox.classList.add('hidden');
+                            showToast((res && res.message) || 'Gagal menghubungkan akun Google.', 'error');
+                        }
+                    })
+                    .withFailureHandler(function (err) {
+                        if (btn) { btn.disabled = false; btn.innerText = 'Lanjutkan & Hubungkan Akun'; }
+                        showToast('Gagal menghubungkan akun Google: ' + (err && err.message ? err.message : err), 'error');
+                    })
+                    .loginWithGoogleAuth(reqPayload);
+            }
+        }
+        function submitGoogleEmailSyncByPassword() {
+            var oldPass = document.getElementById('gsync-old-password') ? document.getElementById('gsync-old-password').value.trim() : '';
+            if (!oldPass) { showToast('Masukkan kata sandi akun lama Anda.', 'warning'); return; }
+            submitGoogleCompleteProfile({ syncMode: 'VERIFY_PASSWORD', oldPassword: oldPass });
+        }
+        function requestGoogleEmailSyncOTP() {
+            submitGoogleCompleteProfile({ syncMode: 'REQUEST_OTP' });
+        }
+        function submitGoogleEmailSyncByOTP() {
+            var otp = document.getElementById('gsync-otp-code') ? document.getElementById('gsync-otp-code').value.trim() : '';
+            if (!otp) { showToast('Masukkan 6 digit kode OTP.', 'warning'); return; }
+            submitGoogleCompleteProfile({ syncMode: 'VERIFY_OTP', otpCode: otp });
+        }
+        function toggleNikEmailSyncModal(show) {
+            var m = document.getElementById('modal-nik-sync');
+            if (m) m.classList.toggle('hidden', !show);
+        }
+        function openNikEmailSyncModal(res) {
+            pendingNikSyncVal = (res && res.nik) ? String(res.nik).replace(/[^0-9]/g, '') : '';
+            var desc = document.getElementById('niksync-desc');
+            var passInp = document.getElementById('niksync-old-password');
+            var otpInp = document.getElementById('niksync-otp-code');
+            var otpRow = document.getElementById('niksync-otp-row');
+            if (desc) desc.innerText = (res && res.message) || 'NIK KTP sudah terdaftar pada akun lain.';
+            if (passInp) passInp.value = '';
+            if (otpInp) otpInp.value = '';
+            if (otpRow) otpRow.classList.add('hidden');
+            toggleNikEmailSyncModal(true);
+        }
+        function executeNikEmailSyncStep(syncMode) {
+            if (!currentUser || !pendingNikSyncVal) return;
+            var oldPass = document.getElementById('niksync-old-password') ? document.getElementById('niksync-old-password').value.trim() : '';
+            var otpCode = document.getElementById('niksync-otp-code') ? document.getElementById('niksync-otp-code').value.trim() : '';
+            if (syncMode === 'VERIFY_PASSWORD' && !oldPass) {
+                showToast('Masukkan kata sandi akun lama.', 'warning');
+                return;
+            }
+            if (syncMode === 'VERIFY_OTP' && !otpCode) {
+                showToast('Masukkan kode OTP 6 digit.', 'warning');
+                return;
+            }
+            var payload = {
+                currentEmail: currentUser.email,
+                nik: pendingNikSyncVal,
+                syncMode: syncMode,
+                oldPassword: oldPass,
+                otpCode: otpCode
+            };
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run
+                    .withSuccessHandler(function (res) {
+                        if (res && res.success && res.user) {
+                            currentUser = res.user;
+                            savePersistentSession(currentUser, 'apply');
+                            toggleNikEmailSyncModal(false);
+                            showToast(res.message || 'Akun berhasil disinkronkan! Silakan klik Ajukan Pinjaman kembali.', 'success');
+                            routeUserRole(currentUser);
+                        } else if (res && res.otpSent) {
+                            var otpRow = document.getElementById('niksync-otp-row');
+                            if (otpRow) otpRow.classList.remove('hidden');
+                            showToast(res.message || 'OTP dikirim ke email lama.', 'info');
+                        } else {
+                            showToast((res && res.message) || 'Gagal sinkronisasi NIK.', 'error');
+                        }
+                    })
+                    .withFailureHandler(function (err) {
+                        showToast('Gagal sinkronisasi NIK: ' + (err && err.message ? err.message : err), 'error');
+                    })
+                    .syncExistingAccountByNik(payload);
             }
         }
         function setPublicStandaloneFormChrome(hideChrome) {
@@ -8789,6 +9161,9 @@
             if (sSupPhone && data.supportPhone) sSupPhone.value = normalizeIndoPhoneDisplay(data.supportPhone);
             var sPubUrl = document.getElementById('sett-public-frontend-url');
             if (sPubUrl) sPubUrl.value = (data.publicFrontendUrl && data.publicFrontendUrl.indexOf('googleusercontent.com') === -1) ? data.publicFrontendUrl : 'https://pinjam-dong.vercel.app/';
+            var sGcid = document.getElementById('sett-google-client-id');
+            if (sGcid && data.googleClientId !== undefined) sGcid.value = data.googleClientId || '';
+            if (typeof initGoogleSignInButton === 'function') initGoogleSignInButton();
             updateSupportFooterLinks();
             var sBName = document.getElementById('sett-bank-name');
             if (sBName && data.bankName) sBName.value = data.bankName;
@@ -13096,6 +13471,7 @@
                 LATE_FEE_PER_DAY: document.getElementById('sett-late-fee').value.replace(/[^0-9]/g, ''),
                 OWNER_PHONE: normalizeIndoPhoneDisplay(document.getElementById('sett-owner-phone').value),
                 PUBLIC_FRONTEND_URL: (document.getElementById('sett-public-frontend-url') && document.getElementById('sett-public-frontend-url').value.trim()) ? document.getElementById('sett-public-frontend-url').value.trim() : 'https://pinjam-dong.vercel.app/',
+                GOOGLE_CLIENT_ID: document.getElementById('sett-google-client-id') ? document.getElementById('sett-google-client-id').value.trim() : '',
                 SUPPORT_EMAIL: document.getElementById('sett-support-email') ? document.getElementById('sett-support-email').value.trim() : 'support@pinjamdong.id',
                 SUPPORT_PHONE: normalizeIndoPhoneDisplay(document.getElementById('sett-support-phone') ? document.getElementById('sett-support-phone').value.trim() : document.getElementById('sett-owner-phone').value),
                 BANK_NAME: bName,
@@ -13120,6 +13496,8 @@
                         publicConfig.ownerPhone = p.OWNER_PHONE;
                         publicConfig.ownerPhoneFormatted = formatWaNumberIntl(p.OWNER_PHONE);
                         publicConfig.publicFrontendUrl = p.PUBLIC_FRONTEND_URL;
+                        publicConfig.googleClientId = p.GOOGLE_CLIENT_ID || '';
+                        if (typeof initGoogleSignInButton === 'function') initGoogleSignInButton(true);
                         publicConfig.supportEmail = p.SUPPORT_EMAIL;
                         publicConfig.supportPhone = p.SUPPORT_PHONE;
                         publicConfig.supportPhoneFormatted = formatWaNumberIntl(p.SUPPORT_PHONE);
