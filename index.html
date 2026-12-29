@@ -11,7 +11,7 @@
     <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.14/dist/face-api.js"></script>
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://accounts.google.com/gsi/client" async defer onload="if(typeof initGoogleSignInButton==='function')initGoogleSignInButton(true)"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -583,6 +583,7 @@
                 <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
                     <div id="face-auth-oval" class="w-44 h-56 rounded-full border-[3px] border-dashed border-emerald-400 shadow-[0_0_0_9999px_rgba(15,23,42,0.45)] transition-colors"></div>
                 </div>
+                <div id="face-liveness-pill" class="hidden absolute top-2.5 inset-x-4 py-1.5 px-3 rounded-full bg-amber-500/95 text-slate-950 text-center font-black text-[11px] shadow-lg border border-amber-200">Tantangan Keamanan Aktif</div>
                 <div id="face-auth-badge" class="absolute bottom-2.5 inset-x-3 py-1.5 px-3 rounded-xl bg-slate-900/85 text-white text-center font-bold text-[11px]">Menyiapkan kamera...</div>
             </div>
             <div class="flex gap-2">
@@ -4058,6 +4059,18 @@
                                         hitam (Semua NIK Clean).</p>
                                 </div>
                             </div>
+                            <div id="st-locked-accounts-card" class="bg-white p-6 rounded-3xl border border-amber-200 shadow-sm space-y-4">
+                                <div class="flex justify-between items-center border-b pb-2">
+                                    <div>
+                                        <h4 class="font-bold text-amber-900 text-sm flex items-center gap-1.5"><i class="fa-solid fa-user-lock text-amber-600"></i> Akun Terkunci / Terblokir Login (Salah Sandi)</h4>
+                                        <p class="text-[10px] text-slate-500">Daftar user yang dikunci sementara (30 menit / 1 jam) atau terblokir permanen. Hanya Owner yang bisa membuka.</p>
+                                    </div>
+                                    <button type="button" onclick="loadLockedLoginAccounts(true)" class="px-2.5 py-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 rounded text-[10px]"><i class="fa-solid fa-rotate"></i></button>
+                                </div>
+                                <div id="locked-accounts-list-container" class="space-y-2 text-xs">
+                                    <p class="text-slate-400 italic text-center py-2">Semua akun aktif (tidak ada akun yang terkunci login).</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -5295,7 +5308,8 @@
                 'updateAgentFundBatch', 'deleteAgentFundBatch',
                 'registerBiometricAuth', 'loginWithBiometric', 'getUserBiometricStatus',
                 'lookupWebAuthnCredIds', 'requestSklPrintAccess', 'reviewSklPrintRequest', 'getSklRequestsList',
-                'loginWithGoogleAuth', 'syncExistingAccountByNik'
+                'loginWithGoogleAuth', 'syncExistingAccountByNik',
+                'getLockedLoginAccountsList', 'unlockBlockedLoginAccount'
             ];
             function makeRunner(okCb, errCb) {
                 var runner = {
@@ -7798,21 +7812,34 @@
             }
         }
         function triggerManualGoogleSignIn() {
-            var cid = (publicConfig && publicConfig.googleClientId) ? String(publicConfig.googleClientId).trim() : '';
             if (!canUseCleanPathRouting()) {
                 showToast('Login Google berjalan otomatis melalui domain HTTPS Vercel (https://pinjam-dong.vercel.app/).', 'warning');
                 return;
             }
-            if (!cid) {
-                showToast('Login Google belum diaktifkan: Owner perlu menempel Google OAuth Client ID di menu Kelola Sistem.', 'info');
-                return;
+            var btn = document.getElementById('btn-google-signin-fallback');
+            var attempt = 0;
+            function tryReady() {
+                var cid = (publicConfig && publicConfig.googleClientId) ? String(publicConfig.googleClientId).trim() : '';
+                if (typeof window.google !== 'undefined' && window.google.accounts && window.google.accounts.id && cid) {
+                    if (btn) btn.innerHTML = '<span>Masuk dengan Google (Akun HP)</span>';
+                    initGoogleSignInButton(true);
+                    try { window.google.accounts.id.prompt(); } catch (e) { }
+                    return;
+                }
+                attempt++;
+                if (attempt >= 12) {
+                    if (btn) btn.innerHTML = '<span>Masuk dengan Google (Akun HP)</span>';
+                    if (!cid) {
+                        showToast('Login Google belum diaktifkan: Owner perlu menempel Google OAuth Client ID di menu Kelola Sistem.', 'info');
+                    } else {
+                        showToast('Layanan Google Sign-In gagal dimuat oleh browser (cek koneksi / pemblokir iklan).', 'warning');
+                    }
+                    return;
+                }
+                if (btn && attempt === 1) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyiapkan Login Google...</span>';
+                setTimeout(tryReady, 300);
             }
-            if (typeof window.google !== 'undefined' && window.google.accounts && window.google.accounts.id) {
-                initGoogleSignInButton(true);
-                try { window.google.accounts.id.prompt(); } catch (e) { }
-            } else {
-                showToast('Memuat layanan Login Google... coba klik kembali sebentar lagi.', 'info');
-            }
+            tryReady();
         }
         function finalizeGoogleAuthenticatedUser(res) {
             if (!res || !res.success || !res.user) return;
@@ -9226,6 +9253,10 @@
                         staffCache.sklRequests = bundle.sklRequests;
                         renderSklRequestsList(staffCache.sklRequests);
                     }
+                    if (bundle.lockedAccounts) {
+                        staffCache.lockedAccounts = bundle.lockedAccounts;
+                        renderLockedLoginAccounts(staffCache.lockedAccounts);
+                    }
                     if (staffCache.overview) renderStaffMetrics(staffCache.overview);
                     renderReminderTasks(staffCache.reminderTasks);
                     if (currentAppSubTab === 'PENDING' && staffCache.apps['PENDING__1_25']) {
@@ -9292,6 +9323,7 @@
             if (currentStaffTab === 'settings') {
                 loadStaffUsersList(false);
                 loadBlacklistUsersList(false);
+                if (typeof loadLockedLoginAccounts === 'function') loadLockedLoginAccounts(false);
                 loadBannerList(false);
                 loadPromosList(false);
             }
@@ -11335,6 +11367,61 @@
                     renderBlacklistList(staffCache.blacklist);
                 }).getBlacklistUsersList();
             }
+        }
+        function renderLockedLoginAccounts(list) {
+            var box = document.getElementById('locked-accounts-list-container');
+            if (!box) return;
+            var arr = list || [];
+            if (arr.length === 0) {
+                box.innerHTML = '<p class="text-slate-400 italic text-center py-2">Semua akun aktif (tidak ada akun yang terkunci login).</p>';
+                return;
+            }
+            var h = '';
+            arr.forEach(function (acc) {
+                var badge = acc.isPermanent
+                    ? '<span class="px-2 py-0.5 rounded bg-rose-600 text-white font-black text-[9px]">TERBLOKIR PERMANEN</span>'
+                    : '<span class="px-2 py-0.5 rounded bg-amber-500 text-white font-black text-[9px]">TAHAP ' + (acc.lockStage || 1) + ' • ' + (acc.remainingMinutes || 0) + ' MNT LAGI</span>';
+                var safeUid = String(acc.userId || '').replace(/'/g, '');
+                var safeName = String(acc.fullName || acc.email || '').replace(/'/g, '');
+                h += '<div class="p-2.5 bg-amber-50/70 rounded-xl border border-amber-200 flex items-center justify-between gap-2">' +
+                    '<div class="min-w-0">' +
+                    '<div class="flex items-center gap-1.5 flex-wrap"><strong class="text-navy-dark truncate">' + (acc.fullName || '-') + '</strong>' + badge + '</div>' +
+                    '<span class="block text-[10px] font-mono text-slate-600 truncate">' + (acc.email || '-') + ' • ' + (acc.role || '-') + '</span>' +
+                    (acc.lockReason ? ('<span class="block text-[10px] text-rose-700">' + acc.lockReason + '</span>') : '') +
+                    '</div>' +
+                    '<button type="button" onclick="unlockLoginAccountUI(\'' + safeUid + '\', \'' + safeName + '\')" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-[10px] shrink-0">Buka Akun</button>' +
+                    '</div>';
+            });
+            box.innerHTML = h;
+        }
+        function loadLockedLoginAccounts(force) {
+            if (!force && staffCache.lockedAccounts) {
+                renderLockedLoginAccounts(staffCache.lockedAccounts);
+                return;
+            }
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run.withSuccessHandler(function (list) {
+                    staffCache.lockedAccounts = list || [];
+                    renderLockedLoginAccounts(staffCache.lockedAccounts);
+                }).getLockedLoginAccountsList();
+            }
+        }
+        function unlockLoginAccountUI(userId, displayName) {
+            showNiceConfirm('Buka kembali akses login untuk akun "' + (displayName || userId) + '" dan reset hitungan salah sandi?', function () {
+                if (typeof google !== 'undefined' && google.script && google.script.run) {
+                    google.script.run.withSuccessHandler(function (res) {
+                        showToast((res && res.message) || 'Selesai.', res && res.success ? 'success' : 'error');
+                        if (res && res.success) {
+                            staffCache.lockedAccounts = null;
+                            loadLockedLoginAccounts(true);
+                        }
+                    })
+                    .withFailureHandler(function (err) {
+                        showToast('Gagal membuka akun: ' + (err && err.message ? err.message : err), 'error');
+                    })
+                    .unlockBlockedLoginAccount(userId, currentUser ? currentUser.email : 'Owner');
+                }
+            }, { title: 'Buka Blokir Akun Login', tone: 'info', okText: 'Ya, Buka Akun' });
         }
         var blDbSearchTimer = null;
         function handleBlacklistDbSearchInput(immediate) {
@@ -14055,6 +14142,15 @@
                     var reqCard = document.getElementById('st-investor-requests-card');
                     if (reqCard && reqCard.scrollIntoView) reqCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }, 250);
+            } else if (cat === 'KEAMANAN') {
+                if (getStaffRoleTier() === 'owner') {
+                    switchStaffTab('settings');
+                    if (typeof loadLockedLoginAccounts === 'function') loadLockedLoginAccounts(true);
+                    setTimeout(function () {
+                        var lc = document.getElementById('st-locked-accounts-card');
+                        if (lc && lc.scrollIntoView) lc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 250);
+                }
             } else if (cat === 'JATUH_TEMPO') {
                 switchStaffTab('loans');
                 if (typeof filterLoansByStatus === 'function') {
@@ -14111,6 +14207,9 @@
         var faceAutoScanTimer = null;
         var faceAutoScanBusy = false;
         var faceAutoScanConsecutive = 0;
+        var faceLivenessChallenge = 'BLINK';
+        var faceLivenessPassed = false;
+        var faceLivenessState = { frames: 0, maxEar: 0, minEar: 9, minMar: 9, maxMar: 0, baseYaw: null, maxYawDelta: 0, prevNose: null, motionSum: 0 };
         var BIO_DEVICE_KEY = 'pinjamdong_bio_accounts_v1';
         function getDeviceBioHints() {
             try {
@@ -14216,6 +14315,50 @@
                 cb('Gagal memuat model AI wajah: ' + (err && err.message ? err.message : err));
             });
         }
+        function calcDist2D(a, b) {
+            if (!a || !b) return 0;
+            var dx = (a.x || 0) - (b.x || 0);
+            var dy = (a.y || 0) - (b.y || 0);
+            return Math.sqrt(dx * dx + dy * dy);
+        }
+        function computeEyeAspectRatio(pts) {
+            if (!pts || pts.length < 48) return 0.3;
+            var lEar = (calcDist2D(pts[37], pts[41]) + calcDist2D(pts[38], pts[40])) / Math.max(1, 2 * calcDist2D(pts[36], pts[39]));
+            var rEar = (calcDist2D(pts[43], pts[47]) + calcDist2D(pts[44], pts[46])) / Math.max(1, 2 * calcDist2D(pts[42], pts[45]));
+            return (lEar + rEar) / 2;
+        }
+        function computeMouthAspectRatio(pts) {
+            if (!pts || pts.length < 68) return 0.1;
+            var innerW = Math.max(1, calcDist2D(pts[60], pts[64]));
+            var innerH = calcDist2D(pts[62], pts[66]);
+            return innerH / innerW;
+        }
+        function computeNoseYawOffset(pts) {
+            if (!pts || pts.length < 31) return 0;
+            var midX = ((pts[0].x || 0) + (pts[16].x || 0)) / 2;
+            var jawW = Math.max(1, Math.abs((pts[16].x || 0) - (pts[0].x || 0)));
+            return ((pts[30].x || 0) - midX) / jawW;
+        }
+        function resetFaceLivenessChallenge(mode) {
+            var list = ['BLINK', 'MOUTH', 'TURN'];
+            faceLivenessChallenge = (mode === 'enroll') ? 'NONE' : list[Math.floor(Math.random() * list.length)];
+            faceLivenessPassed = (mode === 'enroll');
+            faceLivenessState = { frames: 0, maxEar: 0, minEar: 9, minMar: 9, maxMar: 0, baseYaw: null, maxYawDelta: 0, prevNose: null, motionSum: 0 };
+            var pill = document.getElementById('face-liveness-pill');
+            if (pill) {
+                if (mode === 'enroll') {
+                    pill.classList.add('hidden');
+                } else {
+                    var promptMap = {
+                        BLINK: 'Liveness Anti-Foto: Kedipkan Kedua Mata 1x',
+                        MOUTH: 'Liveness Anti-Foto: Buka Mulut Sebentar',
+                        TURN: 'Liveness Anti-Foto: Tolehkan Wajah Sedikit (Kiri/Kanan)'
+                    };
+                    pill.innerText = promptMap[faceLivenessChallenge] || promptMap.BLINK;
+                    pill.className = 'absolute top-2.5 inset-x-4 py-1.5 px-3 rounded-full bg-amber-400 text-slate-950 text-center font-black text-[11px] shadow-lg border border-amber-200 animate-pulse';
+                }
+            }
+        }
         function stopFaceAutoScanLoop() {
             if (faceAutoScanTimer) {
                 clearInterval(faceAutoScanTimer);
@@ -14251,21 +14394,70 @@
                 if (!vid || vid.readyState < 2 || !vid.videoWidth) return;
                 var badge = document.getElementById('face-auth-badge');
                 var oval = document.getElementById('face-auth-oval');
+                var pill = document.getElementById('face-liveness-pill');
                 faceAutoScanBusy = true;
                 faceapi.detectSingleFace(vid, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.5 }))
+                    .withFaceLandmarks()
                     .then(function (det) {
                         faceAutoScanBusy = false;
-                        if (det && det.score >= 0.55) {
-                            faceAutoScanConsecutive++;
+                        if (det && det.detection && det.detection.score >= 0.54 && det.landmarks && det.landmarks.positions) {
+                            var pts = det.landmarks.positions;
                             if (oval) {
                                 oval.classList.remove('border-dashed', 'border-emerald-400');
                                 oval.classList.add('border-solid', 'border-emerald-300');
                             }
-                            if (faceAutoScanConsecutive === 1) {
-                                if (badge) badge.innerText = 'Wajah terdeteksi! Tahan posisi sebentar...';
-                            } else if (faceAutoScanConsecutive >= 2) {
+                            if (faceAuthMode === 'enroll') {
+                                faceAutoScanConsecutive++;
+                                if (faceAutoScanConsecutive === 1 && badge) badge.innerText = 'Wajah terdeteksi! Tahan posisi sebentar...';
+                                if (faceAutoScanConsecutive >= 2) {
+                                    stopFaceAutoScanLoop();
+                                    captureAndVerifyFaceAuth(true);
+                                }
+                                return;
+                            }
+                            var ear = computeEyeAspectRatio(pts);
+                            var mar = computeMouthAspectRatio(pts);
+                            var yaw = computeNoseYawOffset(pts);
+                            var nosePt = pts[30];
+                            faceLivenessState.frames++;
+                            if (ear > faceLivenessState.maxEar) faceLivenessState.maxEar = ear;
+                            if (ear < faceLivenessState.minEar) faceLivenessState.minEar = ear;
+                            if (mar > faceLivenessState.maxMar) faceLivenessState.maxMar = mar;
+                            if (mar < faceLivenessState.minMar) faceLivenessState.minMar = mar;
+                            if (faceLivenessState.baseYaw === null) faceLivenessState.baseYaw = yaw;
+                            var yawDelta = Math.abs(yaw - faceLivenessState.baseYaw);
+                            if (yawDelta > faceLivenessState.maxYawDelta) faceLivenessState.maxYawDelta = yawDelta;
+                            if (faceLivenessState.prevNose) {
+                                faceLivenessState.motionSum += calcDist2D(nosePt, faceLivenessState.prevNose);
+                            }
+                            faceLivenessState.prevNose = { x: nosePt.x, y: nosePt.y };
+
+                            var challengeOk = false;
+                            if (faceLivenessChallenge === 'BLINK') {
+                                challengeOk = (ear <= 0.215) || ((faceLivenessState.maxEar - ear) >= 0.045 && faceLivenessState.frames >= 2);
+                            } else if (faceLivenessChallenge === 'MOUTH') {
+                                challengeOk = (mar >= 0.30) || ((mar - faceLivenessState.minMar) >= 0.12 && faceLivenessState.frames >= 2);
+                            } else if (faceLivenessChallenge === 'TURN') {
+                                challengeOk = faceLivenessState.maxYawDelta >= 0.065 && faceLivenessState.frames >= 2;
+                            }
+
+                            var hasLiveMovement = faceLivenessState.frames >= 3 && faceLivenessState.motionSum >= 1.2;
+                            if (challengeOk && hasLiveMovement) {
+                                faceLivenessPassed = true;
+                                if (pill) {
+                                    pill.innerText = 'Gerak Wajah Asli Terverifikasi ✓';
+                                    pill.className = 'absolute top-2.5 inset-x-4 py-1.5 px-3 rounded-full bg-emerald-500 text-white text-center font-black text-[11px] shadow-lg';
+                                }
+                                if (badge) badge.innerText = 'Verifikasi wajah asli lolos! Mencocokkan database...';
                                 stopFaceAutoScanLoop();
                                 captureAndVerifyFaceAuth(true);
+                            } else if (badge) {
+                                var hintTxt = {
+                                    BLINK: 'Wajah terbaca — kedipkan kedua mata 1x untuk verifikasi anti-foto.',
+                                    MOUTH: 'Wajah terbaca — buka mulut sebentar untuk verifikasi anti-foto.',
+                                    TURN: 'Wajah terbaca — tolehkan wajah sedikit lalu hadap depan.'
+                                };
+                                badge.innerText = hintTxt[faceLivenessChallenge] || 'Lakukan gerakan singkat di dalam oval...';
                             }
                         } else {
                             faceAutoScanConsecutive = 0;
@@ -14278,7 +14470,7 @@
                     .catch(function () {
                         faceAutoScanBusy = false;
                     });
-            }, 380);
+            }, 280);
         }
         function openFaceAuthModal(mode) {
             faceAuthMode = (mode === 'enroll') ? 'enroll' : 'login';
@@ -14286,6 +14478,7 @@
                 showToast('Harap masuk/login ke akun Anda terlebih dahulu.', 'warning');
                 return;
             }
+            resetFaceLivenessChallenge(faceAuthMode);
             var m = document.getElementById('modal-face-auth');
             var title = document.getElementById('face-auth-title');
             var sub = document.getElementById('face-auth-sub');
@@ -14297,8 +14490,8 @@
                 oval.classList.remove('border-solid', 'border-emerald-300');
             }
             if (title) title.innerHTML = faceAuthMode === 'enroll' ? '<i class="fa-solid fa-face-viewfinder text-emerald-600"></i> Daftarkan Scan Wajah (' + (currentUser.role || 'User') + ')' : '<i class="fa-solid fa-face-viewfinder text-emerald-600"></i> Masuk Menggunakan Scan Wajah';
-            if (sub) sub.innerText = faceAuthMode === 'enroll' ? 'Hadapkan wajah ke kamera — sistem akan memindai & mendaftarkan otomatis.' : 'Hadapkan wajah ke kamera depan untuk login otomatis ke akun Anda.';
-            if (btnLbl) btnLbl.innerText = faceAuthMode === 'enroll' ? 'Auto-Scan Wajah Aktif (Klik Jika Manual)' : 'Auto-Scan Login Aktif (Klik Jika Manual)';
+            if (sub) sub.innerText = faceAuthMode === 'enroll' ? 'Hadapkan wajah ke kamera — sistem akan memindai & mendaftarkan otomatis.' : 'Hadapkan wajah & ikuti instruksi gerak anti-foto agar login otomatis berhasil.';
+            if (btnLbl) btnLbl.innerText = faceAuthMode === 'enroll' ? 'Auto-Scan Wajah Aktif (Klik Jika Manual)' : 'Auto-Scan + Anti-Foto Aktif';
             if (badge) badge.innerText = 'Menyalakan kamera depan & memuat AI wajah...';
             if (m) m.classList.remove('hidden');
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -14318,7 +14511,7 @@
                             if (badge) badge.innerText = errMsg;
                             return;
                         }
-                        if (badge) badge.innerText = 'Kamera siap! Memindai wajah secara otomatis...';
+                        if (badge) badge.innerText = 'Kamera siap! Ikuti tantangan gerak wajah di atas...';
                         startFaceAutoScanLoop();
                     });
                 })
@@ -14332,6 +14525,10 @@
             var btn = document.getElementById('btn-face-auth-capture');
             if (!vid || !faceApiModelsLoaded) {
                 if (!isAutoTrigger) showToast('Tunggu sebentar hingga kamera & AI deteksi wajah siap.', 'warning');
+                return;
+            }
+            if (faceAuthMode === 'login' && !faceLivenessPassed) {
+                showToast('Selesaikan tantangan gerak wajah nyata (anti-foto) terlebih dahulu!', 'warning');
                 return;
             }
             stopFaceAutoScanLoop();
